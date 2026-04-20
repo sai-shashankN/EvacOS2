@@ -1,0 +1,121 @@
+# =========================================================================
+# Secrets & machine-specific
+# =========================================================================
+.env
+.env.*
+!.env.example
+
+# =========================================================================
+# Training outputs & artifacts (big, per-run, regenerable)
+# =========================================================================
+outputs/
+*.zip
+*.tar.gz
+*.safetensors
+wandb/
+runs/
+mlruns/
+checkpoints/
+lightning_logs/
+
+# =========================================================================
+# Local working notes
+# Uncomment any of these that you want public (e.g. for submission narrative).
+# =========================================================================
+Phase Prompts/
+logs/
+PLAN.md
+BLUEPRINT.md
+study.md
+_probe.py
+
+# Shell-typo debris (safe to delete entirely)
+-p
+done
+echo
+mkdir
+
+# =========================================================================
+# Python
+# =========================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+develop-eggs/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+MANIFEST
+
+# =========================================================================
+# Test / coverage / type-check caches
+# =========================================================================
+.pytest_cache/
+.pytest_tmp/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+
+# =========================================================================
+# Virtual environments
+# =========================================================================
+venv/
+.venv/
+env/
+.env-venv/
+ENV/
+env.bak/
+venv.bak/
+
+# =========================================================================
+# Notebook artifacts
+# =========================================================================
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+profile_default/
+ipython_config.py
+
+# =========================================================================
+# HuggingFace / PyTorch caches (if accidentally placed in repo)
+# =========================================================================
+.cache/
+transformers_cache/
+huggingface_cache/
+
+# =========================================================================
+# IDE / editor
+# =========================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# =========================================================================
+# OS junk
+# =========================================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
