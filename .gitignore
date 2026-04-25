@@ -4,6 +4,7 @@
 .env
 .env.*
 !.env.example
+.tmp_external_review/
 
 # =========================================================================
 # Training outputs & artifacts (big, per-run, regenerable)
@@ -24,6 +25,7 @@ lightning_logs/
 # =========================================================================
 Phase Prompts/
 logs/
+session_logs/
 PLAN.md
 BLUEPRINT.md
 study.md
