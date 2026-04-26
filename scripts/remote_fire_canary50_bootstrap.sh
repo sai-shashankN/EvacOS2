@@ -9,33 +9,69 @@ export PYTORCH_ALLOC_CONF=expandable_segments:True
 export EVACOS_LOGPROB_MICROBATCH_SIZE="${EVACOS_LOGPROB_MICROBATCH_SIZE:-4}"
 
 REPO_ZIP="/root/evacos2_remote_upload.zip"
+REPO_TGZ="/root/evacos2_source_canary50.tgz"
 WORKDIR="/workspace/EvacOS2"
 CONFIG="training/config.remote-unsloth-3b-fire-floor-specialist-canary-50.yaml"
 METRICS="outputs/training/remote-unsloth-3b-fire-floor-specialist-canary-50-metrics.csv"
 ARTIFACT_DIR="/root/evacos2_fire_canary50_artifacts"
 ARTIFACT_TGZ="$ARTIFACT_DIR/fire_canary50_artifacts.tgz"
+JSONL_DIR="outputs/logs/remote-unsloth-3b-fire-floor-specialist-canary-50"
+CHECKPOINT_DIR="outputs/training/remote-unsloth-3b-fire-floor-specialist-canary-50"
+REPORT="$ARTIFACT_DIR/fire_canary50_report.json"
 
 mkdir -p /workspace /workspace/hf_cache "$ARTIFACT_DIR"
 
 apt-get update
 apt-get install -y --no-install-recommends \
-  python3 python3-pip python3-venv python3-dev python3.10-dev \
+  python3 python3-pip python3-venv python3-dev \
   git curl ca-certificates build-essential unzip
 
 rm -rf "$WORKDIR"
 mkdir -p "$WORKDIR"
-python3 - <<'PY'
+if [[ -f "$REPO_TGZ" ]]; then
+  tar -xzf "$REPO_TGZ" -C "$WORKDIR"
+elif [[ -f "$REPO_ZIP" ]]; then
+  python3 - <<'PY'
 import zipfile
 zipfile.ZipFile('/root/evacos2_remote_upload.zip').extractall('/workspace/EvacOS2')
 PY
+else
+  echo "Missing repo upload: expected $REPO_TGZ or $REPO_ZIP" >&2
+  exit 2
+fi
 
 cd "$WORKDIR"
-python3 -m venv .venv
+python3 -m venv --system-site-packages .venv
 source .venv/bin/activate
 mkdir -p outputs/training outputs/logs outputs/oracle_canary
 
 python -m pip install --upgrade pip setuptools wheel
-python -m pip install "torch==2.10.0" "torchvision==0.25.0"
+if python - <<'PY'
+import importlib.util
+import sys
+
+if importlib.util.find_spec("torch") is None:
+    sys.exit(1)
+import torch
+if not torch.cuda.is_available():
+    sys.exit(2)
+print("using preinstalled torch", torch.__version__, torch.version.cuda)
+PY
+then
+  echo "Preinstalled torch is usable; skipping torch reinstall."
+else
+  python -m pip install "torch==2.10.0"
+fi
+if python - <<'PY'
+import importlib.util
+import sys
+sys.exit(0 if importlib.util.find_spec("torchvision") is not None else 1)
+PY
+then
+  echo "torchvision is available."
+else
+  python -m pip install --no-deps "torchvision==0.25.0"
+fi
 python -m pip install \
   "transformers==4.56.2" "trl==0.24.0" "peft==0.19.1" \
   accelerate bitsandbytes datasets "fsspec==2025.9.0" \
@@ -55,7 +91,7 @@ import unsloth
 print("unsloth", getattr(unsloth, "__version__", "no_version"))
 PY
 
-python -m pytest tests/test_specialist_configs.py tests/test_policy_adapter.py tests/test_round_protocol_apply.py tests/test_arbitration.py tests/test_prompts.py tests/test_metrics.py tests/test_oracle_canary.py -q --basetemp .pytest_tmp_remote_canary
+python -m pytest tests/test_config_schema.py tests/test_group_for_grpo.py tests/test_policy_adapter.py tests/test_prompts.py tests/test_train_build_grpo_trainer.py tests/test_visibility.py -q --basetemp .pytest_tmp_remote_canary
 python scripts/run_oracle_canary.py \
   --task-id procgen_easy_fire \
   --tier easy \
@@ -88,10 +124,17 @@ watch = [
     "mean_norm_reward_floor",
     "mean_raw_reward_floor",
     "raw_reward_std_floor",
-    "advantage_std_floor",
+    "candidates_per_floor_prompt",
+    "sampling_temperature",
+    "policy_loss",
+    "floor_agent_policy_loss",
+    "advantage_std",
+    "floor_agent_advantage_std",
+    "group_raw_reward_std_mean",
+    "floor_agent_group_raw_reward_std_mean",
     "wait_rate",
     "active_empty_args_rate",
-    "floor_agent_valid_but_hollow_action_rate",
+    "valid_but_hollow_action_rate",
     "floor_route_action_rate",
     "floor_route_exit_rate",
     "floor_route_stairwell_rate",
@@ -119,21 +162,19 @@ summary["latest_checkpoint_exists"] = ckpt.exists()
 summary["latest_checkpoint_files"] = (
     [str(p.relative_to(ckpt)) for p in ckpt.rglob("*")][:80] if ckpt.exists() else []
 )
-Path("outputs/training/fire_canary50_report.json").write_text(
+Path("/root/evacos2_fire_canary50_artifacts/fire_canary50_report.json").write_text(
     json.dumps(summary, indent=2), encoding="utf-8"
 )
 print(json.dumps(summary, indent=2))
 PY
 
-tar -czf "$ARTIFACT_TGZ" \
-  "$CONFIG" \
-  "$METRICS" \
-  outputs/logs/remote-unsloth-3b-fire-floor-specialist-canary-50 \
-  outputs/training/remote-unsloth-3b-fire-floor-specialist-canary-50 \
-  outputs/training/fire_canary50_report.json \
-  outputs/oracle_canary/easy_fire_route_fix_remote.json \
-  2>/tmp/fire_canary50_tar_warnings.log || true
-
+cp -f "$METRICS" "$ARTIFACT_DIR/" 2>/dev/null || true
+cp -rf "$JSONL_DIR" "$ARTIFACT_DIR/logs" 2>/dev/null || true
+cp -rf "$CHECKPOINT_DIR" "$ARTIFACT_DIR/checkpoints" 2>/dev/null || true
+cp -f "$CONFIG" "$ARTIFACT_DIR/" 2>/dev/null || true
+cp -f outputs/oracle_canary/easy_fire_route_fix_remote.json "$ARTIFACT_DIR/" 2>/dev/null || true
+tar -C "$ARTIFACT_DIR" -czf /root/fire_canary50_artifacts.tmp.tgz . 2>/tmp/fire_canary50_tar_warnings.log || true
+mv /root/fire_canary50_artifacts.tmp.tgz "$ARTIFACT_TGZ" 2>/dev/null || true
 cp /tmp/fire_canary50_tar_warnings.log "$ARTIFACT_DIR/" || true
 echo "$TRAIN_EXIT" > "$ARTIFACT_DIR/train_exit_code.txt"
 exit "$TRAIN_EXIT"
