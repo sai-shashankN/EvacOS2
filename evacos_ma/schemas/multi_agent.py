@@ -400,6 +400,7 @@ class RouteBetweenFloorsArgs(_MABase):
     source_floor_id: FloorId
     target_floor_id: FloorId
     civilian_group_count: int = 0
+    stairwell_id: Optional[StairwellId] = None
 
 
 class CallElevatorArgs(_MABase):

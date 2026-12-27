@@ -7,13 +7,15 @@ import logging
 from collections import defaultdict, deque
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Collection
 
-from evacos_ma.models import Building, Elevator, Exit, Room, ScheduledEvent, Stairwell
+from evacos_ma.models import Building, Exit, Room, ScheduledEvent
 
 from procgen._oracle import build_adjacency, min_path_per_floor, run_oracle
 from procgen.generator import GeneratedInstance, Tier, generate_instance
 
 logger = logging.getLogger(__name__)
+PROCGEN_MAX_ATTEMPTS = 20
 
 
 @dataclass(frozen=True)
@@ -31,22 +33,6 @@ def _collect_exits(building: Building) -> dict[str, Exit]:
         for exit_obj in floor.exits:
             exits.setdefault(exit_obj.exit_id, exit_obj)
     return exits
-
-
-def _collect_stairwells(building: Building) -> dict[str, Stairwell]:
-    stairwells: dict[str, Stairwell] = {}
-    for floor in building.floors:
-        for stairwell in floor.stairwells:
-            stairwells.setdefault(stairwell.stairwell_id, stairwell)
-    return stairwells
-
-
-def _collect_elevators(building: Building) -> dict[str, Elevator]:
-    elevators: dict[str, Elevator] = {}
-    for floor in building.floors:
-        for elevator in floor.elevators:
-            elevators.setdefault(elevator.elevator_id, elevator)
-    return elevators
 
 
 def _collect_rooms(building: Building) -> dict[str, Room]:
@@ -67,12 +53,17 @@ def _room_has_t0_path(adj: dict[str, set[str]], exit_ids: set[str], room_id: str
     return False
 
 
-def _check_connectivity(building: Building) -> list[str]:
+def _check_connectivity(building: Building, adj: dict[str, set[str]]) -> list[str]:
     reasons: list[str] = []
-    adj = build_adjacency(building)
     exit_ids = {exit_id for exit_id, exit_obj in _collect_exits(building).items() if not exit_obj.blocked}
     for floor in building.floors:
         for room in floor.rooms:
+            if not room.accessible or not room.hazard.passable:
+                if room.occupancy.total > 0:
+                    reasons.append(
+                        f"Occupied room {room.room_id} on floor {floor.floor_id} is inaccessible at t=0"
+                    )
+                continue
             if not _room_has_t0_path(adj, exit_ids, room.room_id):
                 reasons.append(
                     f"Room {room.room_id} on floor {floor.floor_id} has no path to exit at t=0"
@@ -80,50 +71,32 @@ def _check_connectivity(building: Building) -> list[str]:
     return reasons
 
 
-def _check_inter_floor_connectivity(building: Building) -> list[str]:
+def _check_stair_free_routes(building: Building) -> list[str]:
+    adj = build_adjacency(building, allow_stairs=False)
+    exit_ids = {exit_id for exit_id, exit_obj in _collect_exits(building).items() if not exit_obj.blocked}
+    return [
+        f"Mobility-impaired civilians in room {room.room_id} on floor {room.floor_id} "
+        "have no stair-free path to exit at t=0"
+        for room in _collect_rooms(building).values()
+        if room.occupancy.mobility_impaired > 0 and room.accessible and room.hazard.passable
+        and not _room_has_t0_path(adj, exit_ids, room.room_id)
+    ]
+
+
+def _check_inter_floor_connectivity(building: Building, adj: dict[str, set[str]]) -> list[str]:
     reasons: list[str] = []
-    rooms = _collect_rooms(building)
+    room_floors = {room_id: room.floor_id for room_id, room in _collect_rooms(building).items()}
     sink_floors = {
         exit_obj.floor_id
         for exit_obj in _collect_exits(building).values()
-        if not exit_obj.blocked
+        if exit_obj.exit_id in adj.get(exit_obj.adjacent_room_id, set())
     }
-    floor_graph: dict[int, set[int]] = defaultdict(set)
-
-    for stairwell in _collect_stairwells(building).values():
-        if stairwell.blocked:
-            continue
-        ordered = sorted(stairwell.floor_ids)
-        for lo, hi in zip(ordered, ordered[1:]):
-            lo_room = rooms.get(stairwell.entry_room_ids[lo])
-            hi_room = rooms.get(stairwell.entry_room_ids[hi])
-            if lo_room is None or hi_room is None:
-                continue
-            if not (lo_room.accessible and lo_room.hazard.passable and hi_room.accessible and hi_room.hazard.passable):
-                continue
-            floor_graph[lo].add(hi)
-            floor_graph[hi].add(lo)
-
-    for elevator in _collect_elevators(building).values():
-        if not elevator.operational:
-            continue
-        rooms_by_floor = {
-            room.floor_id: room
-            for floor in building.floors
-            for room in floor.rooms
-            if elevator.elevator_id in room.adjacent_node_ids
-        }
-        ordered = sorted(rooms_by_floor)
-        for lo, hi in zip(ordered, ordered[1:]):
-            lo_room = rooms_by_floor[lo]
-            hi_room = rooms_by_floor[hi]
-            if not (lo_room.accessible and lo_room.hazard.passable and hi_room.accessible and hi_room.hazard.passable):
-                continue
-            floor_graph[lo].add(hi)
-            floor_graph[hi].add(lo)
-
-    for floor in building.floors:
-        floor_graph.setdefault(floor.floor_id, set())
+    floor_graph: dict[int, set[int]] = {floor.floor_id: set() for floor in building.floors}
+    for source, targets in adj.items():
+        source_floor = room_floors[source]
+        for target in targets:
+            if target in room_floors and room_floors[target] != source_floor:
+                floor_graph[source_floor].add(room_floors[target])
 
     for floor in sorted(floor_graph):
         visited = {floor}
@@ -146,11 +119,12 @@ def _check_inter_floor_connectivity(building: Building) -> list[str]:
     return reasons
 
 
-def _find_earliest_blockage(building: Building, scheduled_events: list[ScheduledEvent]) -> int | None:
+def _find_earliest_blockage(
+    building: Building, scheduled_events: list[ScheduledEvent], adj: dict[str, set[str]],
+) -> int | None:
     if not scheduled_events:
         return None
 
-    adj = build_adjacency(building)
     exit_ids = {exit_id for exit_id, exit_obj in _collect_exits(building).items() if not exit_obj.blocked}
     rooms = _collect_rooms(building)
     blocked_rooms = {
@@ -198,14 +172,17 @@ def validate(instance: GeneratedInstance) -> ValidationReport:
     events = instance.scheduled_events
     reasons: list[str] = []
 
-    reasons.extend(_check_connectivity(building))
-    reasons.extend(_check_inter_floor_connectivity(building))
+    adj = build_adjacency(building)
+    reasons.extend(_check_connectivity(building, adj))
+    reasons.extend(_check_inter_floor_connectivity(building, adj))
+    if instance.config.layout_profile is not None:
+        reasons.extend(_check_stair_free_routes(building))
 
     oracle_rate = run_oracle(building, events)
     if oracle_rate < 0.60:
         reasons.append(f"Oracle save rate {oracle_rate:.2%} is below 60% threshold")
 
-    earliest_blockage_round = _find_earliest_blockage(building, events)
+    earliest_blockage_round = _find_earliest_blockage(building, events, adj)
     threshold = instance.config.min_playable_blockage_round
     if earliest_blockage_round is not None and earliest_blockage_round <= threshold:
         reasons.append(
@@ -213,7 +190,7 @@ def validate(instance: GeneratedInstance) -> ValidationReport:
             f"min_playable_blockage_round={threshold} "
             "(instance is impossible before the policy can act)"
         )
-    paths = min_path_per_floor(building)
+    paths = min_path_per_floor(building, adjacency=adj)
 
     return ValidationReport(
         valid=not reasons,
@@ -237,13 +214,19 @@ def regenerate_until_valid(
     seed: int,
     tier: Tier,
     disaster_family: str,
-    max_attempts: int = 20,
+    max_attempts: int = PROCGEN_MAX_ATTEMPTS,
+    *,
+    layout_profile: str | None = None,
+    excluded_seeds: Collection[int] = (),
 ) -> tuple[GeneratedInstance, ValidationReport] | None:
     family = disaster_family if isinstance(disaster_family, str) else disaster_family.value
 
+    layout_args = {} if layout_profile is None else {"layout_profile": layout_profile}
     for attempt in range(max_attempts):
         attempt_seed = seed + attempt
-        instance = generate_instance(attempt_seed, tier, family)
+        if attempt_seed in excluded_seeds:
+            continue
+        instance = generate_instance(attempt_seed, tier, family, **layout_args)
         report = validate(instance)
         if report.valid:
             return instance, report

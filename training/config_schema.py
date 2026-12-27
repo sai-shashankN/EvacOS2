@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from procgen.generator import LAYOUT_PROFILES
 
 # EVAL_SEEDS from curriculum — used for validation
 _EVAL_SEEDS_SET = frozenset({42, 123, 456, 789, 1024})
@@ -232,6 +233,14 @@ class RolloutConfig(BaseModel):
         default_factory=lambda: ["fire", "flood", "gas"]
     )
     tier_schedule: list[TierScheduleBlock] | None = None
+    layout_profiles: list[str] = Field(default_factory=list)
+
+    @field_validator("layout_profiles")
+    @classmethod
+    def validate_layout_profiles(cls, value: list[str]) -> list[str]:
+        if len(value) != len(set(value)) or set(value) - set(LAYOUT_PROFILES):
+            raise ValueError(f"rollout.layout_profiles must contain unique choices from {LAYOUT_PROFILES}")
+        return value
 
     @field_validator("candidates_per_floor_prompt")
     @classmethod

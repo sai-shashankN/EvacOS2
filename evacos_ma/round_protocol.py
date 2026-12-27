@@ -26,6 +26,7 @@ from evacos_ma.arbitration import Arbitrator
 from evacos_ma.directives import DirectiveStore
 from evacos_ma.permissions import validate_action_for_role
 from evacos_ma.schemas.multi_agent import (
+    ACTION_TYPE_TO_ARGS,
     ActionEnvelopeMA,
     ActionTypeMA,
     AgentId,
@@ -56,7 +57,6 @@ class RoundResult:
         "round_events",
         "override_applied",
         "counterfactual_deltas",
-        "apply_deltas",
         "directive_issued_count",
         "directive_addressed_count",
         "priority_directive_issued_count",
@@ -79,7 +79,6 @@ class RoundResult:
         round_events: list[dict[str, Any]],
         override_applied: dict[str, str] | None = None,
         counterfactual_deltas: dict[str, float] | None = None,
-        apply_deltas: dict[str, dict[str, int]] | None = None,
         directive_issued_count: int = 0,
         directive_addressed_count: int = 0,
         priority_directive_issued_count: int = 0,
@@ -99,7 +98,6 @@ class RoundResult:
         self.round_events = round_events
         self.override_applied = override_applied or {}
         self.counterfactual_deltas = counterfactual_deltas or {}
-        self.apply_deltas = apply_deltas or {}
         self.directive_issued_count = directive_issued_count
         self.directive_addressed_count = directive_addressed_count
         self.priority_directive_issued_count = priority_directive_issued_count
@@ -714,29 +712,41 @@ class RoundProtocol:
                         "reason": f"invalid_override_target: {target_agent}",
                     })
                 else:
-                    original_action = validated_floor_actions[target_agent]
-
-                    # Counterfactual scoring
                     replacement_action = ActionEnvelopeMA(
                         episode_id=ep.episode_id,
                         round_id=round_id,
                         agent_id=target_agent,
                         action_id=f"override_{orchestrator_action.action_id}",
                         action_type=replacement_type,
-                        arguments=replacement_args,
+                        arguments=replacement_args if isinstance(replacement_args, dict) else {},
                     )
-
-                    cfd = _compute_counterfactual_delta(
-                        env, ep, original_action, replacement_action, horizon=3,
-                    )
-                    counterfactual_deltas[target_agent] = cfd
-
-                    # Replace the floor's action
-                    validated_floor_actions[target_agent] = replacement_action
-                    override_targets[target_agent] = replacement_action
-                    override_applied[target_agent] = orchestrator_action.arguments.get("rationale", "orchestrator_override")
-
-                    self._mark_addressed_handoffs_for_floor(handoff_store, target_agent)
+                    role_check = validate_action_for_role(replacement_action, AgentRole.floor_agent)
+                    try:
+                        if not isinstance(replacement_args, dict):
+                            raise ValueError("replacement arguments must be an object")
+                        ACTION_TYPE_TO_ARGS[replacement_type].model_validate(replacement_args)
+                    except ValueError:
+                        replacement_error = "invalid_override_replacement_arguments"
+                    else:
+                        replacement_error = (
+                            _validate_known_action_targets(env, ep, replacement_action)
+                            if role_check.valid else role_check.reason
+                        )
+                    if replacement_error is not None:
+                        rejections.append({
+                            "agent_id": orchestrator_action.agent_id,
+                            "action_id": orchestrator_action.action_id,
+                            "action_type": orchestrator_action.action_type.value,
+                            "reason": replacement_error,
+                        })
+                    else:
+                        original_action = validated_floor_actions[target_agent]
+                        counterfactual_deltas[target_agent] = _compute_counterfactual_delta(
+                            env, ep, original_action, replacement_action, horizon=3,
+                        )
+                        validated_floor_actions[target_agent] = replacement_action
+                        override_targets[target_agent] = replacement_action
+                        override_applied[target_agent] = orchestrator_action.arguments.get("rationale", "orchestrator_override")
 
         # --- Step 5: record handoff escalations ---
         for agent_id, action in list(validated_floor_actions.items()):
@@ -778,18 +788,35 @@ class RoundProtocol:
         all_rejections = rejections + arb_result.rejections
 
         # --- Step 8: apply accepted actions atomically ---
-        apply_deltas = self._apply(env, ep, arb_result.accepted)
+        applied, apply_rejections = self._apply(env, ep, arb_result.accepted)
+        all_rejections.extend(apply_rejections)
+        if orchestrator_action is not None and override_targets:
+            applied_ids = {action.action_id for action in applied}
+            for target_agent, replacement in override_targets.items():
+                if replacement.action_id in applied_ids:
+                    self._mark_addressed_handoffs_for_floor(handoff_store, target_agent)
+                    continue
+                override_applied.pop(target_agent, None)
+                counterfactual_deltas.pop(target_agent, None)
+                for rejection in all_rejections:
+                    if rejection["action_id"] == replacement.action_id:
+                        rejection["agent_id"] = orchestrator_action.agent_id
+                        rejection["action_id"] = orchestrator_action.action_id
+                        rejection["action_type"] = orchestrator_action.action_type.value
+                        rejection["reason"] = f"override_replacement_rejected: {rejection['reason']}"
+        rejected_ids = {(rejection["agent_id"], rejection["action_id"]) for rejection in all_rejections}
 
         # --- Step 9: emit ---
         return RoundResult(
-            accepted_actions=arb_result.accepted,
+            accepted_actions=[
+                action for action in applied if (action.agent_id, action.action_id) not in rejected_ids
+            ],
             rejected_actions=all_rejections,
             reservation_trace=arb_result.reservation_trace,
             arbitration_trace=arb_result.arbitration_trace,
             round_events=round_events,
             override_applied=override_applied,
             counterfactual_deltas=counterfactual_deltas,
-            apply_deltas=apply_deltas,
             directive_issued_count=directive_issued_count,
             directive_addressed_count=directive_addressed_count,
             priority_directive_issued_count=priority_directive_issued_count,
@@ -803,33 +830,24 @@ class RoundProtocol:
             priority_rejection_reason=priority_rejection_reason,
         )
 
-    def _apply(self, env: Any, ep: Any, accepted: list[ActionEnvelopeMA]) -> dict[str, dict[str, int]]:
-        """Apply accepted actions to the episode state.
-
-        Reuses the counterfactual action effect model on live episode state so
-        arbitration and real mutation stay aligned.
-        """
-        per_agent: dict[str, dict[str, int]] = {}
-        if not accepted:
-            return per_agent
-
-        seed = _counterfactual_seed(ep.episode_id, ep.step, "_apply")
-        rng = random.Random(seed)
+    def _apply(
+        self, env: Any, ep: Any, accepted: list[ActionEnvelopeMA],
+    ) -> tuple[list[ActionEnvelopeMA], list[dict[str, Any]]]:
+        """Apply physical actions in arbitration order against the live state."""
+        applied = []
+        rejections = []
         for action in accepted:
-            pre_saved = ep.civilians_saved.total
-            pre_lost = ep.civilians_lost.total
-            _apply_counterfactual_action(env, ep, action, rng)
-            post_saved = ep.civilians_saved.total
-            post_lost = ep.civilians_lost.total
-            if action.action_type == ActionTypeMA.lockdown_room:
-                room_id = action.arguments.get("room_id", "")
-                engine = env._engines.get(ep.episode_id)
-                if engine is not None and room_id:
-                    engine._room_accessibility[room_id] = False
-            entry = per_agent.setdefault(action.agent_id, {"saved": 0, "lost": 0})
-            entry["saved"] += post_saved - pre_saved
-            entry["lost"] += post_lost - pre_lost
-        return per_agent
+            reason = env._apply_multi_agent_action(ep, action)
+            if reason is None:
+                applied.append(action)
+            else:
+                rejections.append({
+                    "agent_id": action.agent_id,
+                    "action_id": action.action_id,
+                    "action_type": action.action_type.value,
+                    "reason": reason,
+                })
+        return applied, rejections
 
     def _mark_addressed_handoffs_for_directive(
         self,

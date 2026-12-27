@@ -398,8 +398,9 @@ def test_run_comparison_defaults_to_supported_routed_specialist_families(
             label,
             output_dir,
             normalizer_snapshot=None,
+            scenario_suite=None,
         ):
-            del policy_factory, normalizer_snapshot, max_rounds
+            del policy_factory, normalizer_snapshot, max_rounds, scenario_suite
             family_values = tuple(
                 family.value if hasattr(family, "value") else str(family)
                 for family in disaster_families
@@ -495,12 +496,10 @@ def test_trained_factory_rebuilds_floor_only_stub_orchestrator_checkpoint(
         assert policy.orchestrator_policy.seed == 0
         assert policy.floor_policy["model_name"] == "Qwen/Qwen2.5-3B-Instruct"
         assert policy.floor_policy["adapter"] == str(floor)
-        assert captured == [
-            (
-                "Qwen/Qwen2.5-3B-Instruct",
-                str(floor),
-                {},
-            )
-        ]
+        baseline = module._base_model_factory(checkpoint=ckpt_dir)()
+        assert isinstance(baseline.orchestrator_policy, FakeStubPolicy)
+        assert captured[0][:2] == ("Qwen/Qwen2.5-3B-Instruct", str(floor))
+        assert captured[1][:2] == ("Qwen/Qwen2.5-3B-Instruct", None)
+        assert captured[0][2] == captured[1][2]
     finally:
         shutil.rmtree(tmp_path, ignore_errors=True)

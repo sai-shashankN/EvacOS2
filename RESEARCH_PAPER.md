@@ -1,5 +1,7 @@
 # Evaluating LLM Agent Teams in Real-World-Inspired Scenarios Through Hierarchical Emergency Evacuation
 
+**Artifact status:** The model results below were collected before the civilian accounting repair. The archived fire runs include population overcounts. Results from fresh model inference on the repaired simulator are pending. See [fix.md](fix.md) for the updated evaluation protocol.
+
 **Author:** Sai Shashank Narang  
 **Affiliation:** School of Computer Science and Engineering  
 **Institution:** Lovely Professional University  

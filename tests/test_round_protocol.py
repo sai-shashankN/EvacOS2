@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from evacos_ma.env import EvacEnvironment
 from evacos_ma.round_protocol import RoundProtocol
 from evacos_ma.schemas.multi_agent import ActionEnvelopeMA, ActionTypeMA
@@ -52,6 +54,49 @@ def test_malformed_override_replacement_type_is_rejected_not_coerced():
         for rejection in result.rejected_actions
     )
     assert result.counterfactual_deltas == {}
+
+
+@pytest.mark.parametrize(
+    ("replacement_args", "reason", "original_applied"),
+    [
+        ({"to_room_id": ["F0_R0"]}, "invalid_override_replacement_arguments", True),
+        ({"from_room_id": "F0_R0", "to_room_id": "F0_R0"}, "override_replacement_rejected", False),
+    ],
+)
+def test_invalid_override_replacement_is_attributed_to_the_orchestrator(
+    replacement_args, reason, original_applied,
+):
+    env = EvacEnvironment(validate_population=True)
+    episode_id, _ = env.reset_multi_agent("task_1_fire_easy", seed=42)
+    ep = env.get_internal_state(episode_id)
+    floor_action = ActionEnvelopeMA(
+        episode_id=episode_id, round_id=0, agent_id="floor_0_agent",
+        action_id="floor_wait", action_type=ActionTypeMA.wait,
+    )
+    override = ActionEnvelopeMA(
+        episode_id=episode_id, round_id=0, agent_id="orchestrator",
+        action_id="bad_override", action_type=ActionTypeMA.override_floor_agent,
+        arguments={
+            "target_floor_agent_id": "floor_0_agent",
+            "replacement_action_type": "route_within_floor",
+            "replacement_arguments": replacement_args,
+        },
+    )
+
+    result = RoundProtocol().run_round(
+        env, ep, override, {"floor_0_agent": floor_action}, 0,
+        env._directive_stores[episode_id], env._handoff_stores[episode_id],
+    )
+
+    assert result.override_applied == result.counterfactual_deltas == {}
+    assert (floor_action in result.accepted_actions) is original_applied
+    assert override not in result.accepted_actions
+    assert any(
+        row["agent_id"] == "orchestrator" and row["action_id"] == override.action_id
+        and row["reason"].startswith(reason)
+        for row in result.rejected_actions
+    )
+    env._assert_population(ep)
 
 
 def test_override_with_missing_target_floor_agent_is_rejected():

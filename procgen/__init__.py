@@ -2,6 +2,7 @@
 
 from procgen.generator import (
     GENERATOR_CONFIG_VERSION,
+    LAYOUT_PROFILES,
     GeneratedInstance,
     GeneratorConfig,
     Tier,
@@ -17,6 +18,7 @@ from procgen.validator import (
 
 __all__ = [
     "GENERATOR_CONFIG_VERSION",
+    "LAYOUT_PROFILES",
     "GeneratedInstance",
     "GeneratorConfig",
     "Tier",

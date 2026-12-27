@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 from curriculum.controller import EVAL_SEEDS
 from evacos_ma.env import EvacEnvironment
 from evacos_ma.models import DisasterType
+from procgen.generator import LAYOUT_PROFILES
 
 from evaluation._training_contract import (
     Policy,
@@ -22,7 +23,9 @@ from evaluation._training_contract import (
     route_scope,
 )
 
-SCHEMA_VERSION = "2026.04.24"
+SCHEMA_VERSION = "2026.12.06"
+CONTROLLED_SUITE = "evacos2-controlled-v1"
+PROCEDURAL_SUITE = "evacos2-procedural-v1"
 DEFAULT_DISASTER_FAMILIES: tuple[DisasterType, ...] = (
     DisasterType.fire,
     DisasterType.flood,
@@ -52,6 +55,8 @@ class AggregateStats(BaseModel):
     raw_reward: dict[str, SummaryStats] = Field(default_factory=dict)
     normalized_reward: dict[str, SummaryStats] = Field(default_factory=dict)
     save_rate: SummaryStats = Field(default_factory=SummaryStats)
+    loss_rate: SummaryStats = Field(default_factory=SummaryStats)
+    unresolved_rate: SummaryStats = Field(default_factory=SummaryStats)
     invalid_action_rate: SummaryStats = Field(default_factory=SummaryStats)
     override_win_rate: SummaryStats = Field(default_factory=SummaryStats)
     wall_clock_s: SummaryStats = Field(default_factory=SummaryStats)
@@ -78,6 +83,8 @@ class EpisodeResult(BaseModel):
     civilians_lost: int = 0
     civilians_remaining: int = 0
     save_rate: float = 0.0
+    loss_rate: float = 0.0
+    unresolved_rate: float = 0.0
     eval_score_pct: float = 0.0
     invalid_action_rate: float = 0.0
     override_win_rate: float = 0.0
@@ -85,6 +92,9 @@ class EpisodeResult(BaseModel):
     action_type_counts_by_role: dict[str, dict[str, int]] = Field(default_factory=dict)
     parse_status_counts: dict[str, int] = Field(default_factory=dict)
     parse_status_counts_by_role: dict[str, dict[str, int]] = Field(default_factory=dict)
+    invalid_action_counts_by_role: dict[str, int] = Field(default_factory=dict)
+    parse_failure_counts_by_role: dict[str, int] = Field(default_factory=dict)
+    simulator_rejection_counts_by_role: dict[str, int] = Field(default_factory=dict)
     floor_route_missing_target_count: int = 0
     floor_route_missing_target_rate: float = 0.0
     wait_rate: float = 0.0
@@ -95,6 +105,9 @@ class EpisodeResult(BaseModel):
     normalized_reward_by_role: dict[str, float] = Field(default_factory=dict)
     scope_policy_key: str = "generalist"
     scope_route_reason: str = "not_routed"
+    scenario_suite: str = CONTROLLED_SUITE
+    layout_profile: str | None = None
+    layout_seed: int | None = None
     schema_version: str = SCHEMA_VERSION
 
 
@@ -108,6 +121,9 @@ class FixedSuiteResult(BaseModel):
     normalizer_z_scored: bool = False
     episodes: list[EpisodeResult]
     aggregate: AggregateStats
+    scenario_suite: str = CONTROLLED_SUITE
+    layout_profile: str | None = None
+    max_rounds: int | None = None
     schema_version: str = SCHEMA_VERSION
 
 
@@ -185,16 +201,6 @@ def _eval_score_pct(*, save_rate: float, invalid_action_rate: float) -> float:
     return 100.0 * _clamp01(save_rate) * _clamp01(valid_multiplier)
 
 
-def _bounded_civilian_counts(*, total: int, saved: int, lost: int) -> tuple[int, int, int]:
-    """Return evaluation-safe counts even if a simulator trace double-counts a cohort."""
-
-    bounded_total = max(int(total), 1)
-    bounded_saved = max(0, min(int(saved), bounded_total))
-    bounded_lost = max(0, min(int(lost), bounded_total - bounded_saved))
-    bounded_remaining = max(0, bounded_total - bounded_saved - bounded_lost)
-    return bounded_saved, bounded_lost, bounded_remaining
-
-
 def _resolve_reward_config(
     reward_config: Mapping[str, object] | None,
     rationale_mode: str,
@@ -267,6 +273,7 @@ def _build_episode_result(
     batch_result: object,
     env: EvacEnvironment,
     scope_decision: ScopeDecision,
+    scenario_suite: str = CONTROLLED_SUITE,
 ) -> EpisodeResult:
     actual_episode_id = batch_result.episode_id
     action_rows = [
@@ -292,13 +299,26 @@ def _build_episode_result(
     )
     action_counts_by_role: dict[str, Counter[str]] = defaultdict(Counter)
     parse_status_counts_by_role: dict[str, Counter[str]] = defaultdict(Counter)
+    invalid_actions_by_role: Counter[str] = Counter()
+    parse_failures_by_role: Counter[str] = Counter()
+    simulator_rejections_by_role: Counter[str] = Counter()
     floor_action_count = 0
     floor_route_missing_target_count = 0
     for row in action_rows:
         agent_id = str(row.get("agent_id", ""))
         role = "orchestrator" if agent_id == "orchestrator" else "floor_agent"
         action_counts_by_role[role][str(row.get("action_type", "unknown"))] += 1
-        parse_status_counts_by_role[role][str(row.get("parse_status", "missing"))] += 1
+        parse_status = str(row.get("parse_status") or "missing")
+        parse_status_counts_by_role[role][parse_status] += 1
+        if not row.get("valid", True):
+            invalid_actions_by_role[role] += 1
+            rejection = row.get("rejection_reason")
+            if rejection == "env_rejected" or (
+                rejection is None and parse_status in {"ok", "salvaged_invalid_json"}
+            ):
+                simulator_rejections_by_role[role] += 1
+            elif rejection == "parse_error" or (rejection is None and parse_status != "missing"):
+                parse_failures_by_role[role] += 1
         if role == "floor_agent":
             floor_action_count += 1
             if _is_floor_route_missing_target(row):
@@ -314,15 +334,21 @@ def _build_episode_result(
         if row.get("action_id") in override_ids and float(row.get("counterfactual_delta", 0.0)) > 0
     )
     summary = summary_rows[-1] if summary_rows else {}
+    layout_profile = summary.get("layout_profile")
 
     state = env.get_internal_state(actual_episode_id)
-    total_civilians = max(state.total_civilians.total, 1)
-    saved, lost, remaining = _bounded_civilian_counts(
-        total=total_civilians,
-        saved=state.civilians_saved.total,
-        lost=state.civilians_lost.total,
-    )
-    save_rate = float(saved / total_civilians)
+    total_civilians = state.total_civilians.total
+    saved = state.civilians_saved.total
+    lost = state.civilians_lost.total
+    remaining = total_civilians - saved - lost
+    if min(total_civilians, saved, lost, remaining) < 0:
+        raise ValueError(
+            f"Civilian accounting failed for {family}/{tier} seed={seed} "
+            f"round={batch_result.num_rounds}: total={total_civilians}, "
+            f"saved={saved}, lost={lost}, remaining={remaining}"
+        )
+    denominator = max(total_civilians, 1)
+    save_rate = saved / denominator
 
     floor_raw = _mean(
         value for key, value in batch_result.total_raw_reward_by_role.items() if key != "orchestrator"
@@ -332,7 +358,10 @@ def _build_episode_result(
     )
 
     return EpisodeResult(
-        episode_id=_deterministic_episode_id(label, rationale_mode, tier, seed, family),
+        episode_id=(
+            _deterministic_episode_id(label, rationale_mode, tier, seed, family)
+            + (f":{layout_profile}" if layout_profile else "")
+        ),
         label=label,
         tier=tier,
         seed=seed,
@@ -352,6 +381,8 @@ def _build_episode_result(
         civilians_lost=int(lost),
         civilians_remaining=int(remaining),
         save_rate=save_rate,
+        loss_rate=lost / denominator,
+        unresolved_rate=remaining / denominator,
         eval_score_pct=_eval_score_pct(
             save_rate=save_rate,
             invalid_action_rate=float(invalid_count / action_count) if action_count else 0.0,
@@ -368,6 +399,9 @@ def _build_episode_result(
             role: {key: int(value) for key, value in sorted(counts.items())}
             for role, counts in sorted(parse_status_counts_by_role.items())
         },
+        invalid_action_counts_by_role=dict(invalid_actions_by_role),
+        parse_failure_counts_by_role=dict(parse_failures_by_role),
+        simulator_rejection_counts_by_role=dict(simulator_rejections_by_role),
         floor_route_missing_target_count=int(floor_route_missing_target_count),
         floor_route_missing_target_rate=(
             float(floor_route_missing_target_count / floor_action_count)
@@ -406,6 +440,9 @@ def _build_episode_result(
         },
         scope_policy_key=scope_decision.policy_key,
         scope_route_reason=scope_decision.reason,
+        scenario_suite=scenario_suite,
+        layout_profile=layout_profile,
+        layout_seed=summary.get("layout_seed"),
     )
 
 
@@ -424,6 +461,8 @@ def _build_aggregate(episodes: Sequence[EpisodeResult]) -> AggregateStats:
         raw_reward=raw_reward,
         normalized_reward=normalized_reward,
         save_rate=_summary([episode.save_rate for episode in episodes]),
+        loss_rate=_summary([episode.loss_rate for episode in episodes]),
+        unresolved_rate=_summary([episode.unresolved_rate for episode in episodes]),
         invalid_action_rate=_summary([episode.invalid_action_rate for episode in episodes]),
         override_win_rate=_summary([episode.override_win_rate for episode in episodes]),
         wall_clock_s=_summary([episode.wall_clock_s for episode in episodes]),
@@ -499,8 +538,22 @@ def run_fixed_suite(
     output_dir: Path = Path("outputs/evals"),
     normalizer_snapshot: dict | None = None,
     reward_config: Mapping[str, object] | None = None,
+    scenario_suite: str = CONTROLLED_SUITE,
+    environment_factory: Callable[[], EvacEnvironment] | None = None,
+    layout_profile: str | None = None,
 ) -> FixedSuiteResult:
-    tiers = _validate_easy_only_tiers(tiers)
+    if layout_profile is not None and (
+        scenario_suite != PROCEDURAL_SUITE or layout_profile not in LAYOUT_PROFILES
+    ):
+        raise ValueError(f"Layout profiles require the {PROCEDURAL_SUITE} suite and one of {LAYOUT_PROFILES}")
+    if scenario_suite == CONTROLLED_SUITE:
+        tiers = _validate_easy_only_tiers(tiers)
+    elif scenario_suite == PROCEDURAL_SUITE:
+        tiers = tuple(str(tier).strip().lower() for tier in tiers)
+        if not tiers or set(tiers) - {"easy", "medium", "hard"}:
+            raise ValueError("The procedural suite requires easy, medium, or hard tiers.")
+    else:
+        raise ValueError(f"Unknown scenario suite {scenario_suite!r}")
     families = [_coerce_family(family) for family in disaster_families]
     episodes: list[EpisodeResult] = []
     policy_cache: dict[str, Policy] = {}
@@ -509,7 +562,11 @@ def run_fixed_suite(
     for tier in tiers:
         for seed in seeds:
             for family in families:
-                env = EvacEnvironment()
+                env = (
+                    EvacEnvironment(validate_population=True)
+                    if environment_factory is None
+                    else environment_factory()
+                )
                 curriculum = FixedTierCurriculum(tier)
                 scope_decision = route_scope(
                     {
@@ -537,6 +594,7 @@ def run_fixed_suite(
                     rationale_mode=rationale_mode,
                     reward_config=resolved_reward_config,
                     cleanup_env_episodes=False,
+                    **({"layout_profiles": (layout_profile,)} if layout_profile is not None else {}),
                 )
                 # Eval-purity contract is enforced by `is_eval=True` flowing into
                 # `collect_batch -> collect_episode -> normalize_per_role(update=False)`.
@@ -553,6 +611,7 @@ def run_fixed_suite(
                     batch_result=results[0],
                     env=env,
                     scope_decision=scope_decision,
+                    scenario_suite=scenario_suite,
                 )
                 episodes.append(episode)
 
@@ -567,6 +626,9 @@ def run_fixed_suite(
         normalizer_z_scored=_snapshot_has_zscore_state(normalizer_snapshot),
         episodes=episodes,
         aggregate=_build_aggregate(episodes),
+        scenario_suite=scenario_suite,
+        layout_profile=layout_profile,
+        max_rounds=max_rounds,
     )
     _write_result(result, output_dir / f"fixed_suite_{label}_{rationale_mode}.json")
     return result

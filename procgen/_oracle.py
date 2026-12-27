@@ -15,16 +15,17 @@ from evacos_ma.models import (
 )
 
 
-def build_adjacency(building: Building) -> dict[str, set[str]]:
-    """Return adjacency map from graph edges plus exit links."""
-    adj: dict[str, set[str]] = defaultdict(set)
-    for edge in building.graph_edges:
-        adj[edge.from_id].add(edge.to_id)
-    for floor in building.floors:
-        for exit_obj in floor.exits:
-            if not exit_obj.blocked:
-                adj[exit_obj.adjacent_room_id].add(exit_obj.exit_id)
-                adj[exit_obj.exit_id].add(exit_obj.adjacent_room_id)
+def build_adjacency(building: Building, *, allow_stairs: bool = True) -> dict[str, set[str]]:
+    """Return the initial room graph using only physically usable links."""
+    adj, metadata = _build_edge_metadata(building)
+    if not allow_stairs:
+        return {
+            source: {
+                target for target in targets
+                if any(kind != "stairwell" for kind, _ in metadata[source, target])
+            }
+            for source, targets in adj.items()
+        }
     return adj
 
 
@@ -60,72 +61,99 @@ def _room_floor_lookup(building: Building) -> dict[str, int]:
     return {room.room_id: room.floor_id for floor in building.floors for room in floor.rooms}
 
 
+EdgeMode = tuple[str, str | None]
+
+
 def _build_edge_metadata(
     building: Building,
-) -> tuple[dict[str, set[str]], dict[tuple[str, str], tuple[str, str | None]]]:
-    adj = build_adjacency(building)
-    metadata: dict[tuple[str, str], tuple[str, str | None]] = {}
-    for edge in building.graph_edges:
-        metadata[(edge.from_id, edge.to_id)] = (edge.edge_type, None)
+) -> tuple[dict[str, set[str]], dict[tuple[str, str], list[EdgeMode]]]:
+    adj: dict[str, set[str]] = defaultdict(set)
+    metadata: dict[tuple[str, str], list[EdgeMode]] = defaultdict(list)
+    open_rooms = {
+        room_id: room
+        for room_id, room in _collect_rooms(building).items()
+        if room.accessible and room.hazard.passable
+    }
+    graph_edges = {(edge.from_id, edge.to_id, edge.edge_type) for edge in building.graph_edges}
 
-    for stairwell in _collect_stairwells(building).values():
-        if stairwell.blocked:
+    def add_link(source: str, target: str, kind: str, resource: str | None = None) -> None:
+        if source in open_rooms and target in open_rooms and (source, target, kind) in graph_edges:
+            adj[source].add(target)
+            metadata[source, target].append((kind, resource))
+
+    for floor in building.floors:
+        for corridor in floor.corridors:
+            if corridor.hazard.passable:
+                add_link(corridor.from_node_id, corridor.to_node_id, "corridor")
+                add_link(corridor.to_node_id, corridor.from_node_id, "corridor")
+
+    for stairwell in sorted(_collect_stairwells(building).values(), key=lambda item: item.stairwell_id):
+        if stairwell.blocked or stairwell.capacity_per_step <= 0:
             continue
         ordered = sorted(stairwell.floor_ids)
         for lo, hi in zip(ordered, ordered[1:]):
-            lo_room = stairwell.entry_room_ids[lo]
-            hi_room = stairwell.entry_room_ids[hi]
-            metadata[(lo_room, hi_room)] = ("stairwell", stairwell.stairwell_id)
-            metadata[(hi_room, lo_room)] = ("stairwell", stairwell.stairwell_id)
+            lo_room = open_rooms.get(stairwell.entry_room_ids.get(lo, ""))
+            hi_room = open_rooms.get(stairwell.entry_room_ids.get(hi, ""))
+            if lo_room is not None and hi_room is not None and lo_room.floor_id == lo and hi_room.floor_id == hi:
+                add_link(lo_room.room_id, hi_room.room_id, "stairwell", stairwell.stairwell_id)
+                add_link(hi_room.room_id, lo_room.room_id, "stairwell", stairwell.stairwell_id)
 
-    for elevator in _collect_elevators(building).values():
-        if not elevator.operational:
+    for elevator in sorted(_collect_elevators(building).values(), key=lambda item: item.elevator_id):
+        if not elevator.operational or elevator.capacity <= 0:
             continue
         rooms_sorted = sorted(
             (room.floor_id, room.room_id)
             for floor in building.floors
             for room in floor.rooms
-            if elevator.elevator_id in room.adjacent_node_ids
+            if room.floor_id in elevator.floor_ids and elevator.elevator_id in room.adjacent_node_ids
         )
-        for (_, lo_room), (_, hi_room) in zip(rooms_sorted, rooms_sorted[1:]):
-            metadata[(lo_room, hi_room)] = ("elevator", elevator.elevator_id)
-            metadata[(hi_room, lo_room)] = ("elevator", elevator.elevator_id)
+        for (lo, lo_room), (hi, hi_room) in zip(rooms_sorted, rooms_sorted[1:]):
+            if lo != hi:
+                add_link(lo_room, hi_room, "elevator", elevator.elevator_id)
+                add_link(hi_room, lo_room, "elevator", elevator.elevator_id)
 
-    for floor in building.floors:
-        for exit_obj in floor.exits:
-            if not exit_obj.blocked:
-                metadata[(exit_obj.adjacent_room_id, exit_obj.exit_id)] = ("corridor", None)
-                metadata[(exit_obj.exit_id, exit_obj.adjacent_room_id)] = ("corridor", None)
+    for exit_obj in _collect_exits(building).values():
+        room = open_rooms.get(exit_obj.adjacent_room_id)
+        if not exit_obj.blocked and room is not None and room.floor_id == exit_obj.floor_id:
+            adj[room.room_id].add(exit_obj.exit_id)
+            metadata[room.room_id, exit_obj.exit_id].append(("corridor", None))
 
     return adj, metadata
 
 
-def shortest_path_to_exit(building: Building, start_room_id: str) -> int | None:
-    adj = build_adjacency(building)
+def _distances_to_exits(
+    building: Building, adjacency: dict[str, set[str]],
+) -> dict[str, int]:
+    predecessors: dict[str, set[str]] = defaultdict(set)
+    for source, destinations in adjacency.items():
+        for target in destinations:
+            predecessors[target].add(source)
     exit_ids = {exit_id for exit_id, exit_obj in _collect_exits(building).items() if not exit_obj.blocked}
-    queue: deque[tuple[str, int]] = deque([(start_room_id, 0)])
-    visited = {start_room_id}
+    distances = dict.fromkeys(exit_ids, 0)
+    queue = deque(exit_ids)
     while queue:
-        node, dist = queue.popleft()
-        for neighbor in sorted(adj.get(node, [])):
-            if neighbor in exit_ids:
-                return dist + 1
-            if neighbor not in visited:
-                visited.add(neighbor)
-                queue.append((neighbor, dist + 1))
-    return None
+        node = queue.popleft()
+        for neighbor in predecessors[node]:
+            if neighbor not in distances:
+                distances[neighbor] = distances[node] + 1
+                queue.append(neighbor)
+    return distances
 
 
-def min_path_per_floor(building: Building) -> dict[int, int]:
-    result: dict[int, int] = {}
-    for floor in building.floors:
-        best: int | None = None
-        for room in floor.rooms:
-            distance = shortest_path_to_exit(building, room.room_id)
-            if distance is not None and (best is None or distance < best):
-                best = distance
-        result[floor.floor_id] = best if best is not None else -1
-    return result
+def shortest_path_to_exit(building: Building, start_room_id: str) -> int | None:
+    return _distances_to_exits(building, build_adjacency(building)).get(start_room_id)
+
+
+def min_path_per_floor(
+    building: Building, *, adjacency: dict[str, set[str]] | None = None,
+) -> dict[int, int]:
+    distances = _distances_to_exits(building, build_adjacency(building) if adjacency is None else adjacency)
+    return {
+        floor.floor_id: min(
+            (distances[room.room_id] for room in floor.rooms if room.room_id in distances), default=-1,
+        )
+        for floor in building.floors
+    }
 
 
 def _cohort_count(occupancy: Occupancy, cohort: str) -> int:
@@ -142,11 +170,12 @@ def _subtract_from_occupancy(occupancy: Occupancy, cohort: str, count: int) -> N
 
 def _bfs_next_hop(
     adj: dict[str, set[str]],
-    edge_meta: dict[tuple[str, str], tuple[str, str | None]],
+    edge_meta: dict[tuple[str, str], list[EdgeMode]],
     start: str,
     targets: set[str],
     blocked_rooms: set[str],
     cohort: str,
+    blocked_resources: set[str],
 ) -> tuple[str, str, str | None] | None:
     if start in targets:
         return start, "corridor", None
@@ -159,9 +188,13 @@ def _bfs_next_hop(
                 continue
             if neighbor in blocked_rooms and neighbor not in targets:
                 continue
-            path_kind, resource_id = edge_meta.get((node, neighbor), ("corridor", None))
-            if cohort == "mobility_impaired" and path_kind == "stairwell":
+            mode = next((
+                (kind, resource) for kind, resource in edge_meta[node, neighbor]
+                if resource not in blocked_resources and (cohort != "mobility_impaired" or kind != "stairwell")
+            ), None)
+            if mode is None:
                 continue
+            path_kind, resource_id = mode
             next_first = first_edge or (neighbor, path_kind, resource_id)
             if neighbor in targets:
                 return next_first
@@ -249,6 +282,7 @@ def run_oracle(building: Building, scheduled_events: list[ScheduledEvent]) -> fl
             if elevator_id not in down_elevators
         }
         exit_budget = {exit_id: 10 for exit_id in exit_ids}
+        blocked_resources = blocked_stairwells | down_elevators
 
         for room_id in sorted(room_occ):
             if room_id in blocked_rooms:
@@ -258,7 +292,9 @@ def run_oracle(building: Building, scheduled_events: list[ScheduledEvent]) -> fl
                 if count <= 0:
                     continue
 
-                next_hop = _bfs_next_hop(adj, edge_meta, room_id, exit_ids, blocked_rooms, cohort)
+                next_hop = _bfs_next_hop(
+                    adj, edge_meta, room_id, exit_ids, blocked_rooms, cohort, blocked_resources,
+                )
                 if next_hop is None:
                     continue
 

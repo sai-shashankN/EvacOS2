@@ -5,9 +5,11 @@ from __future__ import annotations
 import csv
 import json
 import math
+from collections import defaultdict
 from pathlib import Path
 from typing import Callable, Sequence
 
+import numpy as np
 from pydantic import BaseModel
 
 from curriculum.controller import EVAL_SEEDS
@@ -20,6 +22,7 @@ from evaluation._training_contract import (
 )
 
 from .fixed_suite import (
+    CONTROLLED_SUITE,
     DEFAULT_DISASTER_FAMILIES,
     FixedSuiteResult,
     SCHEMA_VERSION,
@@ -31,6 +34,8 @@ class ComparisonResult(BaseModel):
     baseline_json: Path
     trained_json: Path | None = None
     output_csv: Path
+    episode_csv: Path | None = None
+    paired_summary_json: Path | None = None
     schema_version: str = SCHEMA_VERSION
 
 
@@ -241,14 +246,10 @@ def _metric_rows(suite: FixedSuiteResult) -> dict[tuple[str, int, str, str, str]
 def _trained_factory(
     checkpoint: Path,
     *,
-    config_path: Path = Path("training/config.yaml"),
+    config_path: Path | None = None,
 ) -> Callable[[], object]:
     adapter_root = _adapter_root(checkpoint)
-    config_model_cfg = _load_model_config(config_path)
-    model_cfg = _load_model_config_from_checkpoint(checkpoint) or config_model_cfg
-    for key in ("max_prompt_tokens", "max_completion_tokens", "dtype"):
-        model_cfg[key] = config_model_cfg[key]
-    policy_kwargs = _hf_policy_kwargs(model_cfg)
+    model_cfg, policy_kwargs = _comparison_model_settings(config_path, checkpoint)
     if not bool(model_cfg.get("role_routed", model_cfg["split"])):
         model_name = str(model_cfg["orchestrator"])
         return lambda: hf_policy_factory(
@@ -353,14 +354,25 @@ def _trained_factory(
     return _factory
 
 
+def _comparison_model_settings(
+    config_path: Path | None,
+    checkpoint: Path | None,
+) -> tuple[dict[str, str | bool], dict[str, object]]:
+    saved = _load_model_config_from_checkpoint(checkpoint) if checkpoint else None
+    configured = saved
+    if config_path is not None or saved is None:
+        configured = _load_model_config(config_path or Path("training/config.yaml"))
+    return saved or configured, _hf_policy_kwargs(configured)
+
+
 def _base_model_factory(
     *,
-    config_path: Path = Path("training/config.yaml"),
+    config_path: Path | None = None,
+    checkpoint: Path | None = None,
 ) -> Callable[[], object]:
     """Build the no-LoRA model baseline with the same role topology."""
 
-    model_cfg = _load_model_config(config_path)
-    policy_kwargs = _hf_policy_kwargs(model_cfg)
+    model_cfg, policy_kwargs = _comparison_model_settings(config_path, checkpoint)
     orchestrator_policy = str(model_cfg.get("orchestrator_policy") or "model")
     role_routed = bool(model_cfg.get("role_routed", model_cfg["split"]))
 
@@ -381,6 +393,82 @@ def _base_model_factory(
     return _factory
 
 
+_OUTCOME_METRICS = ("save_rate", "loss_rate", "unresolved_rate", "invalid_action_rate")
+
+
+def _write_outcome_reports(
+    output_dir: Path, baseline: FixedSuiteResult, trained: FixedSuiteResult | None,
+) -> tuple[Path, Path | None]:
+    episode_path = output_dir / "episodes.csv"
+    fields = [
+        "label", "scenario_suite", "tier", "seed", "disaster_family", "max_rounds",
+        "total_rounds", "total_civilians", "civilians_saved", "civilians_lost",
+        "civilians_remaining", *_OUTCOME_METRICS, "eval_score_pct",
+        "action_type_counts_by_role", "invalid_action_counts_by_role",
+        "parse_failure_counts_by_role", "simulator_rejection_counts_by_role",
+    ]
+    suites = (baseline,) if trained is None else (baseline, trained)
+    with episode_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        for suite in suites:
+            for episode in suite.episodes:
+                payload = episode.model_dump()
+                row = {field: payload[field] for field in fields if field != "max_rounds"}
+                for field, value in row.items():
+                    if isinstance(value, dict):
+                        row[field] = json.dumps(value, sort_keys=True)
+                writer.writerow({"max_rounds": suite.max_rounds, **row})
+    paired_path = output_dir / "paired_outcomes.json"
+    if trained is None:
+        paired_path.unlink(missing_ok=True)
+        return episode_path, None
+
+    trained_episodes = {
+        (episode.tier, episode.disaster_family, episode.seed): episode
+        for episode in trained.episodes
+    }
+    groups = defaultdict(list)
+    for episode in baseline.episodes:
+        key = (episode.tier, episode.disaster_family, episode.seed)
+        groups[(episode.tier, episode.disaster_family)].append((episode, trained_episodes.pop(key)))
+    if trained_episodes:
+        raise ValueError("Trained results contain episodes without baseline partners.")
+    rng = np.random.default_rng(42)
+    summary = []
+    for (tier, family), pairs in sorted(groups.items()):
+        deltas = np.asarray([
+            [getattr(right, metric) - getattr(left, metric) for metric in _OUTCOME_METRICS]
+            for left, right in pairs
+        ])
+        n = len(pairs)
+        # Resample scenario pairs together to preserve the comparison across policies.
+        bounds = None
+        if n > 1:
+            samples = deltas[rng.integers(n, size=(10_000, n))].mean(axis=1)
+            bounds = np.percentile(samples, [2.5, 97.5], axis=0)
+        for index, metric in enumerate(_OUTCOME_METRICS):
+            summary.append({
+                "tier": tier,
+                "disaster_family": family,
+                "pairs": n,
+                "metric": metric,
+                "mean_delta": float(deltas[:, index].mean()),
+                "ci_95": None if bounds is None else bounds[:, index].tolist(),
+            })
+    paired_path.write_text(
+        json.dumps({
+            "scenario_suite": baseline.scenario_suite,
+            "max_rounds": baseline.max_rounds,
+            "delta": "trained minus baseline",
+            "interval_method": "paired percentile bootstrap, 10000 resamples, seed 42",
+            "by_tier_and_family": summary,
+        }, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return episode_path, paired_path
+
+
 def run_comparison(
     trained_checkpoint: Path | None = None,
     *,
@@ -394,7 +482,11 @@ def run_comparison(
     trained_normalizer_snapshot: dict | None = None,
     config_path: Path = Path("training/config.yaml"),
     baseline_policy: str = "stub",
+    scenario_suite: str = CONTROLLED_SUITE,
 ) -> ComparisonResult:
+    checkpoint_available = trained_checkpoint is not None and trained_checkpoint.exists()
+    if not checkpoint_available and not skip_trained:
+        raise FileNotFoundError("trained_checkpoint does not exist and skip_trained=False")
     output_csv.parent.mkdir(parents=True, exist_ok=True)
     effective_disaster_families = _effective_disaster_families_for_checkpoint(
         trained_checkpoint,
@@ -407,7 +499,10 @@ def run_comparison(
         )
     baseline_factory: Callable[[], object]
     baseline_factory = (
-        _base_model_factory(config_path=config_path)
+        _base_model_factory(
+            config_path=config_path,
+            checkpoint=trained_checkpoint if checkpoint_available else None,
+        )
         if baseline_policy == "base_model"
         else lambda: StubPolicy(seed=0)
     )
@@ -422,14 +517,12 @@ def run_comparison(
         label="baseline",
         output_dir=output_csv.parent,
         normalizer_snapshot=None,
+        scenario_suite=scenario_suite,
     )
 
     trained_suite: FixedSuiteResult | None = None
     trained_json: Path | None = None
-    if trained_checkpoint is None or not trained_checkpoint.exists():
-        if not skip_trained:
-            raise FileNotFoundError("trained_checkpoint does not exist and skip_trained=False")
-    else:
+    if checkpoint_available and trained_checkpoint is not None:
         trained_suite = run_fixed_suite(
             _trained_factory(trained_checkpoint, config_path=config_path),
             tiers=tiers,
@@ -440,6 +533,7 @@ def run_comparison(
             label="trained",
             output_dir=output_csv.parent,
             normalizer_snapshot=trained_normalizer_snapshot,
+            scenario_suite=scenario_suite,
         )
         trained_json = output_csv.parent / f"fixed_suite_trained_{rationale_mode}.json"
 
@@ -480,8 +574,13 @@ def run_comparison(
                 }
             )
 
+    episode_csv, paired_summary_json = _write_outcome_reports(
+        output_csv.parent, baseline_suite, trained_suite,
+    )
     return ComparisonResult(
         baseline_json=output_csv.parent / f"fixed_suite_baseline_{rationale_mode}.json",
         trained_json=trained_json,
         output_csv=output_csv,
+        episode_csv=episode_csv,
+        paired_summary_json=paired_summary_json,
     )

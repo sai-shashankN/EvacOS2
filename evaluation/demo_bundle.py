@@ -9,9 +9,11 @@ from typing import Sequence
 
 from pydantic import BaseModel
 
+from curriculum.controller import EVAL_SEEDS
 from evacos_ma.models import DisasterType
 
 from .baseline_vs_trained import ComparisonResult, run_comparison
+from .fixed_suite import CONTROLLED_SUITE, PROCEDURAL_SUITE
 from .plots import make_all_plots
 
 
@@ -23,6 +25,8 @@ class DemoBundleResult(BaseModel):
     comparison_csv: Path
     baseline_json: Path
     trained_json: Path | None = None
+    episode_csv: Path | None = None
+    paired_summary_json: Path | None = None
     plot_paths: list[Path] = []
 
 
@@ -62,6 +66,8 @@ def _aggregate_metrics(payload: dict | None) -> dict[str, float]:
             .get("mean", 0.0)
         ),
         "save_rate": float(aggregate.get("save_rate", {}).get("mean", 0.0)),
+        "loss_rate": float(aggregate.get("loss_rate", {}).get("mean", 0.0)),
+        "unresolved_rate": float(aggregate.get("unresolved_rate", {}).get("mean", 0.0)),
         "invalid_action_rate": float(
             aggregate.get("invalid_action_rate", {}).get("mean", 0.0)
         ),
@@ -108,17 +114,19 @@ def _format_delta(
 
 
 def _metric_direction(key: str) -> str:
-    if key == "invalid_action_rate":
+    if key in {"invalid_action_rate", "loss_rate", "unresolved_rate"}:
         return "lower"
     return "higher"
 
 
 def _metric_label(key: str) -> str:
     labels = {
-        "eval_score_pct": "headline eval score (%)",
+        "eval_score_pct": "secondary composite score (%)",
         "orch_norm_reward": "orchestrator normalized reward",
         "floor_norm_reward": "floor-agent normalized reward",
         "save_rate": "save rate",
+        "loss_rate": "loss rate",
+        "unresolved_rate": "unresolved rate",
         "invalid_action_rate": "invalid action rate",
         "override_win_rate": "override win rate",
     }
@@ -159,17 +167,20 @@ def _write_summary_markdown(
         "",
         "## Artifacts",
         f"- comparison CSV: `{_display_path(comparison.output_csv)}`",
+        f"- episode outcomes CSV: `{_display_path(comparison.episode_csv)}`",
+        f"- paired outcomes JSON: `{_display_path(comparison.paired_summary_json)}`",
         f"- baseline fixed suite: `{_display_path(comparison.baseline_json)}`",
         f"- trained fixed suite: `{_display_path(comparison.trained_json)}`" if comparison.trained_json else "- trained fixed suite: skipped",
         "",
-        f"## Rationale Mode",
+        "## Rationale Mode",
         f"- `{rationale_mode}`",
+        "- Composite score (%) = 100 × save fraction × (1 − 0.5 × invalid-action fraction).",
         "",
         "## Baseline Metrics",
-        f"- headline eval score: `{baseline_metrics.get('eval_score_pct', 0.0):.2f}%`",
+        f"- saved / lost / unresolved fractions: `{baseline_metrics['save_rate']:.4f}` / `{baseline_metrics['loss_rate']:.4f}` / `{baseline_metrics['unresolved_rate']:.4f}`",
+        f"- secondary composite score: `{baseline_metrics.get('eval_score_pct', 0.0):.2f}%`",
         f"- orchestrator mean normalized reward: `{baseline_metrics.get('orch_norm_reward', 0.0):.4f}`",
         f"- floor-agent mean normalized reward: `{baseline_metrics.get('floor_norm_reward', 0.0):.4f}`",
-        f"- save rate: `{baseline_metrics.get('save_rate', 0.0):.4f}`",
         f"- invalid action rate: `{baseline_metrics.get('invalid_action_rate', 0.0):.4f}`",
         f"- override win rate: `{baseline_metrics.get('override_win_rate', 0.0):.4f}`",
         "",
@@ -179,10 +190,10 @@ def _write_summary_markdown(
         lines.extend(
             [
                 "## Trained Metrics",
-                f"- headline eval score: `{trained_metrics.get('eval_score_pct', 0.0):.2f}%`",
+                f"- saved / lost / unresolved fractions: `{trained_metrics['save_rate']:.4f}` / `{trained_metrics['loss_rate']:.4f}` / `{trained_metrics['unresolved_rate']:.4f}`",
+                f"- secondary composite score: `{trained_metrics.get('eval_score_pct', 0.0):.2f}%`",
                 f"- orchestrator mean normalized reward: `{trained_metrics.get('orch_norm_reward', 0.0):.4f}`",
                 f"- floor-agent mean normalized reward: `{trained_metrics.get('floor_norm_reward', 0.0):.4f}`",
-                f"- save rate: `{trained_metrics.get('save_rate', 0.0):.4f}`",
                 f"- invalid action rate: `{trained_metrics.get('invalid_action_rate', 0.0):.4f}`",
                 f"- override win rate: `{trained_metrics.get('override_win_rate', 0.0):.4f}`",
                 "",
@@ -195,10 +206,10 @@ def _write_summary_markdown(
                 f"- baseline mean civilians saved/remaining: `{baseline_diagnostics.get('civilians_saved', 0.0):.2f}` / `{baseline_diagnostics.get('civilians_remaining', 0.0):.2f}`",
                 "",
                 "## Deltas (Trained - Baseline)",
-                f"- headline eval score: `{_format_delta(baseline_metrics, trained_metrics, 'eval_score_pct')}` percentage points",
+                f"- saved / lost / unresolved fractions: `{_format_delta(baseline_metrics, trained_metrics, 'save_rate')}` / `{_format_delta(baseline_metrics, trained_metrics, 'loss_rate')}` / `{_format_delta(baseline_metrics, trained_metrics, 'unresolved_rate')}`",
+                f"- secondary composite score: `{_format_delta(baseline_metrics, trained_metrics, 'eval_score_pct')}` percentage points",
                 f"- orchestrator mean normalized reward: `{_format_delta(baseline_metrics, trained_metrics, 'orch_norm_reward')}`",
                 f"- floor-agent mean normalized reward: `{_format_delta(baseline_metrics, trained_metrics, 'floor_norm_reward')}`",
-                f"- save rate: `{_format_delta(baseline_metrics, trained_metrics, 'save_rate')}`",
                 f"- invalid action rate: `{_format_delta(baseline_metrics, trained_metrics, 'invalid_action_rate')}`",
                 f"- override win rate: `{_format_delta(baseline_metrics, trained_metrics, 'override_win_rate')}`",
                 "",
@@ -242,11 +253,13 @@ def _write_scorecard_artifacts(
     baseline_diagnostics = _behavior_diagnostics(baseline_payload)
     trained_diagnostics = _behavior_diagnostics(trained_payload)
     metric_keys = [
+        "save_rate",
+        "loss_rate",
+        "unresolved_rate",
+        "invalid_action_rate",
         "eval_score_pct",
         "orch_norm_reward",
         "floor_norm_reward",
-        "save_rate",
-        "invalid_action_rate",
         "override_win_rate",
     ]
 
@@ -399,6 +412,7 @@ def build_demo_bundle(
     trained_normalizer_snapshot: dict | None = None,
     config_path: Path = Path("training/config.yaml"),
     baseline_policy: str = "stub",
+    scenario_suite: str = CONTROLLED_SUITE,
 ) -> DemoBundleResult:
     output_dir.mkdir(parents=True, exist_ok=True)
     comparison = run_comparison(
@@ -413,6 +427,7 @@ def build_demo_bundle(
         trained_normalizer_snapshot=trained_normalizer_snapshot,
         config_path=config_path,
         baseline_policy=baseline_policy,
+        scenario_suite=scenario_suite,
     )
     plot_paths = [
         path
@@ -443,6 +458,8 @@ def build_demo_bundle(
         comparison_csv=comparison.output_csv,
         baseline_json=comparison.baseline_json,
         trained_json=comparison.trained_json,
+        episode_csv=comparison.episode_csv,
+        paired_summary_json=comparison.paired_summary_json,
         plot_paths=plot_paths,
     )
 
@@ -489,6 +506,10 @@ def _parse_args() -> argparse.Namespace:
         default=50,
         help="Bounded rounds per eval episode. Keep small for smoke/gate evals.",
     )
+    parser.add_argument("--scenario-suite", choices=(CONTROLLED_SUITE, PROCEDURAL_SUITE), default=CONTROLLED_SUITE)
+    parser.add_argument("--tiers", nargs="+", default=["easy"])
+    parser.add_argument("--seeds", type=int, nargs="+", default=EVAL_SEEDS)
+    parser.add_argument("--families", nargs="+", choices=[item.value for item in DisasterType])
     parser.add_argument(
         "--baseline-policy",
         choices=("stub", "base_model"),
@@ -512,6 +533,10 @@ def main() -> None:
         training_metrics_path=args.training_metrics_path,
         config_path=args.config,
         baseline_policy=args.baseline_policy,
+        scenario_suite=args.scenario_suite,
+        tiers=args.tiers,
+        seeds=args.seeds,
+        disaster_families=args.families or tuple(DisasterType),
     )
     print(result.scorecard_md)
     print(result.summary_md)

@@ -7,6 +7,7 @@ inside ``run_training()`` so the module itself stays import-safe.
 from __future__ import annotations
 
 import hashlib
+from itertools import product
 import json
 import logging
 import os
@@ -2140,7 +2141,8 @@ def _run_eval(
     reward_config = config.reward.model_dump(mode="python")
     restore_tokens = _set_policy_sampling_temperature(policy, 0.0)
     try:
-        for tier in config.eval.tiers:
+        layouts = [(profile,) for profile in config.rollout.layout_profiles] or [()]
+        for tier, layout_profiles in product(config.eval.tiers, layouts):
             fixed_curriculum = _FixedTierCurriculum(tier)
             seeds: list[int] = []
             for seed in config.eval.seeds:
@@ -2163,6 +2165,7 @@ def _run_eval(
                     seed_collision_retry_limit=config.rollout.seed_retry_limit,
                     rationale_mode=config.reward.rationale_scaling,
                     reward_config=reward_config,
+                    **({"layout_profiles": layout_profiles} if layout_profiles else {}),
                 )
             )
     finally:
@@ -2289,7 +2292,7 @@ def run_training(config_path: Path = Path("training/config.yaml")) -> None:
         curriculum.load_snapshot(bundle.curriculum_snapshot)
         normalizer.load_snapshot(bundle.normalizer_snapshot)
 
-    env = EvacEnvironment()
+    env = EvacEnvironment(validate_population=bool(config.rollout.layout_profiles))
     policy = _build_policy(config, bundle, LoraConfig=LoraConfig)
     trainer = _build_grpo_trainer(
         GRPOTrainer,
@@ -2504,6 +2507,8 @@ def run_training(config_path: Path = Path("training/config.yaml")) -> None:
                 reward_config=reward_config,
                 candidates_per_floor_prompt=config.rollout.candidates_per_floor_prompt,
                 include_oracle_floor_candidate=config.rollout.include_oracle_floor_candidate,
+                layout_profiles=config.rollout.layout_profiles,
+                heldout_seeds=config.eval.seeds,
             )
 
             grouped_inputs = _group_for_grpo(results)

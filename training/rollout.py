@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import random
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -18,9 +19,11 @@ from evacos_ma.schemas.multi_agent import (
     ActionEnvelopeMA,
     ActionTypeMA,
     FloorAgentObservationMA,
+    StepResultMA,
 )
 from evacos_ma.schemas.multi_agent import TRACE_SCHEMA_VERSION as _TRACE_V
 from evacos_ma.schemas.rewards import REWARD_SCHEMA_VERSION as _REWARD_V
+from procgen.validator import PROCGEN_MAX_ATTEMPTS
 
 from training.metrics import write_trace_row
 from training.policy_adapter import Policy, StubPolicy, parse_completion_to_action
@@ -764,7 +767,13 @@ def collect_episode(
     reward_config: Mapping[str, object] | None = None,
     candidates_per_floor_prompt: int = 1,
     include_oracle_floor_candidate: bool = False,
+    resume_after: StepResultMA | None = None,
+    layout_profile: str | None = None,
+    excluded_layout_seeds: frozenset[int] = frozenset(),
 ) -> EpisodeRolloutResult:
+    """Collect a rollout or continue an evaluation from a completed step."""
+    if resume_after is not None and update_normalizer:
+        raise ValueError("Resuming a live episode is only supported for evaluation")
     if normalizer is None:
         normalizer = RewardNormalizer()
     if jsonl_dir is None:
@@ -775,14 +784,34 @@ def collect_episode(
     episode_id: str | None = None
     try:
         reward_runtime = _runtime_reward_config(reward_config, rationale_mode)
-        episode_id, obs_by_role = env.reset_multi_agent(
-            task_id=f"procgen_{tier}_{disaster_family_str}",
-            seed=seed,
-            procgen_tier=tier,
-            procgen_disaster_family=disaster_family,
-            procgen_max_steps=max_rounds,
-        )
+        if resume_after is None:
+            layout_options = {}
+            if layout_profile is not None:
+                layout_options["procgen_layout"] = layout_profile
+            if excluded_layout_seeds:
+                layout_options["procgen_excluded_seeds"] = excluded_layout_seeds
+            episode_id, obs_by_role = env.reset_multi_agent(
+                task_id=f"procgen_{tier}_{disaster_family_str}",
+                seed=seed,
+                procgen_tier=tier,
+                procgen_disaster_family=disaster_family,
+                procgen_max_steps=max_rounds,
+                **layout_options,
+            )
+        else:
+            obs_by_role = resume_after.observations_by_role
+            observation = obs_by_role.orchestrator
+            episode_id = observation.episode_id
+            if (observation.seed, observation.tier, observation.disaster_family) != (
+                seed, tier, disaster_family_str
+            ):
+                raise ValueError("Resume observation does not match the requested evaluation case")
         state = env.get_internal_state(episode_id)
+        layout_metadata = {
+            key: state.rollout_metadata[key]
+            for key in ("layout_profile", "layout_seed")
+            if key in state.rollout_metadata
+        }
         state.rollout_metadata["rationale_mode"] = str(
             reward_runtime.get("rationale_scaling", "linear_capped")
         )
@@ -810,9 +839,9 @@ def collect_episode(
             total_raw[agent_id] = 0.0
             total_norm[agent_id] = 0.0
 
-        round_id = 0
-        done = False
-        done_reason: str | None = None
+        round_id = obs_by_role.orchestrator.round_id
+        done = resume_after.done if resume_after is not None else False
+        done_reason = resume_after.done_reason if done and resume_after is not None else None
 
         while not done and round_id < max_rounds:
             orch_prompt = build_orchestrator_prompt(obs_by_role.orchestrator)
@@ -976,6 +1005,7 @@ def collect_episode(
                 checkpoint_tag=checkpoint_tag,
                 model_name=model_name,
             )
+            common.update(layout_metadata)
             reward_rows: list[tuple[str, float, float, dict]] = []
             belief_rows = list(result.info.score_snapshot.get("belief_audits", []))
             rationale_rows: list[dict] = []
@@ -1267,6 +1297,7 @@ def collect_episode(
                     model_name=model_name,
                 ),
                 "total_reward": total_norm.get("orchestrator", 0.0),
+                **layout_metadata,
                 "termination_reason": done_reason,
                 "civilians_saved": final_state.civilians_saved.total,
                 "civilians_lost": final_state.civilians_lost.total,
@@ -1302,6 +1333,8 @@ def collect_batch(
     reward_config: Mapping[str, object] | None = None,
     candidates_per_floor_prompt: int = 1,
     include_oracle_floor_candidate: bool = False,
+    layout_profiles: Sequence[str] = (),
+    heldout_seeds: Sequence[int] = EVAL_SEEDS,
 ) -> list[EpisodeRolloutResult]:
     if normalizer is None:
         normalizer = RewardNormalizer()
@@ -1309,6 +1342,12 @@ def collect_batch(
         jsonl_dir = Path("outputs/logs")
 
     results: list[EpisodeRolloutResult] = []
+    # Evaluation resolves an invalid layout by trying subsequent seeds.
+    # Reserve the whole retry window so train/eval cannot share a resolved layout.
+    excluded_layout_seeds = frozenset(
+        seed + offset for seed in set(EVAL_SEEDS).union(heldout_seeds)
+        for offset in range(PROCGEN_MAX_ATTEMPTS)
+    ) if not is_eval else frozenset()
     family_cycle_idx = 0
     for _ in range(num_episodes):
         family = disaster_families[family_cycle_idx % len(disaster_families)]
@@ -1319,12 +1358,12 @@ def collect_batch(
         seed = seed_generator()
         if not is_eval:
             attempts = 0
-            while seed in EVAL_SEEDS:
+            while seed in excluded_layout_seeds:
                 attempts += 1
                 if attempts >= seed_collision_retry_limit:
                     raise RuntimeError(
                         f"Unable to draw a non-eval training seed after {seed_collision_retry_limit} attempts; "
-                        "seed collided with EVAL_SEEDS."
+                        "seed collided with an evaluation scenario's reserved seed window."
                     )
                 seed = seed_generator()
 
@@ -1345,6 +1384,10 @@ def collect_batch(
             reward_config=reward_config,
             candidates_per_floor_prompt=candidates_per_floor_prompt,
             include_oracle_floor_candidate=include_oracle_floor_candidate,
+            **({
+                "layout_profile": random.Random(seed).choice(layout_profiles),
+            } if layout_profiles else {}),
+            **({"excluded_layout_seeds": excluded_layout_seeds} if excluded_layout_seeds else {}),
         )
         if not is_eval:
             curriculum.record_outcome(
