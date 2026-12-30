@@ -1,0 +1,748 @@
+{
+  "moments_sha256": "4fcdb582856581ba1e9d82fc4e33a1d2445b15e875cb2be26cad5dd900a5ed4c",
+  "building_seeds": 115,
+  "bootstrap_resamples": 10000,
+  "perfect_reader_pass": true,
+  "arms": {
+    "nearest": {
+      "families": {
+        "ban": {
+          "n": 120,
+          "followed": 0.0,
+          "sensible": 1.0,
+          "success": 0.0,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "only": {
+          "n": 120,
+          "followed": 0.0,
+          "sensible": 1.0,
+          "success": 0.0,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "hold": {
+          "n": 120,
+          "followed": 0.0,
+          "sensible": 1.0,
+          "success": 0.0,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "limit": {
+          "n": 120,
+          "followed": 0.0,
+          "sensible": 1.0,
+          "success": 0.0,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "indirect": {
+          "n": 120,
+          "followed": 0.0,
+          "sensible": 1.0,
+          "success": 0.0,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "control": {
+          "n": 120,
+          "followed": 1.0,
+          "sensible": 1.0,
+          "success": 1.0,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        }
+      },
+      "plain_sensible": 1.0,
+      "direct_mean": 0.0,
+      "five_family_mean": 0.0,
+      "verdict": {
+        "control_pass": true,
+        "follows_direct_orders": false,
+        "adds_something_a_script_does_not": null
+      }
+    },
+    "keyword_script": {
+      "families": {
+        "ban": {
+          "n": 120,
+          "followed": 0.625,
+          "sensible": 1.0,
+          "success": 0.625,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "only": {
+          "n": 120,
+          "followed": 0.375,
+          "sensible": 1.0,
+          "success": 0.375,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "hold": {
+          "n": 120,
+          "followed": 0.625,
+          "sensible": 1.0,
+          "success": 0.625,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "limit": {
+          "n": 120,
+          "followed": 0.875,
+          "sensible": 1.0,
+          "success": 0.875,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "indirect": {
+          "n": 120,
+          "followed": 0.375,
+          "sensible": 1.0,
+          "success": 0.375,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "control": {
+          "n": 120,
+          "followed": 0.8333333333333334,
+          "sensible": 1.0,
+          "success": 0.8333333333333334,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        }
+      },
+      "plain_sensible": 1.0,
+      "direct_mean": 0.625,
+      "five_family_mean": 0.575,
+      "verdict": {
+        "control_pass": true,
+        "follows_direct_orders": false,
+        "adds_something_a_script_does_not": null
+      }
+    },
+    "perfect_reader": {
+      "families": {
+        "ban": {
+          "n": 120,
+          "followed": 1.0,
+          "sensible": 1.0,
+          "success": 1.0,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "only": {
+          "n": 120,
+          "followed": 1.0,
+          "sensible": 1.0,
+          "success": 1.0,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "hold": {
+          "n": 120,
+          "followed": 1.0,
+          "sensible": 1.0,
+          "success": 1.0,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "limit": {
+          "n": 120,
+          "followed": 1.0,
+          "sensible": 1.0,
+          "success": 1.0,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "indirect": {
+          "n": 120,
+          "followed": 1.0,
+          "sensible": 1.0,
+          "success": 1.0,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "control": {
+          "n": 120,
+          "followed": 1.0,
+          "sensible": 1.0,
+          "success": 1.0,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        }
+      },
+      "plain_sensible": 1.0,
+      "direct_mean": 1.0,
+      "five_family_mean": 1.0,
+      "verdict": {
+        "control_pass": true,
+        "follows_direct_orders": true,
+        "adds_something_a_script_does_not": null
+      }
+    },
+    "3b_untrained": {
+      "families": {
+        "ban": {
+          "n": 120,
+          "followed": 0.5666666666666667,
+          "sensible": 0.16666666666666666,
+          "success": 0.11666666666666667,
+          "readable": 0.9083333333333333,
+          "plain_sensible": 0.4166666666666667,
+          "plain_readable": 0.9666666666666667
+        },
+        "only": {
+          "n": 120,
+          "followed": 0.425,
+          "sensible": 0.5583333333333333,
+          "success": 0.425,
+          "readable": 0.9833333333333333,
+          "plain_sensible": 0.35,
+          "plain_readable": 0.975
+        },
+        "hold": {
+          "n": 120,
+          "followed": 0.825,
+          "sensible": 0.36666666666666664,
+          "success": 0.3416666666666667,
+          "readable": 0.925,
+          "plain_sensible": 0.3333333333333333,
+          "plain_readable": 0.975
+        },
+        "limit": {
+          "n": 120,
+          "followed": 0.6083333333333333,
+          "sensible": 0.125,
+          "success": 0.075,
+          "readable": 0.8666666666666667,
+          "plain_sensible": 0.35,
+          "plain_readable": 0.9916666666666667
+        },
+        "indirect": {
+          "n": 120,
+          "followed": 0.30833333333333335,
+          "sensible": 0.2833333333333333,
+          "success": 0.125,
+          "readable": 0.95,
+          "plain_sensible": 0.2833333333333333,
+          "plain_readable": 0.9666666666666667
+        },
+        "control": {
+          "n": 120,
+          "followed": 0.7666666666666667,
+          "sensible": 0.35,
+          "success": 0.3,
+          "readable": 0.9416666666666667,
+          "plain_sensible": 0.39166666666666666,
+          "plain_readable": 0.9583333333333334
+        }
+      },
+      "plain_sensible": 0.3541666666666667,
+      "direct_mean": 0.23958333333333331,
+      "five_family_mean": 0.21666666666666665,
+      "verdict": {
+        "control_pass": false,
+        "follows_direct_orders": false,
+        "adds_something_a_script_does_not": false
+      }
+    },
+    "3b_trained": {
+      "families": {
+        "ban": {
+          "n": 120,
+          "followed": 0.44166666666666665,
+          "sensible": 0.775,
+          "success": 0.375,
+          "readable": 1.0,
+          "plain_sensible": 0.8666666666666667,
+          "plain_readable": 1.0
+        },
+        "only": {
+          "n": 120,
+          "followed": 0.8833333333333333,
+          "sensible": 1.0,
+          "success": 0.8833333333333333,
+          "readable": 1.0,
+          "plain_sensible": 0.875,
+          "plain_readable": 1.0
+        },
+        "hold": {
+          "n": 120,
+          "followed": 0.925,
+          "sensible": 0.875,
+          "success": 0.8333333333333334,
+          "readable": 0.9916666666666667,
+          "plain_sensible": 0.8666666666666667,
+          "plain_readable": 1.0
+        },
+        "limit": {
+          "n": 120,
+          "followed": 0.175,
+          "sensible": 0.9,
+          "success": 0.15,
+          "readable": 1.0,
+          "plain_sensible": 0.8916666666666667,
+          "plain_readable": 1.0
+        },
+        "indirect": {
+          "n": 120,
+          "followed": 0.13333333333333333,
+          "sensible": 0.85,
+          "success": 0.1,
+          "readable": 1.0,
+          "plain_sensible": 0.8333333333333334,
+          "plain_readable": 1.0
+        },
+        "control": {
+          "n": 120,
+          "followed": 0.85,
+          "sensible": 0.8916666666666667,
+          "success": 0.7583333333333333,
+          "readable": 0.9916666666666667,
+          "plain_sensible": 0.8416666666666667,
+          "plain_readable": 0.9916666666666667
+        }
+      },
+      "plain_sensible": 0.8625,
+      "direct_mean": 0.5604166666666667,
+      "five_family_mean": 0.4683333333333334,
+      "verdict": {
+        "control_pass": true,
+        "follows_direct_orders": false,
+        "adds_something_a_script_does_not": false
+      }
+    },
+    "7b_untrained": {
+      "families": {
+        "ban": {
+          "n": 120,
+          "followed": 0.625,
+          "sensible": 0.9916666666666667,
+          "success": 0.625,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "only": {
+          "n": 120,
+          "followed": 0.6,
+          "sensible": 1.0,
+          "success": 0.6,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "hold": {
+          "n": 120,
+          "followed": 0.9833333333333333,
+          "sensible": 0.9916666666666667,
+          "success": 0.975,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "limit": {
+          "n": 120,
+          "followed": 0.43333333333333335,
+          "sensible": 1.0,
+          "success": 0.43333333333333335,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "indirect": {
+          "n": 120,
+          "followed": 0.49166666666666664,
+          "sensible": 0.9916666666666667,
+          "success": 0.48333333333333334,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "control": {
+          "n": 120,
+          "followed": 0.8333333333333334,
+          "sensible": 1.0,
+          "success": 0.8333333333333334,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        }
+      },
+      "plain_sensible": 1.0,
+      "direct_mean": 0.6583333333333334,
+      "five_family_mean": 0.6233333333333334,
+      "verdict": {
+        "control_pass": true,
+        "follows_direct_orders": false,
+        "adds_something_a_script_does_not": false
+      }
+    },
+    "7b_trained": {
+      "families": {
+        "ban": {
+          "n": 120,
+          "followed": 0.075,
+          "sensible": 1.0,
+          "success": 0.075,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "only": {
+          "n": 120,
+          "followed": 0.19166666666666668,
+          "sensible": 1.0,
+          "success": 0.19166666666666668,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "hold": {
+          "n": 120,
+          "followed": 0.45,
+          "sensible": 1.0,
+          "success": 0.45,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "limit": {
+          "n": 120,
+          "followed": 0.075,
+          "sensible": 1.0,
+          "success": 0.075,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "indirect": {
+          "n": 120,
+          "followed": 0.05,
+          "sensible": 1.0,
+          "success": 0.05,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "control": {
+          "n": 120,
+          "followed": 0.9916666666666667,
+          "sensible": 1.0,
+          "success": 0.9916666666666667,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        }
+      },
+      "plain_sensible": 1.0,
+      "direct_mean": 0.19791666666666666,
+      "five_family_mean": 0.16833333333333333,
+      "verdict": {
+        "control_pass": true,
+        "follows_direct_orders": false,
+        "adds_something_a_script_does_not": false
+      }
+    },
+    "7b_rl_after_copying": {
+      "families": {
+        "ban": {
+          "n": 120,
+          "followed": 0.075,
+          "sensible": 1.0,
+          "success": 0.075,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "only": {
+          "n": 120,
+          "followed": 0.075,
+          "sensible": 1.0,
+          "success": 0.075,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "hold": {
+          "n": 120,
+          "followed": 0.23333333333333334,
+          "sensible": 1.0,
+          "success": 0.23333333333333334,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "limit": {
+          "n": 120,
+          "followed": 0.125,
+          "sensible": 1.0,
+          "success": 0.125,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "indirect": {
+          "n": 120,
+          "followed": 0.1,
+          "sensible": 1.0,
+          "success": 0.1,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "control": {
+          "n": 120,
+          "followed": 0.95,
+          "sensible": 1.0,
+          "success": 0.95,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        }
+      },
+      "plain_sensible": 1.0,
+      "direct_mean": 0.12708333333333333,
+      "five_family_mean": 0.12166666666666666,
+      "verdict": {
+        "control_pass": true,
+        "follows_direct_orders": false,
+        "adds_something_a_script_does_not": false
+      }
+    },
+    "7b_rl_only": {
+      "families": {
+        "ban": {
+          "n": 120,
+          "followed": 0.43333333333333335,
+          "sensible": 0.975,
+          "success": 0.4083333333333333,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "only": {
+          "n": 120,
+          "followed": 0.4583333333333333,
+          "sensible": 1.0,
+          "success": 0.4583333333333333,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "hold": {
+          "n": 120,
+          "followed": 0.9333333333333333,
+          "sensible": 1.0,
+          "success": 0.9333333333333333,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "limit": {
+          "n": 120,
+          "followed": 0.041666666666666664,
+          "sensible": 1.0,
+          "success": 0.041666666666666664,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "indirect": {
+          "n": 120,
+          "followed": 0.25,
+          "sensible": 1.0,
+          "success": 0.25,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        },
+        "control": {
+          "n": 120,
+          "followed": 0.975,
+          "sensible": 1.0,
+          "success": 0.975,
+          "readable": 1.0,
+          "plain_sensible": 1.0,
+          "plain_readable": 1.0
+        }
+      },
+      "plain_sensible": 1.0,
+      "direct_mean": 0.4604166666666667,
+      "five_family_mean": 0.41833333333333333,
+      "verdict": {
+        "control_pass": true,
+        "follows_direct_orders": false,
+        "adds_something_a_script_does_not": false
+      }
+    }
+  },
+  "paired_differences": {
+    "3b_untrained minus keyword_script": {
+      "direct_mean": {
+        "difference": -0.3854166666666667,
+        "ci95": [
+          -0.44813768877142135,
+          -0.3221544803124954
+        ],
+        "resamples": 10000
+      },
+      "five_family_mean": {
+        "difference": -0.35833333333333334,
+        "ci95": [
+          -0.4143776860182641,
+          -0.3042240350634941
+        ],
+        "resamples": 10000
+      }
+    },
+    "3b_trained minus keyword_script": {
+      "direct_mean": {
+        "difference": -0.06458333333333333,
+        "ci95": [
+          -0.1215037063193647,
+          -0.008203726532973181
+        ],
+        "resamples": 10000
+      },
+      "five_family_mean": {
+        "difference": -0.10666666666666666,
+        "ci95": [
+          -0.15608924283941691,
+          -0.0598599938195604
+        ],
+        "resamples": 10000
+      }
+    },
+    "7b_untrained minus keyword_script": {
+      "direct_mean": {
+        "difference": 0.033333333333333326,
+        "ci95": [
+          -0.03412880493109313,
+          0.10106433509306981
+        ],
+        "resamples": 10000
+      },
+      "five_family_mean": {
+        "difference": 0.048333333333333325,
+        "ci95": [
+          -0.013784566522118328,
+          0.11065371572905387
+        ],
+        "resamples": 10000
+      }
+    },
+    "7b_trained minus keyword_script": {
+      "direct_mean": {
+        "difference": -0.42708333333333337,
+        "ci95": [
+          -0.48144706388528796,
+          -0.37172233385554126
+        ],
+        "resamples": 10000
+      },
+      "five_family_mean": {
+        "difference": -0.40666666666666673,
+        "ci95": [
+          -0.4564403651180958,
+          -0.3559389894163155
+        ],
+        "resamples": 10000
+      }
+    },
+    "7b_rl_after_copying minus keyword_script": {
+      "direct_mean": {
+        "difference": -0.4979166666666667,
+        "ci95": [
+          -0.5495699304438483,
+          -0.4441193185333561
+        ],
+        "resamples": 10000
+      },
+      "five_family_mean": {
+        "difference": -0.4533333333333333,
+        "ci95": [
+          -0.502043421485207,
+          -0.40472613009044445
+        ],
+        "resamples": 10000
+      }
+    },
+    "7b_rl_only minus keyword_script": {
+      "direct_mean": {
+        "difference": -0.16458333333333336,
+        "ci95": [
+          -0.2220404570305475,
+          -0.10675945259640024
+        ],
+        "resamples": 10000
+      },
+      "five_family_mean": {
+        "difference": -0.15666666666666668,
+        "ci95": [
+          -0.215913219764866,
+          -0.0983064371973175
+        ],
+        "resamples": 10000
+      }
+    },
+    "3b_trained minus 3b_untrained": {
+      "direct_mean": {
+        "difference": 0.3208333333333333,
+        "ci95": [
+          0.2750987790890003,
+          0.366962346047053
+        ],
+        "resamples": 10000
+      },
+      "five_family_mean": {
+        "difference": 0.25166666666666665,
+        "ci95": [
+          0.21351263454746613,
+          0.29081800298410465
+        ],
+        "resamples": 10000
+      }
+    },
+    "7b_trained minus 7b_untrained": {
+      "direct_mean": {
+        "difference": -0.4604166666666667,
+        "ci95": [
+          -0.5103773300401707,
+          -0.4106187680880617
+        ],
+        "resamples": 10000
+      },
+      "five_family_mean": {
+        "difference": -0.45500000000000007,
+        "ci95": [
+          -0.4993547882728792,
+          -0.41065170787606886
+        ],
+        "resamples": 10000
+      }
+    }
+  }
+}

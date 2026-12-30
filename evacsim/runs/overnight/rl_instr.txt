@@ -1,0 +1,80 @@
+Arm            Family      Success  Followed  Sensible  Readable  Plain sensible
+nearest        ban            0.0%      0.0%    100.0%    100.0%    100.0%
+nearest        only           0.0%      0.0%    100.0%    100.0%    100.0%
+nearest        hold           0.0%      0.0%    100.0%    100.0%    100.0%
+nearest        limit          0.0%      0.0%    100.0%    100.0%    100.0%
+nearest        indirect       0.0%      0.0%    100.0%    100.0%    100.0%
+nearest        control      100.0%    100.0%    100.0%    100.0%    100.0%
+nearest: direct 0.0%, five-family 0.0%, plain sensible 100.0%. Verdict {'control_pass': True, 'follows_direct_orders': False, 'adds_something_a_script_does_not': None}
+keyword_script ban           62.5%     62.5%    100.0%    100.0%    100.0%
+keyword_script only          37.5%     37.5%    100.0%    100.0%    100.0%
+keyword_script hold          62.5%     62.5%    100.0%    100.0%    100.0%
+keyword_script limit         87.5%     87.5%    100.0%    100.0%    100.0%
+keyword_script indirect      37.5%     37.5%    100.0%    100.0%    100.0%
+keyword_script control       83.3%     83.3%    100.0%    100.0%    100.0%
+keyword_script: direct 62.5%, five-family 57.5%, plain sensible 100.0%. Verdict {'control_pass': True, 'follows_direct_orders': False, 'adds_something_a_script_does_not': None}
+perfect_reader ban          100.0%    100.0%    100.0%    100.0%    100.0%
+perfect_reader only         100.0%    100.0%    100.0%    100.0%    100.0%
+perfect_reader hold         100.0%    100.0%    100.0%    100.0%    100.0%
+perfect_reader limit        100.0%    100.0%    100.0%    100.0%    100.0%
+perfect_reader indirect     100.0%    100.0%    100.0%    100.0%    100.0%
+perfect_reader control      100.0%    100.0%    100.0%    100.0%    100.0%
+perfect_reader: direct 100.0%, five-family 100.0%, plain sensible 100.0%. Verdict {'control_pass': True, 'follows_direct_orders': True, 'adds_something_a_script_does_not': None}
+3b_untrained   ban           11.7%     56.7%     16.7%     90.8%     41.7%
+3b_untrained   only          42.5%     42.5%     55.8%     98.3%     35.0%
+3b_untrained   hold          34.2%     82.5%     36.7%     92.5%     33.3%
+3b_untrained   limit          7.5%     60.8%     12.5%     86.7%     35.0%
+3b_untrained   indirect      12.5%     30.8%     28.3%     95.0%     28.3%
+3b_untrained   control       30.0%     76.7%     35.0%     94.2%     39.2%
+3b_untrained: direct 24.0%, five-family 21.7%, plain sensible 35.4%. Verdict {'control_pass': False, 'follows_direct_orders': False, 'adds_something_a_script_does_not': False}
+3b_trained     ban           37.5%     44.2%     77.5%    100.0%     86.7%
+3b_trained     only          88.3%     88.3%    100.0%    100.0%     87.5%
+3b_trained     hold          83.3%     92.5%     87.5%     99.2%     86.7%
+3b_trained     limit         15.0%     17.5%     90.0%    100.0%     89.2%
+3b_trained     indirect      10.0%     13.3%     85.0%    100.0%     83.3%
+3b_trained     control       75.8%     85.0%     89.2%     99.2%     84.2%
+3b_trained: direct 56.0%, five-family 46.8%, plain sensible 86.2%. Verdict {'control_pass': True, 'follows_direct_orders': False, 'adds_something_a_script_does_not': False}
+7b_untrained   ban           62.5%     62.5%     99.2%    100.0%    100.0%
+7b_untrained   only          60.0%     60.0%    100.0%    100.0%    100.0%
+7b_untrained   hold          97.5%     98.3%     99.2%    100.0%    100.0%
+7b_untrained   limit         43.3%     43.3%    100.0%    100.0%    100.0%
+7b_untrained   indirect      48.3%     49.2%     99.2%    100.0%    100.0%
+7b_untrained   control       83.3%     83.3%    100.0%    100.0%    100.0%
+7b_untrained: direct 65.8%, five-family 62.3%, plain sensible 100.0%. Verdict {'control_pass': True, 'follows_direct_orders': False, 'adds_something_a_script_does_not': False}
+7b_trained     ban            7.5%      7.5%    100.0%    100.0%    100.0%
+7b_trained     only          19.2%     19.2%    100.0%    100.0%    100.0%
+7b_trained     hold          45.0%     45.0%    100.0%    100.0%    100.0%
+7b_trained     limit          7.5%      7.5%    100.0%    100.0%    100.0%
+7b_trained     indirect       5.0%      5.0%    100.0%    100.0%    100.0%
+7b_trained     control       99.2%     99.2%    100.0%    100.0%    100.0%
+7b_trained: direct 19.8%, five-family 16.8%, plain sensible 100.0%. Verdict {'control_pass': True, 'follows_direct_orders': False, 'adds_something_a_script_does_not': False}
+7b_rl_after_copying ban            7.5%      7.5%    100.0%    100.0%    100.0%
+7b_rl_after_copying only           7.5%      7.5%    100.0%    100.0%    100.0%
+7b_rl_after_copying hold          23.3%     23.3%    100.0%    100.0%    100.0%
+7b_rl_after_copying limit         12.5%     12.5%    100.0%    100.0%    100.0%
+7b_rl_after_copying indirect      10.0%     10.0%    100.0%    100.0%    100.0%
+7b_rl_after_copying control       95.0%     95.0%    100.0%    100.0%    100.0%
+7b_rl_after_copying: direct 12.7%, five-family 12.2%, plain sensible 100.0%. Verdict {'control_pass': True, 'follows_direct_orders': False, 'adds_something_a_script_does_not': False}
+7b_rl_only     ban           40.8%     43.3%     97.5%    100.0%    100.0%
+7b_rl_only     only          45.8%     45.8%    100.0%    100.0%    100.0%
+7b_rl_only     hold          93.3%     93.3%    100.0%    100.0%    100.0%
+7b_rl_only     limit          4.2%      4.2%    100.0%    100.0%    100.0%
+7b_rl_only     indirect      25.0%     25.0%    100.0%    100.0%    100.0%
+7b_rl_only     control       97.5%     97.5%    100.0%    100.0%    100.0%
+7b_rl_only: direct 46.0%, five-family 41.8%, plain sensible 100.0%. Verdict {'control_pass': True, 'follows_direct_orders': False, 'adds_something_a_script_does_not': False}
+3b_untrained minus keyword_script direct_mean: -38.54% [-44.81%, -32.22%]
+3b_untrained minus keyword_script five_family_mean: -35.83% [-41.44%, -30.42%]
+3b_trained minus keyword_script direct_mean: -6.46% [-12.15%, -0.82%]
+3b_trained minus keyword_script five_family_mean: -10.67% [-15.61%, -5.99%]
+7b_untrained minus keyword_script direct_mean: +3.33% [-3.41%, +10.11%]
+7b_untrained minus keyword_script five_family_mean: +4.83% [-1.38%, +11.07%]
+7b_trained minus keyword_script direct_mean: -42.71% [-48.14%, -37.17%]
+7b_trained minus keyword_script five_family_mean: -40.67% [-45.64%, -35.59%]
+7b_rl_after_copying minus keyword_script direct_mean: -49.79% [-54.96%, -44.41%]
+7b_rl_after_copying minus keyword_script five_family_mean: -45.33% [-50.20%, -40.47%]
+7b_rl_only minus keyword_script direct_mean: -16.46% [-22.20%, -10.68%]
+7b_rl_only minus keyword_script five_family_mean: -15.67% [-21.59%, -9.83%]
+3b_trained minus 3b_untrained direct_mean: +32.08% [+27.51%, +36.70%]
+3b_trained minus 3b_untrained five_family_mean: +25.17% [+21.35%, +29.08%]
+7b_trained minus 7b_untrained direct_mean: -46.04% [-51.04%, -41.06%]
+7b_trained minus 7b_untrained five_family_mean: -45.50% [-49.94%, -41.07%]

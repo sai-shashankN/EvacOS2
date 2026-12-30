@@ -1,0 +1,3932 @@
+{
+  "version": 2,
+  "model": "evacsim/runs/sft_grpo/checkpoint-200",
+  "four_bit": true,
+  "fake": false,
+  "arms": [
+    "nearest",
+    "balance",
+    "llm3b"
+  ],
+  "rows": [
+    {
+      "seed": 106000,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "b71db89090da592dd1fc55743ddc7ee77cc5d23a4f6dcce869afd4802ea73465",
+      "total": 67,
+      "ceiling_saved": 67,
+      "runs": {
+        "nearest": {
+          "saved": 64,
+          "lost": 3,
+          "remaining": 0,
+          "total": 67,
+          "illegal": {},
+          "rounds": 33,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 4,
+          "saved_percent": 95.5223880597015,
+          "casualties_saved": 2,
+          "walkers_saved": 62,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 64,
+          "lost": 3,
+          "remaining": 0,
+          "total": 67,
+          "illegal": {},
+          "rounds": 33,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 4,
+          "saved_percent": 95.5223880597015,
+          "casualties_saved": 2,
+          "walkers_saved": 62,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 64,
+          "lost": 3,
+          "remaining": 0,
+          "total": 67,
+          "illegal": {},
+          "rounds": 33,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 4,
+          "saved_percent": 95.5223880597015,
+          "casualties_saved": 2,
+          "walkers_saved": 62,
+          "line_stats": {
+            "valid": 141,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 141,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 52,
+            "groups": 141,
+            "same_option": 34,
+            "multi_group_prompts": 39,
+            "multi_group_same_option": 21,
+            "first_option": 31,
+            "balance_matches": 128
+          }
+        }
+      }
+    },
+    {
+      "seed": 106001,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "75de0a6ea7d2f5c1e5a66aff084285fa26c58ec0a2f6708b33936de8c61f8da8",
+      "total": 87,
+      "ceiling_saved": 87,
+      "runs": {
+        "nearest": {
+          "saved": 73,
+          "lost": 13,
+          "remaining": 1,
+          "total": 87,
+          "illegal": {},
+          "rounds": 44,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 2,
+          "saved_percent": 83.9080459770115,
+          "casualties_saved": 2,
+          "walkers_saved": 71,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 67,
+          "lost": 19,
+          "remaining": 1,
+          "total": 87,
+          "illegal": {},
+          "rounds": 44,
+          "assisted_saved": 2,
+          "injured_saved": 1,
+          "crews_lost": 2,
+          "impossible_jobs": 1,
+          "saved_percent": 77.01149425287356,
+          "casualties_saved": 3,
+          "walkers_saved": 64,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 70,
+          "lost": 16,
+          "remaining": 1,
+          "total": 87,
+          "illegal": {},
+          "rounds": 44,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 1,
+          "saved_percent": 80.45977011494253,
+          "casualties_saved": 2,
+          "walkers_saved": 68,
+          "line_stats": {
+            "valid": 174,
+            "unknown_group": 0,
+            "unknown_option": 1,
+            "unparseable": 0,
+            "missing_group": 1,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 174,
+            "unknown_group": 0,
+            "unknown_option": 1,
+            "unparseable": 0,
+            "missing_group": 1,
+            "duplicate_group": 0,
+            "prompts": 65,
+            "groups": 175,
+            "same_option": 34,
+            "multi_group_prompts": 43,
+            "multi_group_same_option": 14,
+            "first_option": 35,
+            "balance_matches": 134
+          }
+        }
+      }
+    },
+    {
+      "seed": 106002,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "9183ba1caf917d0cbc5aef68e6b5f31a2d99121eb8c0b9de792aab85fd3386ac",
+      "total": 66,
+      "ceiling_saved": 65,
+      "runs": {
+        "nearest": {
+          "saved": 63,
+          "lost": 3,
+          "remaining": 0,
+          "total": 66,
+          "illegal": {},
+          "rounds": 24,
+          "assisted_saved": 1,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 1,
+          "saved_percent": 95.45454545454545,
+          "casualties_saved": 1,
+          "walkers_saved": 62,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 63,
+          "lost": 3,
+          "remaining": 0,
+          "total": 66,
+          "illegal": {},
+          "rounds": 24,
+          "assisted_saved": 1,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 95.45454545454545,
+          "casualties_saved": 1,
+          "walkers_saved": 62,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 62,
+          "lost": 4,
+          "remaining": 0,
+          "total": 66,
+          "illegal": {},
+          "rounds": 24,
+          "assisted_saved": 1,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 1,
+          "saved_percent": 93.93939393939394,
+          "casualties_saved": 1,
+          "walkers_saved": 61,
+          "line_stats": {
+            "valid": 120,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 120,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 43,
+            "groups": 120,
+            "same_option": 19,
+            "multi_group_prompts": 33,
+            "multi_group_same_option": 9,
+            "first_option": 31,
+            "balance_matches": 93
+          }
+        }
+      }
+    },
+    {
+      "seed": 106003,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "b4f5bc37cea39c1be0ce3297152199a90c5e2c69ad16f0c39bb5f59b07229abd",
+      "total": 84,
+      "ceiling_saved": 84,
+      "runs": {
+        "nearest": {
+          "saved": 80,
+          "lost": 4,
+          "remaining": 0,
+          "total": 84,
+          "illegal": {},
+          "rounds": 34,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 3,
+          "saved_percent": 95.23809523809524,
+          "casualties_saved": 3,
+          "walkers_saved": 77,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 80,
+          "lost": 4,
+          "remaining": 0,
+          "total": 84,
+          "illegal": {},
+          "rounds": 34,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 3,
+          "saved_percent": 95.23809523809524,
+          "casualties_saved": 3,
+          "walkers_saved": 77,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 80,
+          "lost": 4,
+          "remaining": 0,
+          "total": 84,
+          "illegal": {},
+          "rounds": 46,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 95.23809523809524,
+          "casualties_saved": 3,
+          "walkers_saved": 77,
+          "line_stats": {
+            "valid": 198,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 198,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 71,
+            "groups": 198,
+            "same_option": 43,
+            "multi_group_prompts": 57,
+            "multi_group_same_option": 29,
+            "first_option": 50,
+            "balance_matches": 158
+          }
+        }
+      }
+    },
+    {
+      "seed": 106004,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "875b59579786e8671824e7429c88977db2cd22c93492a7f70c7deca4eb016600",
+      "total": 86,
+      "ceiling_saved": 86,
+      "runs": {
+        "nearest": {
+          "saved": 86,
+          "lost": 0,
+          "remaining": 0,
+          "total": 86,
+          "illegal": {},
+          "rounds": 42,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 100.0,
+          "casualties_saved": 4,
+          "walkers_saved": 82,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 86,
+          "lost": 0,
+          "remaining": 0,
+          "total": 86,
+          "illegal": {},
+          "rounds": 42,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 100.0,
+          "casualties_saved": 4,
+          "walkers_saved": 82,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 86,
+          "lost": 0,
+          "remaining": 0,
+          "total": 86,
+          "illegal": {},
+          "rounds": 42,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 100.0,
+          "casualties_saved": 4,
+          "walkers_saved": 82,
+          "line_stats": {
+            "valid": 245,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 245,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 112,
+            "groups": 245,
+            "same_option": 72,
+            "multi_group_prompts": 66,
+            "multi_group_same_option": 26,
+            "first_option": 88,
+            "balance_matches": 187
+          }
+        }
+      }
+    },
+    {
+      "seed": 106005,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "c87c561d4de1c9387d427882b4883ac2f6ff22d656f0db2191e0658cbfadb6e4",
+      "total": 76,
+      "ceiling_saved": 76,
+      "runs": {
+        "nearest": {
+          "saved": 74,
+          "lost": 2,
+          "remaining": 0,
+          "total": 76,
+          "illegal": {},
+          "rounds": 38,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 4,
+          "saved_percent": 97.36842105263158,
+          "casualties_saved": 3,
+          "walkers_saved": 71,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 74,
+          "lost": 2,
+          "remaining": 0,
+          "total": 76,
+          "illegal": {},
+          "rounds": 38,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 4,
+          "saved_percent": 97.36842105263158,
+          "casualties_saved": 3,
+          "walkers_saved": 71,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 74,
+          "lost": 2,
+          "remaining": 0,
+          "total": 76,
+          "illegal": {},
+          "rounds": 38,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 4,
+          "saved_percent": 97.36842105263158,
+          "casualties_saved": 3,
+          "walkers_saved": 71,
+          "line_stats": {
+            "valid": 152,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 152,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 45,
+            "groups": 152,
+            "same_option": 19,
+            "multi_group_prompts": 36,
+            "multi_group_same_option": 10,
+            "first_option": 29,
+            "balance_matches": 101
+          }
+        }
+      }
+    },
+    {
+      "seed": 106006,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "be7655eb34345c2d3d2ba5601cd84912a0ae1992e2b7e18b8643b5b52a7d3a37",
+      "total": 98,
+      "ceiling_saved": 97,
+      "runs": {
+        "nearest": {
+          "saved": 96,
+          "lost": 2,
+          "remaining": 0,
+          "total": 98,
+          "illegal": {},
+          "rounds": 34,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 1,
+          "saved_percent": 97.95918367346938,
+          "casualties_saved": 3,
+          "walkers_saved": 93,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 96,
+          "lost": 2,
+          "remaining": 0,
+          "total": 98,
+          "illegal": {},
+          "rounds": 34,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 1,
+          "saved_percent": 97.95918367346938,
+          "casualties_saved": 3,
+          "walkers_saved": 93,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 96,
+          "lost": 2,
+          "remaining": 0,
+          "total": 98,
+          "illegal": {},
+          "rounds": 34,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 1,
+          "saved_percent": 97.95918367346938,
+          "casualties_saved": 3,
+          "walkers_saved": 93,
+          "line_stats": {
+            "valid": 209,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 209,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 60,
+            "groups": 209,
+            "same_option": 31,
+            "multi_group_prompts": 51,
+            "multi_group_same_option": 22,
+            "first_option": 55,
+            "balance_matches": 131
+          }
+        }
+      }
+    },
+    {
+      "seed": 106007,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "4c45d8ad81d72cce3974d43288c370086b4d6b8d0d344754f0c24f3dd00bb0b2",
+      "total": 80,
+      "ceiling_saved": 80,
+      "runs": {
+        "nearest": {
+          "saved": 79,
+          "lost": 1,
+          "remaining": 0,
+          "total": 80,
+          "illegal": {},
+          "rounds": 37,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 3,
+          "saved_percent": 98.75,
+          "casualties_saved": 2,
+          "walkers_saved": 77,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 60,
+          "lost": 20,
+          "remaining": 0,
+          "total": 80,
+          "illegal": {},
+          "rounds": 37,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 3,
+          "saved_percent": 75.0,
+          "casualties_saved": 2,
+          "walkers_saved": 58,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 77,
+          "lost": 3,
+          "remaining": 0,
+          "total": 80,
+          "illegal": {},
+          "rounds": 50,
+          "assisted_saved": 1,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 5,
+          "saved_percent": 96.25,
+          "casualties_saved": 1,
+          "walkers_saved": 76,
+          "line_stats": {
+            "valid": 208,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 208,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 65,
+            "groups": 208,
+            "same_option": 30,
+            "multi_group_prompts": 53,
+            "multi_group_same_option": 18,
+            "first_option": 51,
+            "balance_matches": 134
+          }
+        }
+      }
+    },
+    {
+      "seed": 106008,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "47f05f05388938837e5f4d08a5b427b84058b81fc1d1342478cca73e66be011b",
+      "total": 87,
+      "ceiling_saved": 85,
+      "runs": {
+        "nearest": {
+          "saved": 85,
+          "lost": 2,
+          "remaining": 0,
+          "total": 87,
+          "illegal": {},
+          "rounds": 30,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 97.70114942528735,
+          "casualties_saved": 4,
+          "walkers_saved": 81,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 85,
+          "lost": 2,
+          "remaining": 0,
+          "total": 87,
+          "illegal": {},
+          "rounds": 30,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 97.70114942528735,
+          "casualties_saved": 4,
+          "walkers_saved": 81,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 85,
+          "lost": 2,
+          "remaining": 0,
+          "total": 87,
+          "illegal": {},
+          "rounds": 31,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 97.70114942528735,
+          "casualties_saved": 4,
+          "walkers_saved": 81,
+          "line_stats": {
+            "valid": 223,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 223,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 58,
+            "groups": 223,
+            "same_option": 23,
+            "multi_group_prompts": 54,
+            "multi_group_same_option": 19,
+            "first_option": 57,
+            "balance_matches": 134
+          }
+        }
+      }
+    },
+    {
+      "seed": 106009,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "2b002fa34b51512d3009b32f873d3fc910d04fa0e9446d3a6e073299dd79359d",
+      "total": 78,
+      "ceiling_saved": 78,
+      "runs": {
+        "nearest": {
+          "saved": 76,
+          "lost": 2,
+          "remaining": 0,
+          "total": 78,
+          "illegal": {},
+          "rounds": 35,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 1,
+          "saved_percent": 97.43589743589743,
+          "casualties_saved": 3,
+          "walkers_saved": 73,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 76,
+          "lost": 2,
+          "remaining": 0,
+          "total": 78,
+          "illegal": {},
+          "rounds": 35,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 1,
+          "saved_percent": 97.43589743589743,
+          "casualties_saved": 3,
+          "walkers_saved": 73,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 76,
+          "lost": 2,
+          "remaining": 0,
+          "total": 78,
+          "illegal": {},
+          "rounds": 35,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 1,
+          "saved_percent": 97.43589743589743,
+          "casualties_saved": 3,
+          "walkers_saved": 73,
+          "line_stats": {
+            "valid": 163,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 163,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 52,
+            "groups": 163,
+            "same_option": 31,
+            "multi_group_prompts": 47,
+            "multi_group_same_option": 26,
+            "first_option": 26,
+            "balance_matches": 148
+          }
+        }
+      }
+    },
+    {
+      "seed": 106010,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "fdce78904e7dd80368c48ed2c123d9112382969c9b9cd3ea75083db867a70ef1",
+      "total": 87,
+      "ceiling_saved": 87,
+      "runs": {
+        "nearest": {
+          "saved": 87,
+          "lost": 0,
+          "remaining": 0,
+          "total": 87,
+          "illegal": {},
+          "rounds": 32,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 1,
+          "saved_percent": 100.0,
+          "casualties_saved": 3,
+          "walkers_saved": 84,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 87,
+          "lost": 0,
+          "remaining": 0,
+          "total": 87,
+          "illegal": {},
+          "rounds": 32,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 1,
+          "saved_percent": 100.0,
+          "casualties_saved": 3,
+          "walkers_saved": 84,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 87,
+          "lost": 0,
+          "remaining": 0,
+          "total": 87,
+          "illegal": {},
+          "rounds": 32,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 1,
+          "saved_percent": 100.0,
+          "casualties_saved": 3,
+          "walkers_saved": 84,
+          "line_stats": {
+            "valid": 218,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 218,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 64,
+            "groups": 218,
+            "same_option": 28,
+            "multi_group_prompts": 52,
+            "multi_group_same_option": 16,
+            "first_option": 41,
+            "balance_matches": 173
+          }
+        }
+      }
+    },
+    {
+      "seed": 106011,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "d0f74998c25709a10a528dd0c3c7fc114e2423b4279cfa1e27c7886e3a64553c",
+      "total": 86,
+      "ceiling_saved": 85,
+      "runs": {
+        "nearest": {
+          "saved": 85,
+          "lost": 1,
+          "remaining": 0,
+          "total": 86,
+          "illegal": {},
+          "rounds": 24,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 98.83720930232558,
+          "casualties_saved": 3,
+          "walkers_saved": 82,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 85,
+          "lost": 1,
+          "remaining": 0,
+          "total": 86,
+          "illegal": {},
+          "rounds": 24,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 98.83720930232558,
+          "casualties_saved": 3,
+          "walkers_saved": 82,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 85,
+          "lost": 1,
+          "remaining": 0,
+          "total": 86,
+          "illegal": {},
+          "rounds": 24,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 98.83720930232558,
+          "casualties_saved": 3,
+          "walkers_saved": 82,
+          "line_stats": {
+            "valid": 133,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 133,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 44,
+            "groups": 133,
+            "same_option": 33,
+            "multi_group_prompts": 38,
+            "multi_group_same_option": 27,
+            "first_option": 56,
+            "balance_matches": 122
+          }
+        }
+      }
+    },
+    {
+      "seed": 106012,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "6073a7170b9cf0f89cd95f88c49eb2dd7ed194f488efeecc95df36d1a7af96ff",
+      "total": 77,
+      "ceiling_saved": 77,
+      "runs": {
+        "nearest": {
+          "saved": 73,
+          "lost": 3,
+          "remaining": 1,
+          "total": 77,
+          "illegal": {},
+          "rounds": 44,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 4,
+          "saved_percent": 94.8051948051948,
+          "casualties_saved": 3,
+          "walkers_saved": 70,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 73,
+          "lost": 3,
+          "remaining": 1,
+          "total": 77,
+          "illegal": {},
+          "rounds": 44,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 4,
+          "saved_percent": 94.8051948051948,
+          "casualties_saved": 3,
+          "walkers_saved": 70,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 73,
+          "lost": 3,
+          "remaining": 1,
+          "total": 77,
+          "illegal": {},
+          "rounds": 44,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 4,
+          "saved_percent": 94.8051948051948,
+          "casualties_saved": 3,
+          "walkers_saved": 70,
+          "line_stats": {
+            "valid": 137,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 137,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 44,
+            "groups": 137,
+            "same_option": 28,
+            "multi_group_prompts": 36,
+            "multi_group_same_option": 20,
+            "first_option": 45,
+            "balance_matches": 122
+          }
+        }
+      }
+    },
+    {
+      "seed": 106013,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "d046650b61076a17a6aa0fc480025f8bd6f28e558f4bd2bf7fc027cbdcf40f54",
+      "total": 88,
+      "ceiling_saved": 88,
+      "runs": {
+        "nearest": {
+          "saved": 83,
+          "lost": 5,
+          "remaining": 0,
+          "total": 88,
+          "illegal": {},
+          "rounds": 24,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 94.31818181818181,
+          "casualties_saved": 3,
+          "walkers_saved": 80,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 84,
+          "lost": 4,
+          "remaining": 0,
+          "total": 88,
+          "illegal": {},
+          "rounds": 28,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 4,
+          "saved_percent": 95.45454545454545,
+          "casualties_saved": 2,
+          "walkers_saved": 82,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 82,
+          "lost": 6,
+          "remaining": 0,
+          "total": 88,
+          "illegal": {},
+          "rounds": 28,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 4,
+          "saved_percent": 93.18181818181819,
+          "casualties_saved": 2,
+          "walkers_saved": 80,
+          "line_stats": {
+            "valid": 166,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 166,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 50,
+            "groups": 166,
+            "same_option": 28,
+            "multi_group_prompts": 39,
+            "multi_group_same_option": 17,
+            "first_option": 34,
+            "balance_matches": 132
+          }
+        }
+      }
+    },
+    {
+      "seed": 106014,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "5d8c8d103c774602b0fec86d3e16b940b85f46a2791ca819643b1db76fd0ae90",
+      "total": 92,
+      "ceiling_saved": 92,
+      "runs": {
+        "nearest": {
+          "saved": 90,
+          "lost": 1,
+          "remaining": 1,
+          "total": 92,
+          "illegal": {},
+          "rounds": 44,
+          "assisted_saved": 5,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 97.82608695652173,
+          "casualties_saved": 5,
+          "walkers_saved": 85,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 90,
+          "lost": 1,
+          "remaining": 1,
+          "total": 92,
+          "illegal": {},
+          "rounds": 44,
+          "assisted_saved": 5,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 97.82608695652173,
+          "casualties_saved": 5,
+          "walkers_saved": 85,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 90,
+          "lost": 1,
+          "remaining": 1,
+          "total": 92,
+          "illegal": {},
+          "rounds": 44,
+          "assisted_saved": 5,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 97.82608695652173,
+          "casualties_saved": 5,
+          "walkers_saved": 85,
+          "line_stats": {
+            "valid": 124,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 124,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 44,
+            "groups": 124,
+            "same_option": 30,
+            "multi_group_prompts": 29,
+            "multi_group_same_option": 15,
+            "first_option": 47,
+            "balance_matches": 113
+          }
+        }
+      }
+    },
+    {
+      "seed": 106015,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "595607acc0581c265b535261258401dde8866d8642ffc755b1c5950e9802c9ae",
+      "total": 84,
+      "ceiling_saved": 84,
+      "runs": {
+        "nearest": {
+          "saved": 78,
+          "lost": 4,
+          "remaining": 2,
+          "total": 84,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 2,
+          "injured_saved": 1,
+          "crews_lost": 0,
+          "impossible_jobs": 5,
+          "saved_percent": 92.85714285714286,
+          "casualties_saved": 3,
+          "walkers_saved": 75,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 80,
+          "lost": 4,
+          "remaining": 0,
+          "total": 84,
+          "illegal": {},
+          "rounds": 48,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 2,
+          "saved_percent": 95.23809523809524,
+          "casualties_saved": 4,
+          "walkers_saved": 76,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 78,
+          "lost": 4,
+          "remaining": 2,
+          "total": 84,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 2,
+          "injured_saved": 2,
+          "crews_lost": 1,
+          "impossible_jobs": 2,
+          "saved_percent": 92.85714285714286,
+          "casualties_saved": 4,
+          "walkers_saved": 74,
+          "line_stats": {
+            "valid": 154,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 154,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 53,
+            "groups": 154,
+            "same_option": 39,
+            "multi_group_prompts": 47,
+            "multi_group_same_option": 33,
+            "first_option": 42,
+            "balance_matches": 128
+          }
+        }
+      }
+    },
+    {
+      "seed": 106016,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "8ff18fde676c34a0dea55794dde93d2918662aed8478017322772ed41e3b3a63",
+      "total": 79,
+      "ceiling_saved": 79,
+      "runs": {
+        "nearest": {
+          "saved": 72,
+          "lost": 7,
+          "remaining": 0,
+          "total": 79,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 1,
+          "injured_saved": 3,
+          "crews_lost": 2,
+          "impossible_jobs": 3,
+          "saved_percent": 91.13924050632912,
+          "casualties_saved": 4,
+          "walkers_saved": 68,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 72,
+          "lost": 7,
+          "remaining": 0,
+          "total": 79,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 1,
+          "injured_saved": 3,
+          "crews_lost": 2,
+          "impossible_jobs": 3,
+          "saved_percent": 91.13924050632912,
+          "casualties_saved": 4,
+          "walkers_saved": 68,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 71,
+          "lost": 8,
+          "remaining": 0,
+          "total": 79,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 1,
+          "injured_saved": 2,
+          "crews_lost": 2,
+          "impossible_jobs": 5,
+          "saved_percent": 89.87341772151899,
+          "casualties_saved": 3,
+          "walkers_saved": 68,
+          "line_stats": {
+            "valid": 144,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 144,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 48,
+            "groups": 144,
+            "same_option": 28,
+            "multi_group_prompts": 41,
+            "multi_group_same_option": 21,
+            "first_option": 37,
+            "balance_matches": 136
+          }
+        }
+      }
+    },
+    {
+      "seed": 106017,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "fbe7f17d4f6e14f967f38b6d5c9a454ff1deb684ed8e7f848f12ad06f6b51070",
+      "total": 65,
+      "ceiling_saved": 65,
+      "runs": {
+        "nearest": {
+          "saved": 64,
+          "lost": 0,
+          "remaining": 1,
+          "total": 65,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 5,
+          "saved_percent": 98.46153846153847,
+          "casualties_saved": 4,
+          "walkers_saved": 60,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 64,
+          "lost": 0,
+          "remaining": 1,
+          "total": 65,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 5,
+          "saved_percent": 98.46153846153847,
+          "casualties_saved": 4,
+          "walkers_saved": 60,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 63,
+          "lost": 1,
+          "remaining": 1,
+          "total": 65,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 6,
+          "saved_percent": 96.92307692307692,
+          "casualties_saved": 3,
+          "walkers_saved": 60,
+          "line_stats": {
+            "valid": 179,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 179,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 74,
+            "groups": 179,
+            "same_option": 36,
+            "multi_group_prompts": 58,
+            "multi_group_same_option": 20,
+            "first_option": 45,
+            "balance_matches": 129
+          }
+        }
+      }
+    },
+    {
+      "seed": 106018,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "3db8445c21850aad925be1e12a3a1ddd2e816b88a69d7c590ea5ce53d465a865",
+      "total": 100,
+      "ceiling_saved": 100,
+      "runs": {
+        "nearest": {
+          "saved": 98,
+          "lost": 2,
+          "remaining": 0,
+          "total": 100,
+          "illegal": {},
+          "rounds": 30,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 3,
+          "saved_percent": 98.0,
+          "casualties_saved": 3,
+          "walkers_saved": 95,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 98,
+          "lost": 2,
+          "remaining": 0,
+          "total": 100,
+          "illegal": {},
+          "rounds": 30,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 3,
+          "saved_percent": 98.0,
+          "casualties_saved": 3,
+          "walkers_saved": 95,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 98,
+          "lost": 2,
+          "remaining": 0,
+          "total": 100,
+          "illegal": {},
+          "rounds": 32,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 3,
+          "saved_percent": 98.0,
+          "casualties_saved": 3,
+          "walkers_saved": 95,
+          "line_stats": {
+            "valid": 193,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 193,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 68,
+            "groups": 193,
+            "same_option": 51,
+            "multi_group_prompts": 55,
+            "multi_group_same_option": 38,
+            "first_option": 43,
+            "balance_matches": 140
+          }
+        }
+      }
+    },
+    {
+      "seed": 106019,
+      "hazard": "fire",
+      "tier": "medium",
+      "layout_hash": "73a448ccf72528b6ab4e6bcacc74a5d595717f8e488cfe0cf5be537c42381644",
+      "total": 84,
+      "ceiling_saved": 84,
+      "runs": {
+        "nearest": {
+          "saved": 77,
+          "lost": 7,
+          "remaining": 0,
+          "total": 84,
+          "illegal": {},
+          "rounds": 42,
+          "assisted_saved": 2,
+          "injured_saved": 1,
+          "crews_lost": 2,
+          "impossible_jobs": 4,
+          "saved_percent": 91.66666666666667,
+          "casualties_saved": 3,
+          "walkers_saved": 74,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 78,
+          "lost": 6,
+          "remaining": 0,
+          "total": 84,
+          "illegal": {},
+          "rounds": 42,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 6,
+          "saved_percent": 92.85714285714286,
+          "casualties_saved": 2,
+          "walkers_saved": 76,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 75,
+          "lost": 9,
+          "remaining": 0,
+          "total": 84,
+          "illegal": {},
+          "rounds": 42,
+          "assisted_saved": 2,
+          "injured_saved": 1,
+          "crews_lost": 2,
+          "impossible_jobs": 4,
+          "saved_percent": 89.28571428571429,
+          "casualties_saved": 3,
+          "walkers_saved": 72,
+          "line_stats": {
+            "valid": 161,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 161,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 61,
+            "groups": 161,
+            "same_option": 46,
+            "multi_group_prompts": 40,
+            "multi_group_same_option": 25,
+            "first_option": 38,
+            "balance_matches": 142
+          }
+        }
+      }
+    },
+    {
+      "seed": 106000,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "229f0f12d468d6f147de82ad6ac349576522b5e21c76bc26a8440e6706b38d90",
+      "total": 117,
+      "ceiling_saved": 117,
+      "runs": {
+        "nearest": {
+          "saved": 110,
+          "lost": 6,
+          "remaining": 1,
+          "total": 117,
+          "illegal": {},
+          "rounds": 60,
+          "assisted_saved": 5,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 10,
+          "saved_percent": 94.01709401709402,
+          "casualties_saved": 5,
+          "walkers_saved": 105,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 110,
+          "lost": 6,
+          "remaining": 1,
+          "total": 117,
+          "illegal": {},
+          "rounds": 60,
+          "assisted_saved": 5,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 10,
+          "saved_percent": 94.01709401709402,
+          "casualties_saved": 5,
+          "walkers_saved": 105,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 105,
+          "lost": 12,
+          "remaining": 0,
+          "total": 117,
+          "illegal": {},
+          "rounds": 56,
+          "assisted_saved": 5,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 9,
+          "saved_percent": 89.74358974358974,
+          "casualties_saved": 5,
+          "walkers_saved": 100,
+          "line_stats": {
+            "valid": 252,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 252,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 110,
+            "groups": 252,
+            "same_option": 73,
+            "multi_group_prompts": 61,
+            "multi_group_same_option": 25,
+            "first_option": 64,
+            "balance_matches": 212
+          }
+        }
+      }
+    },
+    {
+      "seed": 106001,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "108d3064de7d168fac5ca8812140ec4505648facbc0b44b4919648ad428b7a02",
+      "total": 120,
+      "ceiling_saved": 120,
+      "runs": {
+        "nearest": {
+          "saved": 115,
+          "lost": 5,
+          "remaining": 0,
+          "total": 120,
+          "illegal": {},
+          "rounds": 54,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 2,
+          "saved_percent": 95.83333333333333,
+          "casualties_saved": 2,
+          "walkers_saved": 113,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 114,
+          "lost": 6,
+          "remaining": 0,
+          "total": 120,
+          "illegal": {},
+          "rounds": 54,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 3,
+          "saved_percent": 95.0,
+          "casualties_saved": 2,
+          "walkers_saved": 112,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 114,
+          "lost": 6,
+          "remaining": 0,
+          "total": 120,
+          "illegal": {},
+          "rounds": 54,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 3,
+          "saved_percent": 95.0,
+          "casualties_saved": 2,
+          "walkers_saved": 112,
+          "line_stats": {
+            "valid": 264,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 264,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 71,
+            "groups": 264,
+            "same_option": 34,
+            "multi_group_prompts": 62,
+            "multi_group_same_option": 25,
+            "first_option": 47,
+            "balance_matches": 231
+          }
+        }
+      }
+    },
+    {
+      "seed": 106002,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "cb7a55da3f8a30f5cf007a53f1e7914924242f17bb38ac1f6a019fad71cfa447",
+      "total": 142,
+      "ceiling_saved": 142,
+      "runs": {
+        "nearest": {
+          "saved": 131,
+          "lost": 11,
+          "remaining": 0,
+          "total": 142,
+          "illegal": {},
+          "rounds": 39,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 7,
+          "saved_percent": 92.25352112676056,
+          "casualties_saved": 4,
+          "walkers_saved": 127,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 131,
+          "lost": 11,
+          "remaining": 0,
+          "total": 142,
+          "illegal": {},
+          "rounds": 39,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 7,
+          "saved_percent": 92.25352112676056,
+          "casualties_saved": 4,
+          "walkers_saved": 127,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 119,
+          "lost": 23,
+          "remaining": 0,
+          "total": 142,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 6,
+          "saved_percent": 83.80281690140845,
+          "casualties_saved": 2,
+          "walkers_saved": 117,
+          "line_stats": {
+            "valid": 370,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 1,
+            "missing_group": 1,
+            "duplicate_group": 6
+          },
+          "decisions": {
+            "valid": 370,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 1,
+            "missing_group": 1,
+            "duplicate_group": 6,
+            "prompts": 124,
+            "groups": 371,
+            "same_option": 74,
+            "multi_group_prompts": 96,
+            "multi_group_same_option": 47,
+            "first_option": 83,
+            "balance_matches": 235
+          }
+        }
+      }
+    },
+    {
+      "seed": 106003,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "433227b9223c30328a7d62fb5dba1b319b67f2111d80df1dd3a099c96c254f29",
+      "total": 142,
+      "ceiling_saved": 142,
+      "runs": {
+        "nearest": {
+          "saved": 132,
+          "lost": 10,
+          "remaining": 0,
+          "total": 142,
+          "illegal": {},
+          "rounds": 57,
+          "assisted_saved": 5,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 9,
+          "saved_percent": 92.95774647887323,
+          "casualties_saved": 5,
+          "walkers_saved": 127,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 132,
+          "lost": 10,
+          "remaining": 0,
+          "total": 142,
+          "illegal": {},
+          "rounds": 57,
+          "assisted_saved": 5,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 9,
+          "saved_percent": 92.95774647887323,
+          "casualties_saved": 5,
+          "walkers_saved": 127,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 132,
+          "lost": 10,
+          "remaining": 0,
+          "total": 142,
+          "illegal": {},
+          "rounds": 57,
+          "assisted_saved": 5,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 8,
+          "saved_percent": 92.95774647887323,
+          "casualties_saved": 5,
+          "walkers_saved": 127,
+          "line_stats": {
+            "valid": 308,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 308,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 100,
+            "groups": 308,
+            "same_option": 59,
+            "multi_group_prompts": 82,
+            "multi_group_same_option": 41,
+            "first_option": 65,
+            "balance_matches": 235
+          }
+        }
+      }
+    },
+    {
+      "seed": 106004,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "703ac9fbeb1fd5abcdfb373659bc5361697fc16e7cc1875d1c5e6829adb09791",
+      "total": 144,
+      "ceiling_saved": 144,
+      "runs": {
+        "nearest": {
+          "saved": 138,
+          "lost": 3,
+          "remaining": 3,
+          "total": 144,
+          "illegal": {},
+          "rounds": 60,
+          "assisted_saved": 6,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 9,
+          "saved_percent": 95.83333333333333,
+          "casualties_saved": 6,
+          "walkers_saved": 132,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 138,
+          "lost": 3,
+          "remaining": 3,
+          "total": 144,
+          "illegal": {},
+          "rounds": 60,
+          "assisted_saved": 6,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 9,
+          "saved_percent": 95.83333333333333,
+          "casualties_saved": 6,
+          "walkers_saved": 132,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 138,
+          "lost": 3,
+          "remaining": 3,
+          "total": 144,
+          "illegal": {},
+          "rounds": 60,
+          "assisted_saved": 6,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 10,
+          "saved_percent": 95.83333333333333,
+          "casualties_saved": 6,
+          "walkers_saved": 132,
+          "line_stats": {
+            "valid": 349,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 349,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 132,
+            "groups": 349,
+            "same_option": 88,
+            "multi_group_prompts": 91,
+            "multi_group_same_option": 47,
+            "first_option": 72,
+            "balance_matches": 276
+          }
+        }
+      }
+    },
+    {
+      "seed": 106005,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "b97dbdbca7f053dc4cf765f0b065fa3a10d31f1c7d1ca91f4dfb70f4105dcc87",
+      "total": 146,
+      "ceiling_saved": 146,
+      "runs": {
+        "nearest": {
+          "saved": 141,
+          "lost": 5,
+          "remaining": 0,
+          "total": 146,
+          "illegal": {},
+          "rounds": 56,
+          "assisted_saved": 8,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 10,
+          "saved_percent": 96.57534246575342,
+          "casualties_saved": 8,
+          "walkers_saved": 133,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 141,
+          "lost": 5,
+          "remaining": 0,
+          "total": 146,
+          "illegal": {},
+          "rounds": 56,
+          "assisted_saved": 8,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 10,
+          "saved_percent": 96.57534246575342,
+          "casualties_saved": 8,
+          "walkers_saved": 133,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 141,
+          "lost": 5,
+          "remaining": 0,
+          "total": 146,
+          "illegal": {},
+          "rounds": 56,
+          "assisted_saved": 8,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 10,
+          "saved_percent": 96.57534246575342,
+          "casualties_saved": 8,
+          "walkers_saved": 133,
+          "line_stats": {
+            "valid": 323,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 323,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 110,
+            "groups": 323,
+            "same_option": 94,
+            "multi_group_prompts": 94,
+            "multi_group_same_option": 78,
+            "first_option": 57,
+            "balance_matches": 240
+          }
+        }
+      }
+    },
+    {
+      "seed": 106006,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "0d9745376237e31d7dc338e9a6010dfce5829cb4d19af6613c202e4585cbea02",
+      "total": 113,
+      "ceiling_saved": 113,
+      "runs": {
+        "nearest": {
+          "saved": 108,
+          "lost": 2,
+          "remaining": 3,
+          "total": 113,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 5,
+          "injured_saved": 1,
+          "crews_lost": 1,
+          "impossible_jobs": 8,
+          "saved_percent": 95.57522123893806,
+          "casualties_saved": 6,
+          "walkers_saved": 102,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 108,
+          "lost": 2,
+          "remaining": 3,
+          "total": 113,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 5,
+          "injured_saved": 1,
+          "crews_lost": 1,
+          "impossible_jobs": 8,
+          "saved_percent": 95.57522123893806,
+          "casualties_saved": 6,
+          "walkers_saved": 102,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 108,
+          "lost": 2,
+          "remaining": 3,
+          "total": 113,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 5,
+          "injured_saved": 1,
+          "crews_lost": 1,
+          "impossible_jobs": 7,
+          "saved_percent": 95.57522123893806,
+          "casualties_saved": 6,
+          "walkers_saved": 102,
+          "line_stats": {
+            "valid": 263,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 263,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 90,
+            "groups": 263,
+            "same_option": 56,
+            "multi_group_prompts": 64,
+            "multi_group_same_option": 30,
+            "first_option": 67,
+            "balance_matches": 177
+          }
+        }
+      }
+    },
+    {
+      "seed": 106007,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "44fd9776372431716ce381fd6a990e3933bda165ca49ef86813abdc41419dde9",
+      "total": 148,
+      "ceiling_saved": 145,
+      "runs": {
+        "nearest": {
+          "saved": 138,
+          "lost": 9,
+          "remaining": 1,
+          "total": 148,
+          "illegal": {},
+          "rounds": 60,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 11,
+          "saved_percent": 93.24324324324324,
+          "casualties_saved": 4,
+          "walkers_saved": 134,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 138,
+          "lost": 9,
+          "remaining": 1,
+          "total": 148,
+          "illegal": {},
+          "rounds": 60,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 11,
+          "saved_percent": 93.24324324324324,
+          "casualties_saved": 4,
+          "walkers_saved": 134,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 126,
+          "lost": 20,
+          "remaining": 2,
+          "total": 148,
+          "illegal": {},
+          "rounds": 60,
+          "assisted_saved": 1,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 10,
+          "saved_percent": 85.13513513513513,
+          "casualties_saved": 1,
+          "walkers_saved": 125,
+          "line_stats": {
+            "valid": 330,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 330,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 99,
+            "groups": 330,
+            "same_option": 50,
+            "multi_group_prompts": 83,
+            "multi_group_same_option": 34,
+            "first_option": 66,
+            "balance_matches": 219
+          }
+        }
+      }
+    },
+    {
+      "seed": 106008,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "b74149b3d3a5b4463fdbd11e46a813409b4dfe0229cb9e1fa00715a4a8c4fe42",
+      "total": 135,
+      "ceiling_saved": 135,
+      "runs": {
+        "nearest": {
+          "saved": 124,
+          "lost": 11,
+          "remaining": 0,
+          "total": 135,
+          "illegal": {},
+          "rounds": 38,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 7,
+          "saved_percent": 91.85185185185185,
+          "casualties_saved": 3,
+          "walkers_saved": 121,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 124,
+          "lost": 11,
+          "remaining": 0,
+          "total": 135,
+          "illegal": {},
+          "rounds": 38,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 7,
+          "saved_percent": 91.85185185185185,
+          "casualties_saved": 3,
+          "walkers_saved": 121,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 124,
+          "lost": 11,
+          "remaining": 0,
+          "total": 135,
+          "illegal": {},
+          "rounds": 38,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 7,
+          "saved_percent": 91.85185185185185,
+          "casualties_saved": 3,
+          "walkers_saved": 121,
+          "line_stats": {
+            "valid": 277,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 277,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 79,
+            "groups": 277,
+            "same_option": 38,
+            "multi_group_prompts": 65,
+            "multi_group_same_option": 24,
+            "first_option": 73,
+            "balance_matches": 193
+          }
+        }
+      }
+    },
+    {
+      "seed": 106009,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "8048358d962eaa05a60f0d2a8dc94cc08afc735666503377baf6633b4e5a84f3",
+      "total": 146,
+      "ceiling_saved": 143,
+      "runs": {
+        "nearest": {
+          "saved": 135,
+          "lost": 11,
+          "remaining": 0,
+          "total": 146,
+          "illegal": {},
+          "rounds": 55,
+          "assisted_saved": 5,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 8,
+          "saved_percent": 92.46575342465754,
+          "casualties_saved": 5,
+          "walkers_saved": 130,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 136,
+          "lost": 10,
+          "remaining": 0,
+          "total": 146,
+          "illegal": {},
+          "rounds": 53,
+          "assisted_saved": 6,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 8,
+          "saved_percent": 93.15068493150685,
+          "casualties_saved": 6,
+          "walkers_saved": 130,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 134,
+          "lost": 12,
+          "remaining": 0,
+          "total": 146,
+          "illegal": {},
+          "rounds": 57,
+          "assisted_saved": 6,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 10,
+          "saved_percent": 91.78082191780823,
+          "casualties_saved": 6,
+          "walkers_saved": 128,
+          "line_stats": {
+            "valid": 312,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 312,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 97,
+            "groups": 312,
+            "same_option": 61,
+            "multi_group_prompts": 90,
+            "multi_group_same_option": 54,
+            "first_option": 43,
+            "balance_matches": 234
+          }
+        }
+      }
+    },
+    {
+      "seed": 106010,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "3f1e20b14f20021292be4bc953f1a670e737044da4838260a6fae87227a7e3d5",
+      "total": 141,
+      "ceiling_saved": 141,
+      "runs": {
+        "nearest": {
+          "saved": 134,
+          "lost": 7,
+          "remaining": 0,
+          "total": 141,
+          "illegal": {},
+          "rounds": 39,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 5,
+          "saved_percent": 95.0354609929078,
+          "casualties_saved": 3,
+          "walkers_saved": 131,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 134,
+          "lost": 7,
+          "remaining": 0,
+          "total": 141,
+          "illegal": {},
+          "rounds": 39,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 5,
+          "saved_percent": 95.0354609929078,
+          "casualties_saved": 3,
+          "walkers_saved": 131,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 134,
+          "lost": 7,
+          "remaining": 0,
+          "total": 141,
+          "illegal": {},
+          "rounds": 39,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 6,
+          "saved_percent": 95.0354609929078,
+          "casualties_saved": 3,
+          "walkers_saved": 131,
+          "line_stats": {
+            "valid": 410,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 410,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 117,
+            "groups": 410,
+            "same_option": 66,
+            "multi_group_prompts": 95,
+            "multi_group_same_option": 44,
+            "first_option": 56,
+            "balance_matches": 280
+          }
+        }
+      }
+    },
+    {
+      "seed": 106011,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "9a2e626029e4d0cdc7fe80808019dcc45a382d7dba5eefddfb21e80de291cf84",
+      "total": 121,
+      "ceiling_saved": 121,
+      "runs": {
+        "nearest": {
+          "saved": 119,
+          "lost": 2,
+          "remaining": 0,
+          "total": 121,
+          "illegal": {},
+          "rounds": 48,
+          "assisted_saved": 8,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 7,
+          "saved_percent": 98.34710743801652,
+          "casualties_saved": 8,
+          "walkers_saved": 111,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 119,
+          "lost": 2,
+          "remaining": 0,
+          "total": 121,
+          "illegal": {},
+          "rounds": 48,
+          "assisted_saved": 8,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 7,
+          "saved_percent": 98.34710743801652,
+          "casualties_saved": 8,
+          "walkers_saved": 111,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 118,
+          "lost": 3,
+          "remaining": 0,
+          "total": 121,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 8,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 7,
+          "saved_percent": 97.52066115702479,
+          "casualties_saved": 8,
+          "walkers_saved": 110,
+          "line_stats": {
+            "valid": 248,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 248,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 98,
+            "groups": 248,
+            "same_option": 70,
+            "multi_group_prompts": 50,
+            "multi_group_same_option": 22,
+            "first_option": 63,
+            "balance_matches": 191
+          }
+        }
+      }
+    },
+    {
+      "seed": 106012,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "2b8bbddb0da6d8785b8826a364c8fd9599aaa8238892ed9c8b6629a132b5b8e4",
+      "total": 140,
+      "ceiling_saved": 140,
+      "runs": {
+        "nearest": {
+          "saved": 132,
+          "lost": 6,
+          "remaining": 2,
+          "total": 140,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 6,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 8,
+          "saved_percent": 94.28571428571429,
+          "casualties_saved": 6,
+          "walkers_saved": 126,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 131,
+          "lost": 7,
+          "remaining": 2,
+          "total": 140,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 5,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 9,
+          "saved_percent": 93.57142857142857,
+          "casualties_saved": 5,
+          "walkers_saved": 126,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 132,
+          "lost": 6,
+          "remaining": 2,
+          "total": 140,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 6,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 8,
+          "saved_percent": 94.28571428571429,
+          "casualties_saved": 6,
+          "walkers_saved": 126,
+          "line_stats": {
+            "valid": 348,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 348,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 119,
+            "groups": 348,
+            "same_option": 55,
+            "multi_group_prompts": 90,
+            "multi_group_same_option": 26,
+            "first_option": 71,
+            "balance_matches": 235
+          }
+        }
+      }
+    },
+    {
+      "seed": 106013,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "f5960069f97d09f06dd4aa1a90a934ac0b6aecc9565e5c4b36026b7fce2891e3",
+      "total": 141,
+      "ceiling_saved": 141,
+      "runs": {
+        "nearest": {
+          "saved": 131,
+          "lost": 8,
+          "remaining": 2,
+          "total": 141,
+          "illegal": {},
+          "rounds": 60,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 7,
+          "saved_percent": 92.90780141843972,
+          "casualties_saved": 4,
+          "walkers_saved": 127,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 131,
+          "lost": 8,
+          "remaining": 2,
+          "total": 141,
+          "illegal": {},
+          "rounds": 60,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 6,
+          "saved_percent": 92.90780141843972,
+          "casualties_saved": 4,
+          "walkers_saved": 127,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 123,
+          "lost": 16,
+          "remaining": 2,
+          "total": 141,
+          "illegal": {},
+          "rounds": 60,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 7,
+          "saved_percent": 87.23404255319149,
+          "casualties_saved": 4,
+          "walkers_saved": 119,
+          "line_stats": {
+            "valid": 276,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 276,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 97,
+            "groups": 276,
+            "same_option": 63,
+            "multi_group_prompts": 67,
+            "multi_group_same_option": 33,
+            "first_option": 57,
+            "balance_matches": 225
+          }
+        }
+      }
+    },
+    {
+      "seed": 106014,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "34d6427602f53cc8d6eed1097b2ab5ca3cea9196bf806ffa748435b440314825",
+      "total": 118,
+      "ceiling_saved": 118,
+      "runs": {
+        "nearest": {
+          "saved": 113,
+          "lost": 2,
+          "remaining": 3,
+          "total": 118,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 7,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 10,
+          "saved_percent": 95.76271186440678,
+          "casualties_saved": 7,
+          "walkers_saved": 106,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 113,
+          "lost": 2,
+          "remaining": 3,
+          "total": 118,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 7,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 10,
+          "saved_percent": 95.76271186440678,
+          "casualties_saved": 7,
+          "walkers_saved": 106,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 108,
+          "lost": 5,
+          "remaining": 5,
+          "total": 118,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 5,
+          "injured_saved": 0,
+          "crews_lost": 0,
+          "impossible_jobs": 9,
+          "saved_percent": 91.52542372881356,
+          "casualties_saved": 5,
+          "walkers_saved": 103,
+          "line_stats": {
+            "valid": 388,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 388,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 173,
+            "groups": 388,
+            "same_option": 158,
+            "multi_group_prompts": 135,
+            "multi_group_same_option": 120,
+            "first_option": 91,
+            "balance_matches": 225
+          }
+        }
+      }
+    },
+    {
+      "seed": 106015,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "f4e04f35d76a5ff66a7226ca94c2dfb7e2b6a0f2e7e3e5592c099280723e335e",
+      "total": 122,
+      "ceiling_saved": 122,
+      "runs": {
+        "nearest": {
+          "saved": 118,
+          "lost": 4,
+          "remaining": 0,
+          "total": 122,
+          "illegal": {},
+          "rounds": 51,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 8,
+          "saved_percent": 96.72131147540983,
+          "casualties_saved": 3,
+          "walkers_saved": 115,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 120,
+          "lost": 2,
+          "remaining": 0,
+          "total": 122,
+          "illegal": {},
+          "rounds": 51,
+          "assisted_saved": 5,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 9,
+          "saved_percent": 98.36065573770492,
+          "casualties_saved": 5,
+          "walkers_saved": 115,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 117,
+          "lost": 5,
+          "remaining": 0,
+          "total": 122,
+          "illegal": {},
+          "rounds": 51,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 10,
+          "saved_percent": 95.90163934426229,
+          "casualties_saved": 4,
+          "walkers_saved": 113,
+          "line_stats": {
+            "valid": 266,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 266,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 92,
+            "groups": 266,
+            "same_option": 43,
+            "multi_group_prompts": 76,
+            "multi_group_same_option": 27,
+            "first_option": 50,
+            "balance_matches": 183
+          }
+        }
+      }
+    },
+    {
+      "seed": 106016,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "ab3cb8c9685879d203742cc2ad1bcffbe8fcb6faa9a483eb4488d548d6422c09",
+      "total": 113,
+      "ceiling_saved": 113,
+      "runs": {
+        "nearest": {
+          "saved": 107,
+          "lost": 6,
+          "remaining": 0,
+          "total": 113,
+          "illegal": {},
+          "rounds": 45,
+          "assisted_saved": 3,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 6,
+          "saved_percent": 94.69026548672566,
+          "casualties_saved": 3,
+          "walkers_saved": 104,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 108,
+          "lost": 5,
+          "remaining": 0,
+          "total": 113,
+          "illegal": {},
+          "rounds": 44,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 5,
+          "saved_percent": 95.57522123893806,
+          "casualties_saved": 4,
+          "walkers_saved": 104,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 96,
+          "lost": 17,
+          "remaining": 0,
+          "total": 113,
+          "illegal": {},
+          "rounds": 47,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 7,
+          "saved_percent": 84.95575221238938,
+          "casualties_saved": 2,
+          "walkers_saved": 94,
+          "line_stats": {
+            "valid": 333,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 333,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 138,
+            "groups": 333,
+            "same_option": 78,
+            "multi_group_prompts": 95,
+            "multi_group_same_option": 35,
+            "first_option": 53,
+            "balance_matches": 194
+          }
+        }
+      }
+    },
+    {
+      "seed": 106017,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "65777dbe3eb52fee9ef1257a489534694aa160685ffe3b471f22d49abc14f90c",
+      "total": 106,
+      "ceiling_saved": 106,
+      "runs": {
+        "nearest": {
+          "saved": 99,
+          "lost": 7,
+          "remaining": 0,
+          "total": 106,
+          "illegal": {},
+          "rounds": 56,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 6,
+          "saved_percent": 93.39622641509433,
+          "casualties_saved": 4,
+          "walkers_saved": 95,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 99,
+          "lost": 7,
+          "remaining": 0,
+          "total": 106,
+          "illegal": {},
+          "rounds": 56,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 8,
+          "saved_percent": 93.39622641509433,
+          "casualties_saved": 4,
+          "walkers_saved": 95,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 92,
+          "lost": 14,
+          "remaining": 0,
+          "total": 106,
+          "illegal": {},
+          "rounds": 56,
+          "assisted_saved": 4,
+          "injured_saved": 0,
+          "crews_lost": 2,
+          "impossible_jobs": 4,
+          "saved_percent": 86.79245283018868,
+          "casualties_saved": 4,
+          "walkers_saved": 88,
+          "line_stats": {
+            "valid": 247,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 247,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 101,
+            "groups": 247,
+            "same_option": 68,
+            "multi_group_prompts": 53,
+            "multi_group_same_option": 25,
+            "first_option": 38,
+            "balance_matches": 157
+          }
+        }
+      }
+    },
+    {
+      "seed": 106018,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "e95bc048a1882451030cd8311c8f43fcae69c01a1cf6c8d3d2cb21985d2ed4b3",
+      "total": 121,
+      "ceiling_saved": 121,
+      "runs": {
+        "nearest": {
+          "saved": 120,
+          "lost": 1,
+          "remaining": 0,
+          "total": 121,
+          "illegal": {},
+          "rounds": 48,
+          "assisted_saved": 7,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 9,
+          "saved_percent": 99.17355371900827,
+          "casualties_saved": 7,
+          "walkers_saved": 113,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 120,
+          "lost": 1,
+          "remaining": 0,
+          "total": 121,
+          "illegal": {},
+          "rounds": 48,
+          "assisted_saved": 7,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 9,
+          "saved_percent": 99.17355371900827,
+          "casualties_saved": 7,
+          "walkers_saved": 113,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 120,
+          "lost": 1,
+          "remaining": 0,
+          "total": 121,
+          "illegal": {},
+          "rounds": 48,
+          "assisted_saved": 7,
+          "injured_saved": 0,
+          "crews_lost": 1,
+          "impossible_jobs": 9,
+          "saved_percent": 99.17355371900827,
+          "casualties_saved": 7,
+          "walkers_saved": 113,
+          "line_stats": {
+            "valid": 206,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          },
+          "decisions": {
+            "valid": 206,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0,
+            "prompts": 56,
+            "groups": 206,
+            "same_option": 18,
+            "multi_group_prompts": 49,
+            "multi_group_same_option": 11,
+            "first_option": 46,
+            "balance_matches": 154
+          }
+        }
+      }
+    },
+    {
+      "seed": 106019,
+      "hazard": "fire",
+      "tier": "hard",
+      "layout_hash": "80e77e2fa0d3360ee8400c6dcf68877b2f03a98781b25db48699ce0deab3b8d2",
+      "total": 114,
+      "ceiling_saved": 114,
+      "runs": {
+        "nearest": {
+          "saved": 106,
+          "lost": 6,
+          "remaining": 2,
+          "total": 114,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 6,
+          "saved_percent": 92.98245614035088,
+          "casualties_saved": 2,
+          "walkers_saved": 104,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "balance": {
+          "saved": 106,
+          "lost": 6,
+          "remaining": 2,
+          "total": 114,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 6,
+          "saved_percent": 92.98245614035088,
+          "casualties_saved": 2,
+          "walkers_saved": 104,
+          "line_stats": {
+            "valid": 0,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 0
+          }
+        },
+        "llm3b": {
+          "saved": 106,
+          "lost": 6,
+          "remaining": 2,
+          "total": 114,
+          "illegal": {},
+          "rounds": 52,
+          "assisted_saved": 2,
+          "injured_saved": 0,
+          "crews_lost": 3,
+          "impossible_jobs": 6,
+          "saved_percent": 92.98245614035088,
+          "casualties_saved": 2,
+          "walkers_saved": 104,
+          "line_stats": {
+            "valid": 235,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 9
+          },
+          "decisions": {
+            "valid": 235,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 0,
+            "missing_group": 0,
+            "duplicate_group": 9,
+            "prompts": 77,
+            "groups": 235,
+            "same_option": 34,
+            "multi_group_prompts": 54,
+            "multi_group_same_option": 11,
+            "first_option": 56,
+            "balance_matches": 164
+          }
+        }
+      }
+    }
+  ],
+  "cells": [
+    {
+      "hazard": "fire",
+      "tier": "medium",
+      "buildings": 20,
+      "means_percent": {
+        "nearest": 95.86244938452703,
+        "balance": 94.56551140870974,
+        "llm3b": 95.17319799863661
+      },
+      "saved_counts": {
+        "nearest": {
+          "saved": 1583,
+          "walkers_saved": 1522,
+          "casualties_saved": 61
+        },
+        "balance": {
+          "saved": 1562,
+          "walkers_saved": 1501,
+          "casualties_saved": 61
+        },
+        "llm3b": {
+          "saved": 1572,
+          "walkers_saved": 1514,
+          "casualties_saved": 58
+        }
+      },
+      "decisions": {
+        "llm3b": {
+          "line_stats": {
+            "valid": 3442,
+            "unknown_group": 0,
+            "unknown_option": 1,
+            "unparseable": 0,
+            "missing_group": 1,
+            "duplicate_group": 0
+          },
+          "invalid_line_rate": 0.0002904443799012489,
+          "missing_group_rate": 0.0002904443799012489,
+          "same_option_rate": 0.5822676896845694,
+          "multi_group_same_option_rate": 0.4660831509846827,
+          "first_listed_option_share": 0.2558814986930003,
+          "balance_agreement": 0.7798431600348533
+        }
+      },
+      "gaps": {
+        "balance-llm3b": {
+          "mean_pp": -0.6076865899268782,
+          "ci95_pp": [
+            -3.0785191583478353,
+            0.9349998893511543
+          ]
+        },
+        "nearest-llm3b": {
+          "mean_pp": 0.6892513858904081,
+          "ci95_pp": [
+            0.2603235372222713,
+            1.173386599033151
+          ]
+        }
+      }
+    },
+    {
+      "hazard": "fire",
+      "tier": "hard",
+      "buildings": 20,
+      "means_percent": {
+        "nearest": 94.69545248749563,
+        "balance": 94.7785331111825,
+        "llm3b": 92.18315080152715
+      },
+      "saved_counts": {
+        "nearest": {
+          "saved": 2451,
+          "walkers_saved": 2356,
+          "casualties_saved": 95
+        },
+        "balance": {
+          "saved": 2453,
+          "walkers_saved": 2355,
+          "casualties_saved": 98
+        },
+        "llm3b": {
+          "saved": 2387,
+          "walkers_saved": 2298,
+          "casualties_saved": 89
+        }
+      },
+      "decisions": {
+        "llm3b": {
+          "line_stats": {
+            "valid": 6005,
+            "unknown_group": 0,
+            "unknown_option": 0,
+            "unparseable": 1,
+            "missing_group": 1,
+            "duplicate_group": 15
+          },
+          "invalid_line_rate": 0.0026573658860654377,
+          "missing_group_rate": 0.0001665001665001665,
+          "same_option_rate": 0.6153846153846154,
+          "multi_group_same_option_rate": 0.4890463917525773,
+          "first_listed_option_share": 0.20279720279720279,
+          "balance_agreement": 0.7092907092907093
+        }
+      },
+      "gaps": {
+        "balance-llm3b": {
+          "mean_pp": 2.5953823096553768,
+          "ci95_pp": [
+            1.1849918283619294,
+            4.155099255961617
+          ]
+        },
+        "nearest-llm3b": {
+          "mean_pp": 2.5123016859684904,
+          "ci95_pp": [
+            1.151378843032533,
+            4.02118241929163
+          ]
+        }
+      }
+    }
+  ],
+  "fire_average": {
+    "balance-llm3b": {
+      "mean_pp": 0.9938478598642493,
+      "ci95_pp": [
+        -0.4745537297909432,
+        2.196671364547131
+      ]
+    },
+    "nearest-llm3b": {
+      "mean_pp": 1.6007765359294492,
+      "ci95_pp": [
+        0.8819994772939184,
+        2.388786880022207
+      ]
+    }
+  },
+  "locked_verdict": "good enough",
+  "formatting_criterion_met": false,
+  "llm3b_invalid_line_rate": 0.0017962806424344886,
+  "generator": {
+    "seconds": 373.96152149833506,
+    "decisions": 3253,
+    "unique_prompts": 3253,
+    "prompts_per_second": 8.698755922711912,
+    "generator_seconds_per_decision": 0.11495896756788658,
+    "max_prompt_characters": 1893,
+    "model": {
+      "prompts": 3253,
+      "seconds": 373.9484899243107,
+      "max_prompt_tokens": 642,
+      "hit_length_limit": 2
+    }
+  },
+  "seconds": 389.07187676400645,
+  "decision_log": "evacsim/runs/select4_sft_grpo_200.decisions.jsonl"
+}

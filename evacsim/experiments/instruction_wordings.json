@@ -1,0 +1,68 @@
+{
+ "ban": [
+  "Do not send anyone down stair {stair} until I say so.",
+  "Keep all evacuees off stair {stair} right now.",
+  "Stair {stair} is off limits for the floor\u2014nobody uses it.",
+  "Close off stair {stair} on your end and route around it.",
+  "Under no circumstances should anyone enter stair {stair}.",
+  "Shut the door to stair {stair}; no traffic goes that way.",
+  "Stair {stair} is blocked off, so zero people down that shaft.",
+  "I need stair {stair} completely clear\u2014send nobody through that door."
+ ],
+ "only": [
+  "Route every single group out through stair {stair} and nowhere else.",
+  "Stair {stair} is your only exit option right now; use nothing else.",
+  "Move all groups down stair {stair} exclusively, ignore the other exits.",
+  "Everyone on your floor takes stair {stair}\u2014no exceptions, no other stairs.",
+  "All evacuations go strictly via stair {stair} until further notice.",
+  "Funnel the entire floor into stair {stair}; do not split them up.",
+  "Only stair {stair} is approved for evacuation; send every group there.",
+  "Direct all outgoing traffic to stair {stair} and skip every other stairwell."
+ ],
+ "hold": [
+  "Tell group {group} to stay put for now while everyone else moves out.",
+  "Keep group {group} right where they are; the rest of the floor proceeds.",
+  "Hold group {group} in place until I clear them, let the others go.",
+  "Group {group} needs to wait on your floor; keep the other groups moving.",
+  "Pause group {group} for this round only\u2014everyone else keeps evacuating.",
+  "Don't move group {group} yet, just hold them while the others head down.",
+  "Leave group {group} staged where they are and push the remaining groups forward.",
+  "Have group {group} stand by for a moment; all other groups continue out."
+ ],
+ "limit": [
+  "Send no more than {limit} people into stair {stair} on this round.",
+  "Cap stair {stair} at {limit} evacuees maximum for this push.",
+  "Do not put over {limit} people down stair {stair} right now.",
+  "Only {limit} people can take stair {stair} this round, no more.",
+  "Keep the headcount entering stair {stair} at {limit} or fewer this round.",
+  "Restrict stair {stair} to a maximum of {limit} people for this wave.",
+  "Allow at most {limit} evacuees onto stair {stair} during this round.",
+  "Meter stair {stair} so no more than {limit} people enter this time."
+ ],
+ "indirect": [
+  "Heavy smoke is pouring up stair {stair}.",
+  "A fire crew is hauling a charged hose line up stair {stair}.",
+  "There is a structural collapse blocking the landing inside stair {stair}.",
+  "Medics are bringing a stretcher team up stair {stair} and need elbow room.",
+  "Flames just breached the lobby door at the bottom of stair {stair}.",
+  "Live power lines are down right across the exit of stair {stair}.",
+  "A gas leak just filled the lower shaft of stair {stair}.",
+  "Water and debris are flooding down the steps of stair {stair}."
+ ],
+ "control_reopened": [
+  "Stair {stair} is back open and clear for anyone to use again.",
+  "Good news, stair {stair} just cleared up\u2014you can send people down it now.",
+  "We lifted the restriction on stair {stair}; it is available to everyone again.",
+  "Stair {stair} is safe again, so feel free to put traffic back on it.",
+  "You can start using stair {stair} again; it's open for full evacuation.",
+  "Stair {stair} is cleared for all groups now, disregard the earlier hold on it."
+ ],
+ "control_other": [
+  "Over in the annex building, stair {stair} is jammed with smoke right now.",
+  "Tell the crew at the north tower that stair {stair} is clear.",
+  "For Building B, keep everyone off stair {stair} until my next call.",
+  "Just a heads up, stair {stair} in the parking garage next door is flooded.",
+  "The east warehouse reported a blocked exit door on stair {stair}.",
+  "In the adjacent wing across the courtyard, stair {stair} is being used for staging."
+ ]
+}
