@@ -19,6 +19,10 @@ ROOM_WEIGHT = (0.25, 1.75)
 
 FIRE_SPREAD = 0.09
 FIRE_UP_SPREAD = 0.24
+# Gas: per-round spread along a corridor or door, and along stairs with or against its drift.
+GAS_SPREAD = 0.2
+GAS_WITH_DRIFT = 0.5
+GAS_AGAINST_DRIFT = 0.1
 STAIR_BLOCK_PROBABILITY = 0.01
 HALLWAY_BLOCK_PROBABILITY = 0.005
 FLOOD_START = (10, 16)

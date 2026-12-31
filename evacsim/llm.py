@@ -40,8 +40,8 @@ class Int8Linear(nn.Module):
 
 
 def reply_limit(chat: list[dict]) -> int:
-    """Room for one answer line per listed group, plus some slack. Anything later is repetition."""
-    return 24 + 8 * len(re.findall(r"^g\d+ \(", chat[-1]["content"], re.M))
+    """Room for one answer line per listed group or floor, plus some slack. Anything later is repetition."""
+    return 24 + 8 * len(re.findall(r"^(?:g|[Ff]loor )\d+(?: \(|: )", chat[-1]["content"], re.M))
 
 
 def shrink(module: nn.Module) -> None:
@@ -90,6 +90,8 @@ class SplitMLP(nn.Module):
 
 
 class FloorModel:
+    never_alone = False  # True runs a single prompt as an identical pair
+
     def __init__(self, name: str = MODEL, *, token_budget: int = 26_000):
         adapter = Path(name) if (Path(name) / "adapter_config.json").is_file() else None
         name = MODEL if adapter else name
@@ -122,7 +124,8 @@ class FloorModel:
             size = max(1, budget // (lengths[order[0]] + max(limits)))
             batch, order = order[:size], order[size:]
             limit = max(limits[i] for i in batch)
-            inputs = self.tokenizer.pad({"input_ids": [ids[i] for i in batch]}, return_tensors="pt").to("cuda")
+            rows = batch * 2 if self.never_alone and len(batch) == 1 else batch
+            inputs = self.tokenizer.pad({"input_ids": [ids[i] for i in rows]}, return_tensors="pt").to("cuda")
             try:
                 output = self.model.generate(**inputs, max_new_tokens=limit, do_sample=False,
                                              temperature=None, top_p=None, top_k=None,

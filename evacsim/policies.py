@@ -16,7 +16,7 @@ RULES = ("rule_nearest", "rule_urgent", "rule_clear", "rule_value")
 SIMPLE = ("local", "broadcast") + RULES
 SEARCH = ("fair", "fair_crews_only", "clairvoyant")
 OVERSEERS = ("no_crews",) + SIMPLE + SEARCH
-LETHAL = {"burning", "flooded"}
+LETHAL = {"burning", "flooded", "gas"}
 
 
 @dataclass(frozen=True)
@@ -51,6 +51,9 @@ def random_legal(observation: Observation, rng: np.random.Generator) -> dict:
 
 @lru_cache(maxsize=256)
 def _stair_options(layout: Layout, hazard: str, floor: int) -> tuple[tuple[int, int, int], ...]:
+    if hazard == "gas":
+        # Both ways can be right. Used by rescue crews, not by the one-direction balance rule.
+        return tuple(dict.fromkeys(_stair_options(layout, "fire", floor) + _stair_options(layout, "flood", floor)))
     sinks = dict(layout.sinks(hazard))
     if (hazard == "fire" and floor == 0
             or hazard == "flood" and floor == len(layout.floor_nodes) - 1):
@@ -71,6 +74,8 @@ def _stair_options(layout: Layout, hazard: str, floor: int) -> tuple[tuple[int, 
 
 
 def _balance(floor, now, hazard, layout, people, closed, blocked, directive, cache):
+    if hazard == "gas":
+        raise ValueError("balance knows one safe direction; use the rules in evacsim.gas")
     direction = "down" if hazard == "fire" else "up"
     weights = dict(directive.weights)
     options = [(target, capacity * weights.get(target, 1),

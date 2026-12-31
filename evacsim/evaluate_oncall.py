@@ -2,9 +2,9 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
-import gc
 import json
 from multiprocessing import get_context
+import os
 from pathlib import Path
 from random import Random
 from time import perf_counter
@@ -47,30 +47,68 @@ def fair_orders(task):
     return out
 
 
+def _serve(path, budget, pipe):
+    from .llm4 import FourBitFloorModel
+    model = FourBitFloorModel(path, token_budget=budget)
+    pipe.send("ready")
+    while (messages := pipe.recv()) is not None:
+        pipe.send(model.generate(messages))
+
+
 class Models:
-    """One model on the GPU at a time."""
+    """Each model runs in its own process, because dropping a model inside one process left gigabytes on the GPU and the
+    next model could not load. EVACSIM_MODELS_LOADED says how many stay loaded: 1 suits 8 GB, 2 suits 24 GB."""
 
     def __init__(self, paths, budgets):
         self.paths, self.budgets = paths, budgets
-        self.name = self.model = None
+        self.open = {}  # name -> (process, pipe), least recently used first
+        self.most = int(os.environ.get("EVACSIM_MODELS_LOADED", 1))
         self.seconds, self.prompts, self.swap = Counter(), Counter(), 0.0
         self.cache = {}
 
+    def close(self, name=None):
+        for n in [name] if name else list(self.open):
+            process, pipe = self.open.pop(n)
+            try:
+                pipe.send(None)
+            except OSError:
+                pass
+            pipe.close()
+            process.join(60)
+            if process.is_alive():
+                process.kill()
+                process.join()
+
+    def load(self, name):
+        if name in self.open:
+            self.open[name] = self.open.pop(name)
+            return self.open[name][1]
+        while len(self.open) >= self.most:
+            self.close(next(iter(self.open)))
+        context = get_context("spawn")
+        pipe, theirs = context.Pipe()
+        process = context.Process(target=_serve, args=(self.paths[name], self.budgets[name], theirs), daemon=True)
+        process.start()
+        theirs.close()  # so a crash in the other process ends recv() here instead of hanging it
+        self.open[name] = process, pipe
+        if pipe.recv() != "ready":
+            raise RuntimeError(f"the {name} model did not start")
+        return pipe
+
     def ask(self, name, messages):
-        import torch
         keys = [(name, json.dumps(m)) for m in messages]
         todo = {k: m for k, m in zip(keys, messages) if k not in self.cache}
         if todo:
-            if self.name != name:
+            try:
                 start = perf_counter()
-                self.model = None
-                gc.collect()
-                torch.cuda.empty_cache()
-                from .llm4 import FourBitFloorModel
-                self.model, self.name = FourBitFloorModel(self.paths[name], token_budget=self.budgets[name]), name
+                pipe = self.load(name)
                 self.swap += perf_counter() - start
-            start = perf_counter()
-            replies = self.model.generate(list(todo.values()))
+                start = perf_counter()
+                pipe.send(list(todo.values()))
+                replies = pipe.recv()
+            except (EOFError, OSError) as error:
+                self.close()
+                raise RuntimeError(f"the {name} model's process stopped; its own error is printed above") from error
             self.seconds[name] += perf_counter() - start
             self.prompts[name] += len(todo)
             self.cache.update(zip(todo, replies))
@@ -168,6 +206,7 @@ def main(argv=None):
                   f"{perf_counter() - start:.0f}s", flush=True)
             a.out.write_text(json.dumps({"hazard": a.hazard, "keys": keys, "runs": runs, "model_seconds": models.seconds,
                                          "model_prompts": models.prompts, "swap_seconds": models.swap}))
+    models.close()
     g = np.random.default_rng(11)
     tiers = np.array([k[2] for k in keys])
     x = {n: np.array([r["saved_percent"] for r in rs]) for n, rs in runs.items()}

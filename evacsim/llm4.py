@@ -11,6 +11,9 @@ from .train_floor import MAX_SEQUENCE, local_base
 class FourBitFloorModel(FloorModel):
     """`name` is a trained LoRA adapter folder, or None for the untrained model."""
 
+    # Unsloth 2026.12.17 gives wrong greedy replies when a batch holds one prompt. Pairs match plain Transformers.
+    never_alone = True
+
     def __init__(self, name: str | None = None, *, token_budget: int = 13_000):
         self.model, self.tokenizer = FastLanguageModel.from_pretrained(
             str(name or local_base()), max_seq_length=MAX_SEQUENCE, load_in_4bit=True, dtype=torch.bfloat16,

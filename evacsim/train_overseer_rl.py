@@ -84,7 +84,8 @@ def reward(task):
     return out
 
 
-def train(moments, out, start, steps="200", lr="5e-6", prompts="4", samples="8", save_every="25"):
+def train(moments, out, start, steps="200", lr="5e-6", prompts="4", samples="8", save_every="25",
+          prepare=prepare, reward=reward):
     import unsloth  # noqa: F401
     from unsloth import FastLanguageModel
     import torch
@@ -161,13 +162,15 @@ def train(moments, out, start, steps="200", lr="5e-6", prompts="4", samples="8",
                 try:
                     used, scores, generated, scored = attempt(step, chunk)
                     break
-                except torch.OutOfMemoryError:
+                except (torch.OutOfMemoryError, torch.AcceleratorError) as error:
+                    if "out of memory" not in str(error):
+                        raise
                     used = None
                 # Nothing has changed the weights yet, so drop the partial gradients and repeat the step.
                 opt.zero_grad()
                 gc.collect()
                 torch.cuda.empty_cache()
-                chunk = max(1, chunk // 2)
+                chunk = max(2, chunk // 2)  # Unsloth replies wrongly to a batch of one
                 print("out of memory at step", step + 1, "retrying", chunk, "samples at a time", flush=True)
                 sleep(10)
             if used is None:

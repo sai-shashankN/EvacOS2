@@ -87,7 +87,7 @@ class Layout:
         return frozenset(node for stair in self.stairs for node in stair)
 
     def sinks(self, hazard: str) -> tuple[tuple[int, int], ...]:
-        return self.exits if hazard == "fire" else self.terrace
+        return {"fire": self.exits, "flood": self.terrace, "gas": self.exits + self.terrace}[hazard]
 
     @cached_property
     def safety_distances(self) -> dict[str, tuple[float, ...]]:
@@ -96,7 +96,7 @@ class Layout:
             neighbors[a].append(b)
             neighbors[b].append(a)
         distances = {}
-        for hazard in ("fire", "flood"):
+        for hazard in ("fire", "flood", "gas"):
             dist = [inf] * len(self.floors)
             queue = deque()
             for node, _ in self.sinks(hazard):
@@ -155,6 +155,7 @@ class HazardTimeline:
     block_rounds: tuple[float, ...]
     hallway_rounds: tuple[float, ...] = ()
     injury_seed: int = 0
+    drift: str = ""  # gas only: "heavy" sinks, "light" rises. Never shown to any agent.
 
     def blockages(self, layout: Layout) -> tuple[float, ...]:
         return self.block_rounds + (self.hallway_rounds or (inf,) * len(layout.hallways))
@@ -212,6 +213,7 @@ class Observation:
     crews: dict[int, Crew] = field(default_factory=dict)
     repairs: dict[int, int] = field(default_factory=dict)
     orders: dict[int, Target] = field(default_factory=dict)
+    gas_seen: dict[int, int] = field(default_factory=dict)  # visible gassed places and their first round
 
     @property
     def blocked(self) -> frozenset[int]:
@@ -359,7 +361,7 @@ class Simulator:
     def _condition(self, node: int) -> str:
         deadline = self.timeline.deadlines[node]
         if deadline <= self.round:
-            return "burning" if self.timeline.hazard == "fire" else "flooded"
+            return {"fire": "burning", "flood": "flooded", "gas": "gas"}[self.timeline.hazard]
         if self.timeline.hazard == "flood" and deadline - self.round <= WET_ROUNDS:
             return "wet"
         return "clear"
@@ -397,6 +399,8 @@ class Simulator:
             halls, frozenset(i for i in visible_edges if self.reopened.get(i, inf) <= self.round),
             crews, {i: self.repairs[i] for i in self.repairs.keys() & visible_edges},
             {node: self.orders[node] for node in nodes if node in self.orders},
+            {node: int(self.timeline.deadlines[node]) for node in nodes
+             if self.timeline.deadlines[node] <= self.round} if self.timeline.hazard == "gas" else {},
         )
 
     def floor_observation(self, floor: int) -> Observation:
@@ -533,7 +537,7 @@ class Simulator:
                 + sum(crew.cargo is not None for crew in self.crews.values()) == self.total)
 
     def _injuries(self, closed) -> None:
-        if self.timeline.hazard == "fire":
+        if self.timeline.hazard != "flood":
             exposed = closed | {other for node in closed for other in self.layout.adjacency[node]}
             threshold = FIRE_INJURY_THRESHOLD
         else:
@@ -668,7 +672,9 @@ class Simulator:
                 if other in closed or segment in blocked:
                     continue
                 capacity = layout.segments[segment][2]
-                safe_direction = (target == "down") == (hazard == "fire")
+                # In gas both directions can be right, so they take turns on a shared stair.
+                first = "down" if hazard == "fire" or hazard == "gas" and self.round % 2 else "up"
+                safe_direction = target == first
                 segment_users.setdefault(segment, {})[safe_direction] = node
             elif target == node and target in self._sinks:
                 other, capacity = None, self._sinks[target]
