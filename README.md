@@ -306,4 +306,4 @@ These commands follow the same recipe but are simplified: the reported GRPO run 
 
 ## License
 
-MIT
+[MIT](LICENSE)
