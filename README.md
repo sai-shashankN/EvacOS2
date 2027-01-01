@@ -8,106 +8,80 @@ pinned: false
 
 # EvacOS2
 
-Can a small language model learn to evacuate a building from the consequences of its own orders?
+Small language models learning to evacuate a building. One 3B model runs each floor of a randomly generated building
+on fire, flooding or filling with gas. A 7B model watches the whole building and steps in when a floor is in trouble.
+Orders are judged by who gets out.
 
-EvacOS2 puts one Qwen2.5-3B agent on each floor of a randomly generated building that is burning or flooding. Each round, an agent reads a short text report about its floor and tells every group of people where to go. The simulator then moves people one step at a time through corridors, stairs and exits with limited space.
+It began as a hackathon project. Its main result turned out to be wrong, so I rebuilt it from the simulator up.
 
-**Result:** on 100 unseen fire buildings, training took the 3B from 31% to 89% of people saved. A one-line rule ("take the nearest open way out") saves 92%, and the model has not beaten it.
+<p align="center"><img src="docs/media/fire-untrained-vs-trained.gif" width="820" alt="The same fire with untrained and trained 3B floor agents"></p>
 
-This is a rebuild. The first version, made for a hackathon, reported a result that turned out to be wrong. That story is [below](#what-was-wrong-with-the-first-version).
+<p align="center"><b>Where it is now:</b> the same unseen fire, run by the untrained 3B (39 of 97 saved) and the trained 3B
+(87 of 97).<br><sub>Replayed from the orders the models gave in the final test. This is the medium fire closest to both averages, not the best one.</sub></p>
 
-## Results
-
-Average % of all people saved on 200 test buildings (50 per column) that were not used for training or for choosing a model. The test was run once.
-
-| | Fire, medium | Fire, hard | Flood, medium | Flood, hard |
-|---|---|---|---|---|
-| Nobody walks | 3.3 | 3.5 | 3.9 | 4.3 |
-| Random legal orders | 16.9 | 13.4 | 16.9 | 15.6 |
-| Always the first listed option | 21.1 | 15.6 | 26.4 | 19.9 |
-| Untrained 3B | 37.0 | 24.6 | 55.5 | 45.2 |
-| 3B, reinforcement learning only (GRPO) | 74.2 | 61.9 | 84.8 | 82.4 |
-| 3B, imitation only (SFT) | 84.1 | 78.7 | 83.2 | 81.6 |
-| **3B, imitation then reinforcement learning** | **90.2** | **87.5** | **84.9** | **86.9** |
-| One-line rule: nearest open way to safety | 92.3 | 90.9 | 85.4 | 89.9 |
-| Best script: distance plus queue forecast | 92.4 | 90.8 | 85.5 | 89.9 |
-
-When nobody walks, a few people are still saved, because scripted rescue crews work in every row.
-
-Differences in percentage points, averaged over medium and hard, with 95% confidence intervals from resampling buildings:
-
-| | Fire | Flood |
+| Floors: 200 unseen buildings, % saved | Fire | Flood |
 |---|---|---|
-| Final model minus untrained | +58.0 [54.6, 61.3] | +35.5 [31.4, 39.5] |
-| Reinforcement learning only minus untrained | +37.2 [33.6, 40.8] | +33.2 [29.4, 36.9] |
-| Final model minus imitation only | +7.4 [5.3, 9.8] | +3.5 [1.9, 5.2] |
-| One-line rule minus final model | +2.8 [1.7, 3.9] | +1.8 [0.4, 3.3] |
+| Untrained 3B | 31 | 50 |
+| **Trained 3B** | **89** | **86** |
+| One-line rule: nearest open way to safety | 92 | 88 |
 
-### What these numbers show
-
-- **The model learned from outcomes.** The reinforcement-learning-only model was never given a correct answer to copy. In fire it went from 31% to 68%.
-- **It fixed a basic mistake.** In fire, the untrained model sent 27.5% of groups the wrong way, even though the report states the safe direction twice. The final model does so 0.4% of the time.
-- **The final model met the bar set before training:** less than 5 points behind the one-line rule in fire, with 95% confidence.
-
-### What each model learned from
-
-Three things are easy to mix up here, so they are kept apart throughout: learning from outcomes, copying a script, and being told the answer in the prompt.
-
-| Model | Shown correct answers? | Rewarded for outcomes? | Fire, average % saved |
-|---|---|---|---|
-| Untrained 3B | no | no | 30.8 |
-| 3B, reinforcement learning only | **no** | yes, 400 steps | 68.0 |
-| 3B, imitation only | yes, a script's orders | no | 81.4 |
-| Final 3B | yes, first | yes, 200 steps after | 88.8 |
-
-- **Only the reinforcement-learning-only row is evidence of learning from outcomes alone.** The final model's score is mostly learned by copying, and its last gain cannot be credited to reinforcement learning (next section).
-- **The script it copied is not the one-line rule.** It weighs distance and expected queues. The one-line rule is only a yardstick, and it was never in a prompt or in the training answers. (It did move people around while training situations were being collected.)
-- **The prompt does help.** It states which way is safe, the walking distances and the stair capacities, and says in general terms that crowds queue. It does not say which option to pick.
-- **Scripts still shaped the reward.** After a reply is played for four rounds, a script finishes the evacuation before it is scored.
-
-### Did reinforcement learning add anything after imitation?
-
-**No, not beyond what extra imitation training gives.** The final model beat the imitation-only model, but it also had 200 more training steps on new situations. So a control gave the imitation model the same 200 extra steps on the same situations, without reinforcement learning. Everything was repeated with a second training seed. These are 60 development fire buildings, not the test set:
-
-| Average % saved in fire | Training seed 1 | Training seed 2 |
+| Overseer, above the trained 3B floors, % saved | Fire (200 buildings) | Gas (160 buildings) |
 |---|---|---|
-| Imitation, 400 steps | 84.5 | 84.5 |
-| + 200 steps of reinforcement learning | 89.6 | 88.7 |
-| + 200 more steps of imitation | 90.7 | 89.9 |
-| One-line rule | 91.7 | 91.7 |
+| No overseer | 89.1 | 85.1 |
+| **With the trained 7B** | **91.8** | **88.3** |
+| One-line rule | 91.5 (every floor) | 88.6 (as overseer) |
 
-Reinforcement learning minus extra imitation: -1.2 [-2.4, 0.0] for seed 1 and -1.2 [-2.6, 0.2] for seed 2. The rule for reading this control was written before it ran. The results table above still shows the model that was chosen before the test, because the test set is not reused to pick a new one.
+**In short:** both models learned their jobs, and neither was shown to beat a one-line rule. The rules are the yardstick here. The
+question was how much of the job a model can learn, and from what.
 
-Reinforcement learning alone did teach the untrained model a lot. When a good script exists to copy, copying it was the better use of training here.
+## From the first version to now
 
-### What they do not show
+### Phase 1: a result that was too good
 
-- **A language model is not needed for this task.** The one-line rule is simpler, faster and slightly better. It is the yardstick here.
-- **The reward was not free of expert help.** Each answer was scored by playing it out for four rounds and then letting the best script finish. The score is relative to what that script would have done.
-- **Flood is not fully learned.** The final model still sends 5.4% of groups the wrong way there.
-- **Nothing here is evidence about real buildings or real emergencies.**
+The hackathon version reported that training raised its score from 62 % to 80 %. Then I tried a rule with no model at
+all: copy the first example action printed in the prompt. It scored 81 %. If copying beats a trained model, the test
+isn't measuring skill.
 
-## What was wrong with the first version
+**What was wrong:**
 
-The first version reported that training raised its score from 62% to 80%. That number did not measure rescues.
+- **Nobody had to leave.** Any allowed route order added one to "saved", even if no one reached an exit.
+- **The model trained blind.** Prompts were about 2,000 tokens, but training kept only the last 640. That cut the rooms,
+  the people and the hazards, and kept the example answers.
+- **The answer was planted.** One of the five candidate answers in each training comparison was handwritten.
+- **Most people couldn't be saved.** Floor agents couldn't move anyone between floors, so with a passive coordinator
+  about 77 % were stuck upstairs.
 
-1. **People were counted as saved without leaving.** In that simulator, any allowed route order added one to the "saved" count, and nobody had to reach an exit.
-2. **A rule with no model did just as well.** Copying the first example action printed in the prompt scored 81%. This is how the problem was found: if a copying rule matches a trained model, the test is not measuring skill.
-3. **The model was trained blind.** Prompts were about 2,000 tokens long, but training kept only the last 640. That cut the rooms, people and hazards, and kept the example answers.
-4. **The answer was planted.** One of the five candidate answers in each training comparison was handwritten.
-5. **Some people could not be saved.** Floor agents could not move anyone between floors, so with a passive coordinator about 77% of people were stuck upstairs.
+I withdrew the first version's paper, blog post, slides and brief because they report that number. They're still in the git
+history. The old code and its raw results stay here (`evacos_ma/`, `training/`, `evaluation/`, `demo/`), and **the
+performance numbers in them are invalid.**
 
-The old code is still in this repository (`evacos_ma/`, `training/`, `evaluation/`, `demo/`), along with its paper, slides and blog post. Treat the performance numbers in those files as invalid.
+### Phase 2: a new simulator, scripts first
 
-## How the rebuilt version works
+Now people walk. Each person moves at most one step per round, queues where space is limited, and counts as saved only
+after reaching safety. Saved, lost and still inside must add up after every round.
 
-**Buildings.** A generator varies floors, rooms, looped corridors, two or three stairs, exits, crowds and hazard starts. A building is accepted if, in theory, at least 70% of people could be saved. That check does not depend on any policy. Training, development and test buildings come from separate seed ranges.
+| Hazard | How it moves | Safety |
+|---|---|---|
+| Fire | spreads from place to place | ground-floor exits |
+| Flood | rises floor by floor | the terrace |
+| Gas (added in phase 9) | spreads like fire, drifts up or down the stairs | exits or terrace |
 
-**Hazards.** Fire spreads from point to point, and safety is the ground-floor exits. Flood water rises floor by floor, and safety is the terrace. Stairs and corridors can become blocked. Gas ([above](#gas-a-hazard-where-the-whole-building-view-matters)) spreads like fire but drifts up or down stairs, and both exits and terrace are safe. There are no lifts. Hazards follow the same timeline whatever the agents do, so every method faces the same emergency.
+Buildings are random: floors, rooms, looped hallways, two or three stairs, exits and crowds. Stairs and hallways can get
+blocked. There are no lifts. Scripted rescue crews carry people who can't walk. The hazard follows the same timeline
+whatever the agents do, so every method faces the same emergency.
 
-**People.** Each person moves at most one step per round and queues where space is limited. Saved, lost and still inside must add up to the total after every round. People who cannot walk are carried by rescue crews, which follow the same script in every row of the table.
+<p align="center"><img src="docs/media/fire-copying-vs-rule.gif" width="760" alt="Two scripts in the same fire"><br>
+<sub>No model here, just two scripts in the same fire. Always taking the first listed option saves 18 of 92, the one-line rule 86. Copying doesn't work anymore.</sub></p>
 
-**What an agent reads and writes** (shortened):
+Before using any model, I tested with scripts whether an overseer had anything to do.
+
+**Setback:** it mostly didn't. In the first build the floors saved 96 to 98 % alone. After I added rescue crews and looped
+hallways, a planning overseer added 0.6 points in medium fires and 0.4 in hard ones. My bar was 5. Even a search that
+knew the future gained only 2.5 to 3.5. So the floors came first, and the overseer had to wait.
+
+### Phase 3: an untrained 3B on every floor
+
+Each round, a model reads a short report about its own floor and answers with one line per group:
 
 ```text
 Hazard: fire. Floor 2. Round 5 of 44.
@@ -122,150 +96,267 @@ g1 -> stair2-down
 g2 -> stair1-down
 ```
 
-The real report also lists the stairs going the wrong way. Options are shuffled, no example answer is shown, and a prompt is never cut.
+This is shortened. The real report also lists the stairs going the wrong way. Options are shuffled, no example answer is
+shown, and a prompt is never cut.
 
-**Training.** Qwen2.5-3B-Instruct in 4-bit with LoRA (rank 16) on one 8 GB laptop GPU, using Unsloth and TRL.
+| 60 practice fires, % saved | Medium | Hard |
+|---|---|---|
+| Always the first listed option | 21.6 | 13.9 |
+| Untrained 3B | 37.0 | 29.0 |
+| One-line rule | 92.5 | 90.8 |
 
-1. **Imitation (SFT):** 400 steps copying the best script's orders, 4 situations per step.
-2. **Reinforcement learning (GRPO):** 200 steps on new situations. The model gives 8 answers to each one. The simulator plays each answer out and scores how many people get out and how early. A group left without an order stands still, so skipping people never pays.
+**Setbacks.** With numbered options it answered g1 → option 1, g2 → option 2, so the options got real names. It still
+sent 20 % of groups the wrong way, although the report states the safe direction. I then let a script replace
+its bad orders. That won back 36 points and still left it about 20 behind the rule, so it also chose badly among safe
+options. It needed training.
 
-The imitation-only row is the model after step 1. The reinforcement-learning-only row skipped step 1 and trained for 400 steps.
+### Phase 4: training the 3B
 
-## Does an overseer help?
+Three ways of training, all on one 8 GB laptop GPU (Qwen2.5-3B-Instruct in 4-bit, LoRA rank 16, Unsloth and TRL):
 
-The original idea was fast 3B agents on each floor with a larger model watching the whole building. Before using a larger model, scripted overseers were tested to see if there was anything to gain.
+- **Imitation (SFT):** copy the orders of a script that weighs distance and expected queues. 400 steps.
+- **Reinforcement learning (GRPO):** never shown a correct answer. It gives 8 answers to each situation, the simulator plays
+  each one out, and the score is how many people get out and how early. 400 steps.
+- **Both:** imitation, then 200 steps of reinforcement learning on new situations.
 
-- With competent scripted floors, a planning overseer added 0.6 points (medium fire) and 0.4 (hard fire) over the best simple rule. The bar set in advance was 5.
-- Even a search that knew the future gained only about 2.5 to 3.5 points.
+**Making the reward mean something.** Scoring one round by people saved gave almost no signal: a wrong-way order changed
+the outcome in only about 10 % of situations. Now an answer is held for 4 rounds, a script finishes the evacuation, and getting
+out earlier counts too. A wrong-way order then scores worse in 76 to 79 % of situations.
 
-So a constant overseer is not worth its cost here. The next test was an **on-call** one: a 7B model that stays silent until a simple alarm says a floor is in trouble (a dead end, a stalled group or a crowded stair). It was trained to imitate a planning script, then tested once on 200 new fires, with the pass rule written down first.
+**Setback:** the first scores of the trained models were wrong. Merging the learned weights into the base model rounded much
+of the training away. I had already seen those scores. I threw them out, kept the weights separate, and wrote the fix
+down before the final model or the test buildings were used.
 
-| Average % saved in fire | Medium | Hard | Both |
+**The final test,** run once on 200 unseen buildings (50 per column):
+
+| % of all people saved | Fire, medium | Fire, hard | Flood, medium | Flood, hard |
+|---|---|---|---|---|
+| Nobody walks | 3.3 | 3.5 | 3.9 | 4.3 |
+| Random legal orders | 16.9 | 13.4 | 16.9 | 15.6 |
+| Always the first listed option | 21.1 | 15.6 | 26.4 | 19.9 |
+| Untrained 3B | 37.0 | 24.6 | 55.5 | 45.2 |
+| Reinforcement learning only | 74.2 | 61.9 | 84.8 | 82.4 |
+| Imitation only | 84.1 | 78.7 | 83.2 | 81.6 |
+| **Imitation, then reinforcement learning** | **90.2** | **87.5** | **84.9** | **86.9** |
+| One-line rule | 92.3 | 90.9 | 85.4 | 89.9 |
+| Best script: distance plus queues | 92.4 | 90.8 | 85.5 | 89.9 |
+
+<p align="center"><img src="docs/media/flood-untrained-vs-trained.gif" width="760" alt="The same flood with untrained and trained 3B floor agents"><br>
+<sub>A flood from the final test: the untrained 3B saves 44 of 66, the trained 3B 55. The untrained one usually does worse than this (see the table).</sub></p>
+
+- **It learned from outcomes.** With no answers to copy, reinforcement learning alone added 37.2 points in fire (95 %
+  interval 33.6 to 40.8) and 33.2 in flood (29.4 to 36.9).
+- **It stopped sending people the wrong way:** 27.5 % of groups before, 0.4 % after in fire. In flood it's still 5.4 %.
+- **It's close to the rule, not past it:** 2.8 points behind in fire (1.7 to 3.9), 1.8 in flood (0.4 to 3.3).
+
+The one-line rule was never in a prompt or in the training answers. It did move people around while I collected
+training situations.
+
+### Phase 5: was it really the reinforcement learning?
+
+The best model beat imitation by 7.4 points in fire, but it had also trained 200 steps longer. So I gave the imitation model
+the same 200 extra steps on the same situations, without reinforcement learning, and did everything again with a second
+training seed.
+
+| 60 practice fires, % saved | Seed 1 | Seed 2 |
+|---|---|---|
+| Imitation, 400 steps | 84.5 | 84.5 |
+| + 200 steps of reinforcement learning | 89.6 | 88.7 |
+| + 200 more steps of imitation | **90.7** | **89.9** |
+| One-line rule | 91.7 | 91.7 |
+
+**Setback:** no. Plain extra imitation did at least as well. Reinforcement learning can teach this job without examples, but when
+there's a good script to copy, copying it was the better use of training. The final model stays the one I chose before
+the test, because the test isn't reused to pick a new one.
+
+### Phase 6: a 7B on call
+
+A constant overseer wasn't worth it, so this one stays silent until a simple alarm says a floor is in trouble: a dead end, a
+stalled group or a crowded stair. Then it may rewrite that floor's orders.
+
+**Setbacks.** On saved practice alarms, the untrained 7B did no better than leaving the 3B's orders alone. On crowded stairs it
+did worse, often by sending the whole floor to another single stair. None of five prompt versions fixed it, and letting it think first made it worse. So I trained it to imitate a
+planning script.
+
+| 200 new fires, % saved | Medium | Hard | Both |
 |---|---|---|---|
 | Trained 3B floors alone | 91.5 | 86.4 | 89.0 |
-| 3B floors + simple script on call | 93.9 | 90.6 | 92.3 |
-| 3B floors + untrained 7B on call | 93.6 | 88.2 | 90.9 |
-| **3B floors + trained 7B on call** | **93.6** | **91.0** | **92.3** |
-| 3B floors + planning script on call | 94.4 | 91.1 | 92.8 |
+| + simple script on call | 93.9 | 90.6 | 92.3 |
+| + untrained 7B on call | 93.6 | 88.2 | 90.9 |
+| **+ trained 7B on call** | **93.6** | **91.0** | **92.3** |
+| + planning script on call | 94.4 | 91.1 | 92.8 |
 | One-line rule on every floor | 93.8 | 91.0 | 92.4 |
 
-- **It fixed the 3B's mistakes.** The 7B added 3.3 points (95% interval 2.3 to 4.4), which closes nearly all of the gap to the one-line rule.
-- **It was not shown to go beyond the rule.** The difference was -0.1 (-0.9 to 0.7), so the test set in advance was failed.
-- **It is not shown to be needed.** A simple script answering the same alarm did equally well.
-- **Training added 1.4 points** (0.6 to 2.2), all of it in hard fires. The untrained 7B already helped the 3B by 1.9 points (0.9 to 3.1), but it changed 26% of orders instead of 14% and its worst building lost 33 points. This row was an extra comparison, run on the same fires after the main result was known.
+- **It fixed the 3B's mistakes:** +3.3 points (2.3 to 4.4), nearly the whole gap to the rule.
+- **It didn't beat the rule** (−0.1, −0.9 to 0.7), which was the goal I had set, and a simple script on the same alarm did
+  equally well.
+- **Training added 1.4 points** (0.6 to 2.2), all in hard fires. Over full evacuations the untrained 7B did help, but its worst
+  building lost 33 points. That row was added after the main result was known.
 
-### Did reinforcement learning on the 7B help?
+### Phase 7: can it follow an order in plain language?
 
-The imitation-trained 7B got 200 more steps of reinforcement learning, scored only by simulated outcomes. The 7B's change to an order earned more when more people got out, or got out sooner, than if the 3B's order had been kept. It was then tested once on 200 other new fires, again with the pass rule written first.
+A one-line rule can't read, so this is where a model should win. I gave the models 720 single decisions, each with an extra order
+they never trained on, such as "Keep all evacuees off stair 2 right now". An answer counts only if it obeys and still
+sends everyone else to a working route.
 
-| Average % saved in fire | Medium | Hard | Both |
+| % correct | Direct orders | Indirect orders | No change needed |
+|---|---|---|---|
+| Untrained 3B | 24 | 13 | 30 |
+| Trained 3B | 56 | 10 | 76 |
+| Untrained 7B | 66 | 50 | 82 |
+| 7B after imitation | **20** | 6 | 99 |
+| Keyword script | 63 | 38 | 83 |
+
+**Setback:** nobody reached my bar of 70 % on direct orders, and training made the 7B much worse at listening. In 574 of the 720
+cases it gave the same answer with and without the order. It got better at its job and stopped reading.
+
+### Phase 8: reinforcement learning on the 7B
+
+200 more steps on top of imitation, scored only by the simulator: the 7B earned more when its change got more people out, or got them out
+sooner, than keeping the 3B's order.
+
+| 200 other new fires, % saved | Medium | Hard | Both |
 |---|---|---|---|
 | Trained 3B floors alone | 91.0 | 87.1 | 89.1 |
-| 3B floors + simple script on call | 93.1 | 90.0 | 91.5 |
-| 3B floors + 7B, imitation only | 93.1 | 90.1 | 91.6 |
-| **3B floors + 7B, imitation then reinforcement learning** | **93.0** | **90.6** | **91.8** |
-| 3B floors + planning script on call | 93.5 | 91.0 | 92.2 |
+| + simple script on call | 93.1 | 90.0 | 91.5 |
+| + 7B, imitation only | 93.1 | 90.1 | 91.6 |
+| **+ 7B, imitation then reinforcement learning** | **93.0** | **90.6** | **91.8** |
+| + planning script on call | 93.5 | 91.0 | 92.2 |
 | One-line rule on every floor | 92.7 | 90.4 | 91.5 |
 
-- **It was not shown to beat the one-line rule.** The difference was +0.3 (95% interval -0.2 to 0.8), so this test was failed too.
-- **Any gain over imitation is too small to confirm:** +0.2 (0.0 to 0.5, and the interval includes zero).
-- **The scripts found little room above the rule.** On 120 other hard fires with rule-following floors, a planning script allowed to change every order in every round gained 1.9 points (1.0 to 3.0). The same script told the future gained 2.4 (1.6 to 3.3). A better planner might find more, so this is not a proven limit.
-- **Starting from the untrained 7B,** the same training moved its average effect from slightly negative to slightly positive on 400 saved development decisions. (Those single decisions understate the untrained 7B, which did help in full evacuations, as shown above.) Mostly it learned to leave the 3B's orders alone. It was still well behind the imitation-trained 7B, so it was not entered in the scored test.
+**Setback:** +0.3 over the rule (−0.2 to 0.8) and +0.2 over imitation (0.0 to 0.5), both too small to confirm. The scripts
+found little room here anyway: on 120 other hard fires, a planner gained 1.9 points over the rule, and 2.4 when told the
+future. Listening didn't come back either: direct orders fell further, to 11 %.
 
-### Can the overseer rescue untrained floors?
+Starting from the untrained 7B instead, reinforcement learning mostly taught it to leave the 3B's orders alone.
 
-With the trained 3B on the floors there is little left to fix. So each 7B was also put on call above **untrained** 3B floors, on 100 of the fires from the second test. This was planned as a description, with no pass rule.
+### Phase 9: gas, a hazard one floor can't judge
 
-| Untrained 3B floors with | Average % saved in fire | Floor turns the 7B was called on |
-|---|---|---|
-| Nobody | 29.1 | 0% |
-| 7B, reinforcement learning only | 58.2 | 67% |
-| Untrained 7B | 60.9 | 66% |
-| 7B, imitation only | 79.8 | 56% |
-| **7B, imitation then reinforcement learning** | **82.8** | 54% |
-| *Trained 3B floors, no 7B* | *87.6* | *0%* |
-| *One-line rule on every floor* | *90.1* | *0%* |
+In fire and flood everyone goes one known way, so a floor's own view is nearly enough. Gas changes that. It starts
+anywhere, drifts up or down without anyone being told which, and both the exits and the terrace are safe. The right way
+depends on where the gas is, and a single floor can't see that.
 
-- **A 7B can rescue weak floors:** +31.8 points untrained (28.6 to 35.2) and +53.8 after both kinds of training (49.8 to 57.6). It does so by handling more than half of all floor turns, so this is no longer occasional help.
-- **Training the small model is still better** than leaving it untrained and paying for a large one.
-- **Reinforcement learning after imitation added 3.0 points** (1.6 to 4.6). Part or all of that could come from the extra training steps, as it did for the 3B. The control for that was not run on the 7B.
-- **Reinforcement learning alone made it slightly worse here:** -2.7 points against the untrained 7B (-5.0 to -0.3). It was trained above good floors, where leaving orders alone pays off.
-
-## Gas: a hazard where the whole-building view matters
-
-In fire and flood, everyone goes one known way, so a floor's own view is nearly enough. Gas was added to change that. It starts anywhere and drifts up or down, nobody is told which, and both the ground exits and the terrace are safe. Which one is right depends on where the gas is, and a single floor cannot see that.
-
-**Scripts,** 200 new buildings, rules chosen beforehand on other buildings:
-
-| | Average % saved |
+| Scripts on 200 new buildings | % saved |
 |---|---|
 | Best rule that sees one floor | 86.3 |
 | One-line rule that sees the building: above the gas go up, below it go down | 90.7 |
 | Planning script | 91.5 |
 | Planning script told the future | 92.7 |
 
-- **Seeing the whole building is worth about 4 to 5 points here** (3.5 to 4 in the model test below). That is the clearest case for an overseer in this project.
-- **Planning beyond the one-line rule added 0.8 points** (0.3 to 1.3). The bar set in advance was 2, so the plan said not to train an overseer for gas. One was trained anyway, to see what a model can learn from outcomes. It should not be read as evidence that a model is needed.
+Seeing the whole building is worth 4 to 5 points. This is the clearest case for an overseer in the project.
 
-**Models,** 160 other new buildings, tested once. Every three rounds someone picks up or down for each floor, and the floor agents route the groups. The gas-trained 7B learned by reinforcement learning only: it was never shown a correct answer, and the up/down rule was not in its prompt or its reward. In that reward, its directions were kept to the end while scripted floors moved the people, so no script corrected its choices. The 3B never trained on gas.
+**Setback:** planning added only 0.8 points over the one-line rule (0.3 to 1.3), and my bar for training a model was 2. I trained one
+anyway, to see what it could learn from outcomes. It isn't evidence that gas needs a model.
 
-| Who picks the direction | Untrained 3B floors | Trained 3B floors | Scripted floors |
+### Phase 10: a 7B that learned gas from outcomes alone
+
+Every three rounds the 7B says up or down for each floor, and the floor agents route the groups. It was never shown a
+correct answer, and the up/down rule was not in its prompt or its reward.
+
+**Setbacks, all before the real training run.** My first test said the untrained 7B added nothing, but its replies were being cut after
+four lines, so the top floors never got an answer. That result is invalid. The inference library also garbled replies
+when a prompt ran alone. And at first only 4 of 24 training situations taught it anything, because all 8 answers scored the
+same. Training then used only buildings with people on at least four floors.
+
+| 160 new buildings, % saved | Untrained 3B floors | Trained 3B floors | Scripted floors |
 |---|---|---|---|
-| Nobody sees the whole building | 47.5 | 85.1 | 87.5 |
+| No overseer | 47.5 | 85.1 | 87.5 |
 | Untrained 7B | 46.0 | 84.4 | 87.5 |
-| **7B, reinforcement learning on gas** | 47.0 | **88.3** | **91.5** |
+| **7B, reinforcement learning only** | 47.0 | **88.3** | **91.5** |
 | One-line rule | 47.1 | 88.6 | 91.4 |
 
-Differences are computed before rounding. Three questions were written down before training, all with trained 3B floors:
+<p align="center"><img src="docs/media/gas-overseer.gif" width="760" alt="The same gas leak without an overseer and with the trained 7B"><br>
+<sub>A gas leak with scripted floors: 46 of 81 saved without an overseer, 71 with the 7B. I picked this one because the difference is easy to see. Over all
+160 buildings the 7B did better in 53, the same in 100 and worse in 7.</sub></p>
 
-1. **Did it learn? Yes.** It saves 3.8 points more than the untrained 7B (95% interval 1.8 to 6.3): 3.3 in medium and 4.3 in hard buildings. Against no overseer the gain is 3.2 (1.4 to 5.2).
-2. **Does it match the one-line rule? Yes, within the 1 point allowed.** The difference was -0.3 (-0.8 to 0.1).
-3. **Does it beat the rule? No.**
+Three questions, written down before training, all with trained 3B floors:
 
-- **It sharpened something it could mostly do already.** It gave the same direction as the one-line rule for 93% of floors, and the untrained 7B already did so for 87%. It did not discover the rule from nothing.
-- **Here the overseer depends on the floors under it.** It only says up or down. With untrained 3B floors, no source of directions made a clear difference, because the floors did not carry the directions out.
-- **The 3B carried over to a hazard it had never seen.** Its fire and flood training is worth 37.6 points here (35.1 to 40.0) with no overseer.
-- The 7B was trained once, so how much the result varies between training runs is unknown. The version tested was picked from four saved ones on 60 practice cases, where all four scored within 0.6 points of each other.
-- The terrace counting as safe from gas is a modelling choice, and a weak one for gas that rises.
+| Question | Answer | Difference in points |
+|---|---|---|
+| Did it learn? | **yes** | +3.8 over the untrained 7B (1.8 to 6.3) |
+| Does it match the one-line rule, within 1 point? | **yes** | −0.3 (−0.8 to 0.1) |
+| Does it beat the rule? | **no** | |
 
-## Can the models follow an order in plain language?
+- **It sharpened a skill, it didn't discover one.** It agrees with the rule on 93 % of floors. The untrained 7B already did on
+  87 %.
+- **It needs floors that listen.** It only says up or down, and untrained 3B floors didn't carry that out.
+- **The 3B never trained on gas,** and its fire and flood training was still worth 37.6 points here (35.1 to 40.0).
 
-The one-line rule cannot read. So the models were given 720 single decisions with one extra order they never trained on, such as "Keep all evacuees off stair 2 right now". A reply counts only if it obeys and still sends everyone else to a working route.
+### Phase 11: mixing trained and untrained
 
-| % correct | Direct orders | Indirect orders | Orders that need no change |
-|---|---|---|---|
-| Untrained 3B | 24 | 13 | 30 |
-| Trained 3B | 56 | 10 | 76 |
-| Untrained 7B | 66 | 50 | 82 |
-| 7B, imitation on fire | 20 | 6 | 99 |
-| 7B, imitation then reinforcement learning on fire | 11 | 8 | 96 |
-| 7B, reinforcement learning only on fire | 46 | 25 | 97 |
-| **7B, reinforcement learning only on gas** | **69** | **58** | **80** |
-| Keyword script | 63 | 38 | 83 |
+What if the floors are bad and only the overseer is good? I put each 7B above **untrained** 3B floors, in 100 of the phase 8 fires.
 
-- **None passed.** The bar set in advance was 70% on direct orders, with no type below 50%.
-- **Fire training made the 7B better at its job and much worse at listening.** In 574 of 720 cases, the imitation-trained 7B gave the same answer with and without the order. Reinforcement learning on top did not bring the skill back: direct orders fell a further 8 points (5 to 12).
-- **Reinforcement learning alone did less damage in fire.** That 7B lost 19 points on direct orders, against 46 for imitation. It also learned less about the job, so this is a trade-off and not a free win.
-- **Reinforcement learning on gas did no visible damage.** On direct orders that 7B scored 3.8 points above the untrained one (1.2 to 6.4), and it is the only model here that beat the keyword script, barely (+6.9, 0.1 to 13.7). The gain was not predicted, so it needs repeating before it is trusted. Why gas training spared the skill is unknown. One possible reason is that it picks directions for floors there, while this test and the fire training are about routing groups.
-- The untrained 7B did slightly better than the keyword script, but not beyond chance.
+| Untrained 3B floors with | % saved | Floor turns the 7B was called on |
+|---|---|---|
+| Nobody | 29.1 | 0 % |
+| 7B, reinforcement learning only | 58.2 | 67 % |
+| Untrained 7B | 60.9 | 66 % |
+| 7B, imitation only | 79.8 | 56 % |
+| **7B, imitation then reinforcement learning** | **82.8** | 54 % |
+| *Trained 3B floors, no 7B* | *87.6* | *0 %* |
+| *One-line rule on every floor* | *90.1* | *0 %* |
 
-These results come from one training run each. Mixing general instructions into the training data might prevent the drops, and that was not tried.
+**A 7B can rescue bad floors, but training the small model is still better** than leaving it untrained and paying for a big
+one. Reinforcement learning added 3.0 points over imitation here (1.6 to 4.6). After phase 5 I don't credit that to the method: it
+also had more training steps, and I didn't run that control on the 7B.
+
+I also gave every 7B the phase 7 orders:
+
+| % correct on direct orders | |
+|---|---|
+| Untrained 7B | 66 |
+| Imitation on fire | 20 |
+| Imitation, then reinforcement learning on fire | 11 |
+| Reinforcement learning only, on fire | 46 |
+| **Reinforcement learning only, on gas** | **69** |
+
+Reinforcement learning alone did less damage than imitation, and on gas none that I could see. I didn't predict that, so it needs repeating
+before I trust it.
+
+## What I take from it
+
+1. **Check a model against a rule with no model.** That is how the first version fell apart.
+2. **Training the small model mattered most.** On its own it beats untrained floors with any 7B on top.
+3. **An overseer helps when it sees something the floors can't, or has mistakes to fix.** Otherwise it adds little.
+4. **Learning from outcomes works, but it was not the best recipe here.** It taught both models without a single answer to copy.
+   Copying a good script got the 3B further.
 
 ## Limits
 
-- Confidence intervals cover variation between buildings, not between training runs. Imitation, and reinforcement learning after imitation, were trained with two seeds (above). Reinforcement learning alone was trained once, and so was every version of the 7B.
-- Climbing stairs is as fast as descending, which is not realistic.
-- Going to the terrace in a flood or a gas leak is a modelling choice. Official advice treats the roof as a last resort, and for a light gas that rises it makes the least sense.
-- Only one 7B trained on gas, in one run. The 3B never did. The 7B's report format for gas was changed once after a poor first try.
-- The gas model test crashed partway and was run again from the start on the same buildings, with nothing about the models or prompts changed.
-- A fault in the inference library gave wrong replies when a prompt ran alone. It is fixed. The orders test for every 7B was run again, and all gas model results came after the fix. For the older fire and flood tests of the trained 7Bs, 300 logged replies each were checked and 4 (1.3%) differed, so those were not rerun. The 3B results have not been checked for this.
-- Models are tested on the same 4-bit base they were trained on, with the LoRA weights kept separate. On an 8-bit base, the final model scored about 1 point lower on development buildings.
-- An earlier evaluation merged the LoRA weights into 16-bit weights, and rounding destroyed much of what had been learned. Those scores were seen, thrown out, and rerun. The fix was written down before the final model or the test buildings were used.
-- The untrained model was prompted once per floor per round with no worked examples or reasoning steps.
+- No language model is needed for this task. The one-line rules are simpler, faster, and about as good or better.
+- The intervals cover differences between buildings, not between training runs. Imitation on the 3B, alone and followed by
+  reinforcement learning, was trained twice. Everything else was trained once.
+- The reward in fire and flood had expert help: a script finished each evacuation. For gas, scripted floors moved the people,
+  but no script corrected the 7B's directions.
+- Climbing stairs is as fast as going down, which isn't realistic.
+- Using the terrace in a flood or a gas leak is a modelling choice. Official advice treats the roof as a last resort, and it
+  makes the least sense for gas that rises.
+- The garbled-reply fault is fixed. The gas results and the orders tests of the 7Bs come from after the fix. In the older fire and flood
+  tests of the trained 7Bs, 4 of 300 checked replies differed each time, so those weren't rerun. The 3B results haven't been checked.
+- The gas test crashed partway and was run again from the start on the same buildings, with the same models and prompts.
+- Nothing here is evidence about real buildings or real emergencies.
 
-The full log, including pre-set bars, failed ideas and corrections, is in [evacsim/DESIGN.md](evacsim/DESIGN.md).
+## Next
 
-## Run it
+1. Train the gas 7B again with other seeds, to see how much the result moves.
+2. Mix plain-language orders into the training, to see if a model can learn the job and keep listening.
+
+## Where things are
+
+- **Simulator:** [`world.py`](evacsim/world.py) (movement, queues, hazards), [`generator.py`](evacsim/generator.py) (random
+  buildings), [`policies.py`](evacsim/policies.py) (scripts and rescue crews).
+- **Floor agent:** [`floor_agent.py`](evacsim/floor_agent.py) (prompt, answer parser, one-line rule), [`reward.py`](evacsim/reward.py)
+  (plays an answer out), [`train_floor.py`](evacsim/train_floor.py) (both kinds of training),
+  [`evaluate_floors.py`](evacsim/evaluate_floors.py) (the final test).
+- **Overseer:** [`oncall.py`](evacsim/oncall.py) (the alarm and the 7B's prompt), [`evaluate_oncall.py`](evacsim/evaluate_oncall.py) (its
+  tests).
+- **Gas:** [`gas.py`](evacsim/gas.py) (rules and planner), [`gas_team.py`](evacsim/gas_team.py) (the model team),
+  [`train_gas_rl.py`](evacsim/train_gas_rl.py) (its training).
+- **Tests:** [`tests/evacsim`](tests/evacsim).
+- **The GIFs** are rendered from the saved orders in [`docs/media`](docs/media) with [`render_gif.py`](evacsim/experiments/render_gif.py),
+  which plays them through the simulator again and stops if the score doesn't match.
+
+## Setup
 
 Simulator, scripts and tests (CPU, Python 3.11):
 
@@ -276,7 +367,8 @@ python -m evacsim.evaluate_floors --hazards fire --tiers medium --seeds 109000-1
   --arms wait first_option nearest balance --workers 4 --out scripts_only.json
 ```
 
-Training and model tests need an NVIDIA GPU with 8 GB, a separate environment with `unsloth` installed, and Qwen2.5-3B-Instruct in the local Hugging Face cache:
+Training and model tests need an NVIDIA GPU with 8 GB, a separate environment with `unsloth`, and Qwen2.5-3B-Instruct in
+the local Hugging Face cache:
 
 ```bash
 python -m evacsim.train_data --out train.pkl.gz
@@ -287,22 +379,12 @@ python -m evacsim.evaluate_floors --four-bit --model runs/sft_grpo/checkpoint-20
   --hazards fire --seeds 107000-107029 --workers 4 --arms nearest balance llm3b --out result.json
 ```
 
-These commands follow the same recipe but are simplified: the reported GRPO run used situations 1,600 to 3,199 of the training file and a 400-step learning-rate schedule stopped at step 200.
+These are simplified. The reported reinforcement learning run used situations 1,600 to 3,199 of the training file and a 400-step
+learning-rate schedule stopped at step 200. The gas model test ran on a rented 24 GB GPU.
 
-## Where things are
+## Not in the repository
 
-| Path | What it holds |
-|---|---|
-| [evacsim/world.py](evacsim/world.py) | Movement, queues, hazards and accounting |
-| [evacsim/generator.py](evacsim/generator.py) | Random buildings and difficulty tiers |
-| [evacsim/policies.py](evacsim/policies.py) | Scripted agents, crews and overseers |
-| [evacsim/floor_agent.py](evacsim/floor_agent.py) | The prompt, the answer parser and the one-line rule |
-| [evacsim/reward.py](evacsim/reward.py) | Scoring an answer by playing it out |
-| [evacsim/train_floor.py](evacsim/train_floor.py) | SFT and GRPO training |
-| [evacsim/evaluate_floors.py](evacsim/evaluate_floors.py) | The paired evaluation behind the results |
-| [evacsim/gas.py](evacsim/gas.py), [evacsim/gas_team.py](evacsim/gas_team.py) | Gas rules, planner and the model team |
-| [evacsim/train_gas_rl.py](evacsim/train_gas_rl.py) | Reinforcement learning for the gas overseer |
-| [tests/evacsim](tests/evacsim) | Tests for the rebuilt version |
+Trained weights, raw logs, training data and my working notes are kept locally.
 
 ## License
 

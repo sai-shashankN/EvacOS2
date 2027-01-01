@@ -1,4 +1,4 @@
-"""Best RL checkpoint by dev gain. Prints 'BEST_AFTER_COPYING BEST_RL_ONLY WINNER_OR_none' by the rule in DESIGN.md."""
+"""Best RL checkpoint by dev gain. Prints 'BEST_AFTER_COPYING BEST_RL_ONLY WINNER_OR_none' by the rule written down before training."""
 import json
 
 t = {k: v[0] for k, v in json.load(open("evacsim/runs/bench_report.json"))["all"].items()}

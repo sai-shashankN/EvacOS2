@@ -1,4 +1,4 @@
-"""Pick the trained overseer by the rule in DESIGN.md. Prints 'CHECKPOINT HELPER', or 'none none' if the gate fails."""
+"""Pick the trained overseer by the rule written down before training. Prints 'CHECKPOINT HELPER', or 'none none' if the gate fails."""
 import json
 
 t = json.load(open("evacsim/runs/bench_report.json"))
