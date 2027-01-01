@@ -1,3 +1,4 @@
+import json
 import math
 import shutil
 import uuid
@@ -11,7 +12,8 @@ from training.policy_adapter import StubPolicy
 from evaluation.fixed_suite import (
     EpisodeResult,
     FixedSuiteResult,
-    _bounded_civilian_counts,
+    PROCEDURAL_SUITE,
+    _build_episode_result,
     _count_actions,
     _is_floor_route_missing_target,
     _seed_eval_normalizer,
@@ -113,12 +115,53 @@ def test_action_diagnostics_accept_floor_route_with_target():
     assert _is_floor_route_missing_target(row) is False
 
 
-def test_bounded_civilian_counts_prevent_impossible_eval_totals():
-    saved, lost, remaining = _bounded_civilian_counts(total=10, saved=14, lost=3)
+def test_salvaged_action_rejected_by_simulator_is_counted_as_rejection():
+    tmp_dir = _tmp_dir()
+    try:
+        actions = [
+            {"agent_id": "orchestrator", "parse_status": "salvaged_invalid_json", "rejection_reason": "env_rejected"},
+            {"agent_id": "floor_0_agent", "parse_status": "invalid_json", "rejection_reason": "parse_error"},
+        ]
+        (tmp_dir / "action_trace.jsonl").write_text(
+            "\n".join(json.dumps({"episode_id": "example", "valid": False, **action}) for action in actions),
+            encoding="utf-8",
+        )
+        state = SimpleNamespace(
+            total_civilians=SimpleNamespace(total=10),
+            civilians_saved=SimpleNamespace(total=2),
+            civilians_lost=SimpleNamespace(total=3),
+        )
+        episode = _build_episode_result(
+            label="test", rationale_mode="linear_capped", tier="easy", seed=42,
+            family="fire", log_dir=tmp_dir,
+            batch_result=SimpleNamespace(
+                episode_id="example", num_rounds=1, wall_clock_seconds=0.1, done_reason=None,
+                total_raw_reward_by_role={}, total_normalized_reward_by_role={},
+            ),
+            env=SimpleNamespace(get_internal_state=lambda _: state),
+            scope_decision=SimpleNamespace(policy_key="fire_specialist", reason="single_family_fire"),
+        )
+        assert episode.parse_failure_counts_by_role == {"floor_agent": 1}
+        assert episode.simulator_rejection_counts_by_role == {"orchestrator": 1}
+        assert episode.invalid_action_rate == 1.0
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
 
-    assert saved == 10
-    assert lost == 0
-    assert remaining == 0
+
+def test_versioned_procedural_suite_reports_raw_population_outcomes():
+    tmp_dir = _tmp_dir()
+    try:
+        suite = run_fixed_suite(
+            StubPolicy, tiers=("medium",), seeds=(42,), disaster_families=("fire",),
+            max_rounds=2, scenario_suite=PROCEDURAL_SUITE, output_dir=tmp_dir,
+        )
+        episode = suite.episodes[0]
+        assert suite.max_rounds == 2
+        assert episode.scenario_suite == PROCEDURAL_SUITE
+        assert episode.civilians_saved + episode.civilians_lost + episode.civilians_remaining == episode.total_civilians
+        assert episode.save_rate + episode.loss_rate + episode.unresolved_rate == pytest.approx(1.0)
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
 def test_fixed_suite_json_round_trip():

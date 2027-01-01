@@ -1,0 +1,12 @@
+fire hard 120 {'nearest': np.float64(91.0), 'alarm_facts': np.float64(92.1), 'always_facts': np.float64(91.2), 'alarm_fair': np.float64(92.6), 'always_fair': np.float64(92.9)}
+  called share of floor-rounds {'alarm_facts': np.float64(0.383), 'alarm_fair': np.float64(0.37)}
+  alarm reasons {'crowded': 2255, 'dead end': 180, 'stalled': 140}
+  alarm_facts-nearest +1.09 [+0.35,+2.00] up>3: 13 down>3: 4 worst -9 best 33
+  always_facts-nearest +0.23 [-0.91,+1.41] up>3: 13 down>3: 16 worst -34 best 34
+  alarm_fair-nearest +1.59 [+0.83,+2.50] up>3: 17 down>3: 0 worst -1 best 33
+  always_fair-nearest +1.92 [+1.00,+3.02] up>3: 17 down>3: 1 worst -5 best 36
+  alarm_fair-alarm_facts +0.50 [+0.14,+0.92] up>3: 7 down>3: 2 worst -5 best 16
+
+real	5m26.645s
+user	71m9.353s
+sys	0m0.861s

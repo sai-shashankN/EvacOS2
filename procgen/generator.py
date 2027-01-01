@@ -32,6 +32,7 @@ from evacos_ma.models import (
 )
 
 GENERATOR_CONFIG_VERSION = "2026.04.22"
+LAYOUT_PROFILES = ("shared_stair", "independent_egress", "crowded_upper")
 Tier = Literal["easy", "medium", "hard", "brutal"]
 
 # ---------------------------------------------------------------------------
@@ -95,6 +96,7 @@ class GeneratorConfig:
     disaster_family: str  # DisasterType.value
     config_version: str = GENERATOR_CONFIG_VERSION
     min_playable_blockage_round: int = 1
+    layout_profile: str | None = None
 
     @property
     def knobs(self) -> dict:
@@ -118,6 +120,7 @@ def _compute_config_hash(
     disaster_family: str,
     config_version: str,
     min_playable_blockage_round: int,
+    layout_profile: str | None = None,
 ) -> str:
     knobs = TIER_KNOBS[tier]
     canonical = {
@@ -127,6 +130,8 @@ def _compute_config_hash(
         "min_playable_blockage_round": min_playable_blockage_round,
         "knobs": knobs,
     }
+    if layout_profile is not None:
+        canonical["layout_profile"] = layout_profile
     blob = json.dumps(canonical, sort_keys=True).encode()
     return hashlib.sha256(blob).hexdigest()[:16]
 
@@ -242,7 +247,9 @@ def _select_stairwell_entry_room(floor: Floor, stair_index: int, num_stairwells:
     return ordered[idx]
 
 
-def _place_stairwells(rng: random.Random, floors: list[Floor], count: int) -> None:
+def _place_stairwells(
+    rng: random.Random, floors: list[Floor], count: int, *, capacity: int = 5,
+) -> None:
     floor_ids = [f.floor_id for f in floors]
     for si in range(count):
         entry_room_ids = {
@@ -252,6 +259,7 @@ def _place_stairwells(rng: random.Random, floors: list[Floor], count: int) -> No
         sw = Stairwell(
             stairwell_id=f"SW{si}",
             floor_ids=floor_ids,
+            capacity_per_step=capacity,
             blocked=False,
             entry_room_ids=entry_room_ids,
         )
@@ -325,6 +333,28 @@ def _place_exits(rng: random.Random, floors: list[Floor], count: int, tier: str)
             top.exits.append(ex)
             room.adjacent_node_ids.append(ex.exit_id)
             exit_idx += 1
+
+
+def _place_profile_egress(rng: random.Random, floors: list[Floor], profile: str) -> None:
+    """Place physically distinct stair trunks and accessible exit rooms."""
+    if profile == "shared_stair":
+        # Four upper-floor agents can contest a stair with three reservations.
+        _place_stairwells(rng, floors, 1, capacity=3)
+    else:
+        _place_stairwells(rng, floors, 2)
+    exit_locations = [(floors[0], "left"), (floors[0], "right")]
+    if profile == "crowded_upper":
+        exit_locations.append((floors[-1], "center"))
+    for index, (floor, position) in enumerate(exit_locations):
+        room = _select_room_by_position(floor, position)
+        exit_obj = Exit(
+            exit_id=f"EX{index}",
+            floor_id=floor.floor_id,
+            exit_type=ExitType.ground if floor.floor_id == 0 else ExitType.rooftop,
+            adjacent_room_id=room.room_id,
+        )
+        floor.exits.append(exit_obj)
+        room.adjacent_node_ids.append(exit_obj.exit_id)
 
 
 # ---------------------------------------------------------------------------
@@ -409,13 +439,23 @@ def _distribute_civilians(
     total_mobile: int,
     total_injured: int,
     total_impaired: int,
+    *,
+    layout_profile: str | None = None,
 ) -> None:
     floors = sorted(building.floors, key=lambda f: f.floor_id)
     weights = [1 for _ in floors]
+    impaired_weights = weights
+    if layout_profile == "crowded_upper":
+        # The top floor has local rooftop egress for stair-ineligible cohorts.
+        weights = [1, 1, 1, 1, 8]
+        impaired_weights = [1, 0, 0, 0, 2]
+    elif layout_profile is not None:
+        # Live multi-agent stair traversal cannot move mobility-impaired cohorts.
+        impaired_weights = [1, 0, 0, 0, 0]
 
     mobile_per = _allocate_counts(total_mobile, weights)
     injured_per = _allocate_counts(total_injured, weights)
-    impaired_per = _allocate_counts(total_impaired, weights)
+    impaired_per = _allocate_counts(total_impaired, impaired_weights)
 
     for fl, mc, ic, imc in zip(floors, mobile_per, injured_per, impaired_per, strict=True):
         rooms = fl.rooms
@@ -562,10 +602,14 @@ def generate_instance(
     disaster_family: "str",
     config_version: str = GENERATOR_CONFIG_VERSION,
     min_playable_blockage_round: int = 1,
+    *,
+    layout_profile: str | None = None,
 ) -> GeneratedInstance:
-    """Generate a deterministic Building + ScheduledEvent set from (seed, tier, disaster_family)."""
+    """Generate a deterministic building and hazard schedule with optional egress layout."""
     from evacos_ma.models import DisasterType
 
+    if layout_profile is not None and layout_profile not in LAYOUT_PROFILES:
+        raise ValueError(f"Unknown layout profile {layout_profile!r}; expected one of {LAYOUT_PROFILES}")
     # Validate disaster_family
     df_enum = DisasterType(disaster_family) if not isinstance(disaster_family, DisasterType) else disaster_family
     df_str = df_enum.value
@@ -576,12 +620,14 @@ def generate_instance(
         disaster_family=df_str,
         config_version=config_version,
         min_playable_blockage_round=min_playable_blockage_round,
+        layout_profile=layout_profile,
     )
     config_hash = _compute_config_hash(
         tier,
         df_str,
         config_version,
         min_playable_blockage_round,
+        layout_profile,
     )
 
     rng = random.Random(seed)
@@ -593,18 +639,18 @@ def generate_instance(
         for fid in range(NUM_FLOORS)
     ]
 
-    # 2. Place stairwells
-    _place_stairwells(rng, floors, knobs["stairwells"])
-
-    # 3. Place elevators
-    _place_elevators(rng, floors, knobs["elevators"])
-
-    # 4. Place exits
-    _place_exits(rng, floors, knobs["exits"], tier)
+    # 2–4. Place vertical connectors and exits.
+    if layout_profile is None:
+        _place_stairwells(rng, floors, knobs["stairwells"])
+        _place_elevators(rng, floors, knobs["elevators"])
+        _place_exits(rng, floors, knobs["exits"], tier)
+    else:
+        _place_profile_egress(rng, floors, layout_profile)
 
     # 5. Assemble building
+    layout_suffix = f"_{layout_profile}" if layout_profile is not None else ""
     building = Building(
-        building_id=f"procgen_{tier}_{df_str}_{seed}",
+        building_id=f"procgen_{tier}_{df_str}{layout_suffix}_{seed}",
         seed=seed,
         floors=floors,
     )
@@ -621,7 +667,7 @@ def generate_instance(
         injured = min(injured, total_pop)
         impaired = total_pop - injured
 
-    _distribute_civilians(rng, building, mobile, injured, impaired)
+    _distribute_civilians(rng, building, mobile, injured, impaired, layout_profile=layout_profile)
 
     # 7. Initial hazards
     _place_initial_hazard(rng, building, df_str, tier)

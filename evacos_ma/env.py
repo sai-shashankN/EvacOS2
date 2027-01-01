@@ -216,7 +216,12 @@ def _floor_number(node_id: str) -> Optional[int]:
 class EvacEnvironment:
     """Core evacuation environment managing episode state."""
 
-    def __init__(self, reward_pipeline: RewardPipeline | None = None):
+    def __init__(
+        self,
+        reward_pipeline: RewardPipeline | None = None,
+        *,
+        validate_population: bool = False,
+    ):
         self._episodes: dict[str, EpisodeStateInternal] = {}
         self._engines: dict[str, DisasterEngine] = {}
         self._disaster_origins: dict[str, str] = {}
@@ -227,6 +232,7 @@ class EvacEnvironment:
         self._rngs: dict[str, random.Random] = {}
         self._cascade_schedulers: dict[str, CascadeScheduler] = {}
         self.reward_pipeline = reward_pipeline or RewardPipeline()
+        self._validate_population = validate_population
         self._visibility_config = VisibilityConfig()
         # Phase 5: per-episode directive, handoff, override, and round protocol stores
         self._directive_stores: dict[str, DirectiveStore] = {}
@@ -313,6 +319,8 @@ class EvacEnvironment:
                 if room.occupancy.total > 0
             }
         self._sync_room_incident_outcomes(ep)
+        if self._validate_population:
+            self._assert_population(ep)
 
         self._episodes[episode_id] = ep
         self._engines[episode_id] = engine
@@ -364,13 +372,15 @@ class EvacEnvironment:
 
         self._capture_disaster_losses(ep, pre_disaster_snapshot)
         self._advance_elevators(ep)
-        self._resolve_transit(ep)
+        transit_resolutions = self._resolve_transit(ep)
         self._apply_incident_exposure(ep)
         self._check_panic(ep)
         self._resolve_hazard_casualties(ep)
         self._apply_pending_exit_opens(ep)
 
         ep.step = next_step
+        if self._validate_population:
+            self._assert_population(ep)
         self._update_termination(ep)
         reward = self._compute_reward(ep, prev_saved, prev_lost, action, action_valid)
 
@@ -404,6 +414,7 @@ class EvacEnvironment:
             metrics_delta=metrics_delta,
             normalized_reward=normalized_reward,
         )
+        info._transit_resolutions_by_agent = transit_resolutions
         observation = self._build_observation(
             ep,
             render_floor=action.floor_id if isinstance(action, RequestRenderAction) else None,
@@ -460,6 +471,9 @@ class EvacEnvironment:
         procgen_tier: Optional[str] = None,
         procgen_disaster_family: Optional[DisasterType] = None,
         procgen_max_steps: Optional[int] = None,
+        *,
+        procgen_layout: str | None = None,
+        procgen_excluded_seeds: frozenset[int] = frozenset(),
     ) -> tuple[str, ObservationsByRole]:
         """Initialize a multi-agent episode.
 
@@ -467,6 +481,8 @@ class EvacEnvironment:
         the procedural generator instead of task_registry. Otherwise, falls
         back to legacy task_registry-based reset (backward compatible).
         """
+        if procgen_layout is not None and (procgen_tier is None or procgen_disaster_family is None):
+            raise ValueError("A layout profile requires a procedural tier and disaster family")
         if procgen_tier is not None and procgen_disaster_family is not None:
             return self._reset_multi_agent_procgen(
                 task_id=task_id,
@@ -474,6 +490,8 @@ class EvacEnvironment:
                 procgen_tier=procgen_tier,
                 procgen_disaster_family=procgen_disaster_family,
                 procgen_max_steps=procgen_max_steps,
+                procgen_layout=procgen_layout,
+                procgen_excluded_seeds=procgen_excluded_seeds,
             )
         episode_id, _ = self.reset(task_id, seed)
         ep = self.get_internal_state(episode_id)
@@ -491,21 +509,24 @@ class EvacEnvironment:
         procgen_tier: str,
         procgen_disaster_family: DisasterType,
         procgen_max_steps: Optional[int] = None,
+        procgen_layout: str | None = None,
+        procgen_excluded_seeds: frozenset[int] = frozenset(),
     ) -> tuple[str, ObservationsByRole]:
         """Reset using the procedural generator."""
-        from procgen.generator import generate_instance as pg_generate
         from procgen.validator import regenerate_until_valid
 
         result = regenerate_until_valid(
             seed=seed,
             tier=procgen_tier,
             disaster_family=procgen_disaster_family.value,
-            max_attempts=20,
+            layout_profile=procgen_layout,
+            excluded_seeds=procgen_excluded_seeds,
         )
         if result is None:
             raise RuntimeError(
                 f"Procgen could not produce a valid instance for "
-                f"seed={seed} tier={procgen_tier} family={procgen_disaster_family.value}"
+                f"seed={seed} tier={procgen_tier} family={procgen_disaster_family.value} "
+                f"layout={procgen_layout or 'default'}"
             )
         instance, _report = result
 
@@ -543,6 +564,8 @@ class EvacEnvironment:
             seed=seed,
             total_civilians=self._count_total_civilians(building),
         )
+        if procgen_layout is not None:
+            ep.rollout_metadata.update(layout_profile=procgen_layout, layout_seed=instance.seed)
         ep.floor_visibility_state = {
             self._floor_agent_key(floor.floor_id): FloorVisibilityState().model_dump(mode="json")
             for floor in building.floors
@@ -564,6 +587,8 @@ class EvacEnvironment:
         )
         self._sync_engine_state(ep, engine)
         self._sync_room_incident_outcomes(ep)
+        if self._validate_population:
+            self._assert_population(ep)
         if procgen_disaster_family == DisasterType.multi_cascade:
             ep.panic_timers = {
                 room.room_id: 0
@@ -714,6 +739,8 @@ class EvacEnvironment:
         )
 
         # Advance the underlying simulation step (disaster engine, transit, etc.)
+        if self._validate_population:
+            self._assert_population(ep)
         base_obs, base_reward, done, base_info = self.step(
             WaitAction(
                 episode_id=bundle.episode_id,
@@ -756,7 +783,7 @@ class EvacEnvironment:
         for agent_id, delta in round_result.counterfactual_deltas.items():
             if delta > 0:
                 orchestrator_components["oversight_bonus"] = orchestrator_components.get("oversight_bonus", 0.0) + delta
-        for agent_id, delta in round_result.apply_deltas.items():
+        for agent_id, delta in base_info._transit_resolutions_by_agent.items():
             if not agent_id.startswith("floor_"):
                 continue
             fc = floor_components.setdefault(agent_id, {})
@@ -777,12 +804,8 @@ class EvacEnvironment:
             fc["team_progress_dense"] = fc.get("team_progress_dense", 0.0) + team_progress_delta * weights.team_progress_dense_floor
 
         invalid_agents: dict[str, int] = {}
-        for row in invalid_actions:
+        for row in all_invalid:
             aid = row.get("agent_id", "")
-            if aid.startswith("floor_"):
-                invalid_agents[aid] = invalid_agents.get(aid, 0) + 1
-        for rej in round_result.rejected_actions:
-            aid = rej.get("agent_id", "") if isinstance(rej, dict) else getattr(rej, "agent_id", "")
             if aid.startswith("floor_"):
                 invalid_agents[aid] = invalid_agents.get(aid, 0) + 1
         for aid, count in invalid_agents.items():
@@ -970,6 +993,186 @@ class EvacEnvironment:
         if isinstance(action, RequestRenderAction):
             return self._handle_request_render(ep, action)
         return True, None, {"routed_rooms": set()}
+
+    def _apply_multi_agent_action(self, ep: EpisodeStateInternal, action: ActionEnvelopeMA) -> str | None:
+        """Apply an arbitrated action through the physical simulator."""
+        args = action.arguments
+        common = {"episode_id": ep.episode_id, "expected_step": ep.step}
+        if action.action_type == ActionTypeMA.route_within_floor:
+            return self._route_on_floor(ep, action)
+        if action.action_type == ActionTypeMA.route_between_floors:
+            return self._route_between_floors(ep, action)
+        if action.action_type == ActionTypeMA.open_exit:
+            exit_obj = self._exit_lookup(ep.building).get(args.get("exit_id"))
+            if exit_obj is None:
+                return "unknown_exit"
+            if not exit_obj.blocked:
+                return None
+            _, reason, _ = self._handle_open_exit(ep, OpenExitAction(**common, exit_id=exit_obj.exit_id))
+            return reason
+        if action.action_type == ActionTypeMA.prioritize_room:
+            if not args.get("room_id"):
+                return "missing_room_id"
+            _, reason, _ = self._handle_prioritize_room(
+                ep, PrioritizeRoomAction(**common, room_id=args["room_id"]),
+            )
+            return reason
+        if action.action_type == ActionTypeMA.lockdown_room:
+            if not args.get("room_id"):
+                return "missing_room_id"
+            _, reason, _ = self._handle_lockdown_room(
+                ep, LockdownRoomAction(**common, room_id=args["room_id"]),
+            )
+            return reason
+        if action.action_type == ActionTypeMA.call_elevator:
+            elevators = self._elevator_lookup(ep.building)
+            elevator_id = args.get("elevator_id")
+            if elevator_id is not None and not isinstance(elevator_id, str):
+                return "invalid_elevator_id"
+            elevator = elevators.get(elevator_id) if elevator_id else min(
+                elevators.values(), key=lambda item: item.elevator_id, default=None,
+            )
+            if elevator is None or not elevator.operational:
+                return "no_operational_elevator"
+            try:
+                target = self._floor_number_from_public_id(args["target_floor_id"])
+            except (KeyError, TypeError, ValueError):
+                return "invalid_elevator_floor"
+            _, reason, _ = self._handle_call_elevator(
+                ep, CallElevatorAction(**common, elevator_id=elevator.elevator_id, source_floor=target, target_floor=target),
+            )
+            return reason
+        return None
+
+    def _route_on_floor(self, ep: EpisodeStateInternal, action: ActionEnvelopeMA) -> str | None:
+        args = action.arguments
+        rooms = self._room_lookup(ep.building)
+        exits = self._exit_lookup(ep.building)
+        stairs = self._stairwell_lookup(ep.building)
+        try:
+            floor_id = self._floor_number_from_public_id(action.agent_id.removesuffix("_agent"))
+        except (TypeError, ValueError):
+            return "invalid_route_agent_floor"
+        target = args.get("exit_id") or args.get("stairwell_id") or args.get("to_room_id")
+        if target in exits:
+            exit_obj = exits[target]
+            if exit_obj.floor_id != floor_id or exit_obj.blocked:
+                return "exit_unavailable_on_floor"
+            destination_room = exit_obj.adjacent_room_id
+        elif target in stairs:
+            stairwell = stairs[target]
+            destination_room = stairwell.entry_room_ids.get(floor_id)
+            if destination_room is None or stairwell.blocked:
+                return "stairwell_unavailable_on_floor"
+        elif target in rooms and rooms[target].floor_id == floor_id:
+            destination_room = target
+        else:
+            return "route_target_unavailable_on_floor"
+
+        from_room_id = args.get("from_room_id")
+        group_id = args.get("civilian_group_id_or_null")
+        if any(value is not None and not isinstance(value, str) for value in (from_room_id, group_id)):
+            return "invalid_route_source"
+        if group_id:
+            group_room_id = group_id.removeprefix("cg_")
+            if group_id != f"cg_{group_room_id}" or (from_room_id and from_room_id != group_room_id):
+                return "civilian_group_source_mismatch"
+            from_room_id = group_room_id
+        if from_room_id and (from_room_id not in rooms or rooms[from_room_id].floor_id != floor_id):
+            return "route_source_unavailable_on_floor"
+        # Target-only actions select the first occupied, reachable source, preferring an
+        # exit's adjacent room to avoid shuffling occupants away from the exit.
+        sources = [rooms[from_room_id]] if from_room_id else sorted(
+            (room for room in rooms.values() if room.floor_id == floor_id),
+            key=lambda room: (room.room_id != destination_room, room.room_id),
+        )
+        for source in sources:
+            if source.occupancy.total <= 0 or not source.accessible or not source.hazard.passable:
+                continue
+            if source.room_id == destination_room:
+                next_node = target if target in exits else None
+            else:
+                next_node = self._next_hop_on_floor(ep, rooms, source, destination_room)
+            if next_node is not None:
+                return self._route_room_occupants(
+                    ep, source, next_node, _clone_occupancy(source.occupancy), action.agent_id,
+                )
+        return "no_occupied_passable_route_on_floor"
+
+    def _next_hop_on_floor(
+        self, ep: EpisodeStateInternal, rooms: dict[str, Room], source: Room, destination_room: str,
+    ) -> str | None:
+        queue = deque([(source.room_id, None)])
+        visited = {source.room_id}
+        while queue:
+            current_id, first_hop = queue.popleft()
+            if current_id == destination_room:
+                return first_hop
+            for neighbor in sorted(self._room_neighbors(ep, current_id, avoid_blocked_routes=True)):
+                room = rooms[neighbor]
+                if neighbor not in visited and room.floor_id == source.floor_id and room.accessible and room.hazard.passable:
+                    visited.add(neighbor)
+                    queue.append((neighbor, first_hop or neighbor))
+        return None
+
+    def _route_between_floors(self, ep: EpisodeStateInternal, action: ActionEnvelopeMA) -> str | None:
+        args = action.arguments
+        try:
+            source_floor = self._floor_number_from_public_id(args["source_floor_id"])
+            target_floor = self._floor_number_from_public_id(args["target_floor_id"])
+            count = int(args.get("civilian_group_count") or 0)
+        except (KeyError, TypeError, ValueError):
+            return "invalid_interfloor_route"
+        if count < 0:
+            return "invalid_interfloor_group_count"
+        requested_stair = args.get("stairwell_id")
+        candidate_stairs = sorted(self._stairwell_lookup(ep.building).values(), key=lambda stair: stair.stairwell_id)
+        rooms = self._room_lookup(ep.building)
+        for stair in candidate_stairs:
+            if stair.blocked or (requested_stair and stair.stairwell_id != requested_stair):
+                continue
+            served_floors = sorted(stair.entry_room_ids)
+            if source_floor not in served_floors or target_floor not in served_floors or target_floor == source_floor:
+                continue
+            source_index = served_floors.index(source_floor)
+            direction = 1 if target_floor > source_floor else -1
+            next_floor = served_floors[source_index + direction]
+            source = rooms[stair.entry_room_ids[source_floor]]
+            target = stair.entry_room_ids[next_floor]
+            if self._resolve_connection(ep, source.room_id, target, avoid_blocked_routes=True) != ("stairwell", stair.stairwell_id):
+                continue
+            available = _clone_occupancy(source.occupancy)
+            available.mobility_impaired = 0
+            limit = min(stair.capacity_per_step, count or stair.capacity_per_step)
+            request = _remove_occupancy(available, limit)
+            if request.total > 0:
+                return self._route_room_occupants(ep, source, target, request, action.agent_id)
+        return "no_passable_stairwell_with_civilians"
+
+    def _route_room_occupants(
+        self,
+        ep: EpisodeStateInternal,
+        source: Room,
+        target: str,
+        occupancy: Occupancy,
+        agent_id: str,
+    ) -> str | None:
+        if occupancy.total == 0:
+            return "no_civilians_at_route_source"
+        prior_count = len(ep.civilians_in_transit)
+        _, reason, _ = self._handle_route_civilians(
+            ep,
+            RouteCiviliansAction(
+                episode_id=ep.episode_id,
+                expected_step=ep.step,
+                from_node_id=source.room_id,
+                to_node_id=target,
+                occupancy=occupancy,
+            ),
+        )
+        for transit in ep.civilians_in_transit[prior_count:]:
+            transit._routing_agent_id = agent_id
+        return reason
 
     def _handle_route_civilians(
         self,
@@ -1314,10 +1517,16 @@ class EvacEnvironment:
 
         return None
 
-    def _resolve_transit(self, ep: EpisodeStateInternal) -> None:
+    def _resolve_transit(self, ep: EpisodeStateInternal) -> dict[str, dict[str, int]]:
         room_lookup = self._room_lookup(ep.building)
         exit_lookup = self._exit_lookup(ep.building)
         remaining: list[TransitGroup] = []
+        resolved: dict[str, dict[str, int]] = {}
+
+        def credit(transit: TransitGroup, outcome: str) -> None:
+            if transit._routing_agent_id is not None:
+                tally = resolved.setdefault(transit._routing_agent_id, {"saved": 0, "lost": 0})
+                tally[outcome] += transit.occupancy.total
 
         for transit in ep.civilians_in_transit:
             transit.steps_remaining -= 1
@@ -1341,9 +1550,11 @@ class EvacEnvironment:
                     else:
                         _add_occupancy(ep.civilians_lost, transit.occupancy)
                         ep.resolved_incident_outcomes.deaths += transit.incident_outcomes.total
+                        credit(transit, "lost")
                     continue
                 _add_occupancy(ep.civilians_saved, transit.occupancy)
                 _add_incident_outcomes(ep.resolved_incident_outcomes, transit.incident_outcomes)
+                credit(transit, "saved")
                 continue
 
             if transit.steps_remaining > 0:
@@ -1354,12 +1565,14 @@ class EvacEnvironment:
             if target_room is None or not target_room.accessible or not target_room.hazard.passable:
                 _add_occupancy(ep.civilians_lost, transit.occupancy)
                 ep.resolved_incident_outcomes.deaths += transit.incident_outcomes.total
+                credit(transit, "lost")
                 continue
 
             _add_occupancy(target_room.occupancy, transit.occupancy)
             self._push_room_incident_outcomes(ep, target_room.room_id, transit.incident_outcomes)
 
         ep.civilians_in_transit = remaining
+        return resolved
 
     def _check_panic(self, ep: EpisodeStateInternal) -> None:
         if ep.task.disaster_type != DisasterType.multi_cascade:
@@ -2474,6 +2687,30 @@ class EvacEnvironment:
         for room in self._iter_rooms(building):
             _add_occupancy(total, room.occupancy)
         return total
+
+    def _assert_population(self, ep: EpisodeStateInternal) -> None:
+        buckets = {
+            **{room.room_id: room.occupancy for room in self._iter_rooms(ep.building)},
+            **{f"transit:{group.transit_id}": group.occupancy for group in ep.civilians_in_transit},
+            "saved": ep.civilians_saved,
+            "lost": ep.civilians_lost,
+        }
+        actual = Occupancy()
+        negative = []
+        for name, occupancy in buckets.items():
+            _add_occupancy(actual, occupancy)
+            if min(occupancy.mobile, occupancy.injured, occupancy.mobility_impaired) < 0:
+                negative.append(name)
+        expected = ep.total_civilians
+        if actual != expected or negative:
+            in_rooms = self._count_total_civilians(ep.building).total
+            in_transit = sum(group.occupancy.total for group in ep.civilians_in_transit)
+            raise RuntimeError(
+                f"Civilian accounting violation: seed={ep.seed} family={ep.task.disaster_type.value} round={ep.step} "
+                f"initial={expected.total} rooms={in_rooms} transit={in_transit} "
+                f"saved={ep.civilians_saved.total} lost={ep.civilians_lost.total} "
+                f"expected_cohorts={expected.model_dump()} actual_cohorts={actual.model_dump()} negative={negative}"
+            )
 
     def _sync_room_incident_outcomes(self, ep: EpisodeStateInternal) -> None:
         known_room_ids = set()

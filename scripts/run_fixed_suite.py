@@ -14,10 +14,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from evacos_ma.models import DisasterType
+from procgen.generator import LAYOUT_PROFILES
 from training.checkpoint import load_checkpoint
 from training.policy_adapter import StubPolicy, hf_policy_factory
 
-from evaluation.fixed_suite import run_fixed_suite
+from evaluation.fixed_suite import CONTROLLED_SUITE, PROCEDURAL_SUITE, run_fixed_suite
 
 
 def _split_csv(raw: str) -> list[str]:
@@ -40,6 +41,8 @@ def _load_latest_checkpoint_snapshot(config_path: Path = Path("training/config.y
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--tiers", default="easy")
+    parser.add_argument("--scenario-suite", choices=(CONTROLLED_SUITE, PROCEDURAL_SUITE), default=CONTROLLED_SUITE)
+    parser.add_argument("--layout-profile", choices=LAYOUT_PROFILES)
     parser.add_argument("--seeds", default="42,123,456,789,1024")
     parser.add_argument("--families", default="fire,flood,gas")
     parser.add_argument("--rationale-mode", default="linear_capped")
@@ -86,6 +89,8 @@ def main() -> None:
         label=args.label,
         output_dir=Path(args.output_dir),
         normalizer_snapshot=normalizer_snapshot,
+        scenario_suite=args.scenario_suite,
+        layout_profile=args.layout_profile,
     )
 
 

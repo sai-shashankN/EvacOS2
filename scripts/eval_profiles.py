@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from evaluation.demo_bundle import DemoBundleResult, build_demo_bundle
+from evaluation.fixed_suite import CONTROLLED_SUITE, PROCEDURAL_SUITE
 from training.checkpoint import load_checkpoint
 
 
@@ -114,7 +115,10 @@ def build_parser(profile: EvalProfile) -> argparse.ArgumentParser:
     parser.add_argument(
         "--tiers",
         default=DEFAULT_TIERS,
-        help="Comma-separated evaluation tiers. Current proof lane supports easy only.",
+        help="Comma-separated evaluation tiers. The controlled suite supports easy only.",
+    )
+    parser.add_argument(
+        "--scenario-suite", choices=(CONTROLLED_SUITE, PROCEDURAL_SUITE), default=CONTROLLED_SUITE,
     )
     parser.add_argument(
         "--seeds",
@@ -177,6 +181,7 @@ def run_profile(profile_name: str, argv: Sequence[str] | None = None) -> DemoBun
         trained_normalizer_snapshot=trained_normalizer_snapshot,
         config_path=args.config,
         baseline_policy=args.baseline_policy,
+        scenario_suite=args.scenario_suite,
     )
     _print_result(profile, result)
     return result

@@ -4,7 +4,7 @@ from enum import Enum
 from math import isclose
 from typing import Annotated, Any, Literal, Optional, Union
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
 
 class EvacBaseModel(BaseModel):
@@ -295,6 +295,7 @@ class TransitGroup(EvacBaseModel):
     path_kind: Literal["corridor", "stairwell", "elevator"]
     carrier_id: Optional[str] = None
     steps_remaining: int = 1
+    _routing_agent_id: Optional[str] = PrivateAttr(default=None)
 
 
 class ScheduledEvent(EvacBaseModel):
@@ -499,6 +500,7 @@ class StepInfo(EvacBaseModel):
     triggered_events: list[EventSummary] = Field(default_factory=list)
     metrics_delta: MetricsDelta = Field(default_factory=MetricsDelta)
     normalized_reward: float = 0.0
+    _transit_resolutions_by_agent: dict[str, dict[str, int]] = PrivateAttr(default_factory=dict)
 
 
 class ErrorResponse(EvacBaseModel):

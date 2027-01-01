@@ -261,7 +261,7 @@ class TestCollectBatchEvalSeeds:
                 seed_collision_retry_limit=3,
             )
         except RuntimeError as exc:
-            assert "EVAL_SEEDS" in str(exc)
+            assert "evaluation scenario's reserved seed window" in str(exc)
         else:
             raise AssertionError("Expected RuntimeError on training/eval seed collision exhaustion")
 

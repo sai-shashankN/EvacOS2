@@ -15,7 +15,7 @@ from evacos_ma.schemas.multi_agent import (
 )
 
 # Version must match the module-level constant in training/__init__
-PROMPT_TEMPLATE_VERSION = "2026.04.29.1"
+PROMPT_TEMPLATE_VERSION = "2026.12.07.1"
 
 
 # ---------------------------------------------------------------------------
@@ -340,12 +340,22 @@ def build_orchestrator_prompt(
     )
 
     user_parts: list[str] = [f"Floor summaries: {summaries_str}"]
+    if obs.inter_floor.stairwells:
+        stairwells = [
+            {"stairwell_id": stair.stairwell_id,
+             "floor_ids": [f"floor_{floor_id}" for floor_id in stair.floor_ids],
+             "blocked": stair.blocked, "capacity": stair.capacity}
+            for stair in obs.inter_floor.stairwells
+        ]
+        user_parts.append(f"Stairwells: {json.dumps(stairwells)}")
     user_parts.append(
         "Copyable evacuate_floor_priority arguments: "
         + _orchestrator_priority_argument_menu(obs)
     )
     user_parts.append(
         "Orchestrator argument schemas: "
+        'route_between_floors -> {"source_floor_id":"floor_2","target_floor_id":"floor_1",'
+        '"stairwell_id":"SW0","civilian_group_count":3}; '
         'evacuate_floor_priority -> {"ordered_floor_ids":["floor_1","floor_3"]}; '
         'broadcast_directive -> {"directive":{"directive_id":"dir_5","target":"floor_1",'
         '"directive_type":"prioritize_evacuation","params":{},"priority":"high",'
@@ -354,6 +364,11 @@ def build_orchestrator_prompt(
         '"replacement_action_type":"wait","replacement_arguments":{}}; '
         'request_explanation -> {"target_floor_agent_id":"floor_1_agent","question":"..."}; '
         "wait -> {}."
+    )
+    user_parts.append(
+        "For route_between_floors, use a visible stairwell_id to choose a specific stair. "
+        "The move transfers eligible civilians staged at that stair's source landing "
+        "one level toward the target. Omit civilian_group_count to move up to capacity."
     )
     user_parts.append(
         "For evacuate_floor_priority, never use priority_floor, floor, target_floor, "

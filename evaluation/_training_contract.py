@@ -16,6 +16,7 @@ StubPolicy = _policy_adapter.StubPolicy
 hf_policy_factory = _policy_adapter.hf_policy_factory
 RewardNormalizer = _reward.RewardNormalizer
 collect_batch = _rollout.collect_batch
+collect_episode = _rollout.collect_episode
 ScopeDecision = _scope_router.ScopeDecision
 route_scope = _scope_router.route_scope
 
@@ -26,6 +27,7 @@ __all__ = [
     "RewardNormalizer",
     "ScopeDecision",
     "collect_batch",
+    "collect_episode",
     "StubPolicy",
     "hf_policy_factory",
     "route_scope",

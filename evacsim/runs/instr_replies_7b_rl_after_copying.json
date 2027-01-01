@@ -1,0 +1,2892 @@
+{
+  "moments_sha256": "4fcdb582856581ba1e9d82fc4e33a1d2445b15e875cb2be26cad5dd900a5ed4c",
+  "kind": "7b",
+  "replies": [
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down\ng7 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down\ng7 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair3-down\ng6 -> stair3-down\ng7 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair3-down\ng6 -> stair3-down\ng7 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down\ng7 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down\ng7 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair3-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair3-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair1-down\ng6 -> stair1-down\ng7 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair1-down\ng6 -> stair1-down\ng7 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair1-down\ng6 -> stair3-down\ng7 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair1-down\ng6 -> stair3-down\ng7 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down\ng7 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down\ng7 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down\ng6 -> stair3-down\ng7 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down\ng6 -> stair3-down\ng7 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> hold",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair2-down\ng6 -> hold\ng7 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair2-down\ng6 -> stair1-down\ng7 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down\ng2 -> hold",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> hold\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> hold",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> hold",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> hold\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> hold",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> hold\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> hold\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> hold",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> hold",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> hold\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> hold\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> hold",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> hold\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> hold\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> hold\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> hold\ng5 -> stair1-down\ng6 -> stair3-down\ng7 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down\ng7 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> hold\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> hold",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> hold\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> hold\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair3-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair3-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> hold",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> hold",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down\ng6 -> stair3-down\ng7 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down\ng6 -> stair3-down\ng7 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair1-down\ng6 -> stair1-down\ng7 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair1-down\ng6 -> stair1-down\ng7 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down\ng7 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down\ng7 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair1-down\ng7 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair1-down\ng7 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down\ng7 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down\ng7 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair3-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair3-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair2-down\ng7 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down\ng7 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down\ng7 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down\ng6 -> stair1-down\ng7 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair3-down\ng5 -> stair3-down\ng6 -> stair1-down\ng7 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair2-down\ng6 -> stair3-down\ng7 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair2-down\ng6 -> stair3-down\ng7 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down\ng7 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down\ng6 -> stair1-down\ng7 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair3-down\ng4 -> stair3-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair2-down\ng6 -> stair2-down\ng7 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair2-down\ng6 -> stair2-down\ng7 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair1-down\ng4 -> stair2-down\ng5 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair3-down\ng6 -> stair3-down\ng7 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair3-down\ng4 -> stair1-down\ng5 -> stair3-down\ng6 -> stair3-down\ng7 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair2-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair2-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair3-down\ng3 -> stair2-down\ng4 -> stair3-down\ng5 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down\ng4 -> stair2-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair2-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair2-down\ng6 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair1-down\ng3 -> stair2-down"
+    },
+    {
+      "ordered": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down",
+      "plain": "g1 -> stair1-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair1-down\ng5 -> stair1-down"
+    },
+    {
+      "ordered": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down",
+      "plain": "g1 -> stair3-down\ng2 -> stair1-down\ng3 -> stair1-down\ng4 -> stair3-down"
+    },
+    {
+      "ordered": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down",
+      "plain": "g1 -> stair2-down\ng2 -> stair2-down\ng3 -> stair3-down"
+    }
+  ],
+  "stats": {
+    "prompts": 1440,
+    "seconds": 581.7443801240006,
+    "max_prompt_tokens": 602,
+    "hit_length_limit": 0
+  }
+}

@@ -63,3 +63,38 @@ def test_regenerate_until_valid_returns_first_valid_attempt(monkeypatch) -> None
     assert instance.seed == 9
     assert report.valid is True
     assert attempts == [7, 8, 9]
+
+
+def test_regeneration_preserves_explicit_layout_on_every_attempt(monkeypatch) -> None:
+    attempts = []
+
+    def fake_generate(seed, tier, disaster_family, *, layout_profile):
+        attempts.append((seed, tier, disaster_family, layout_profile))
+        return seed
+
+    def fake_validate(seed):
+        return validator.ValidationReport(seed == 8, 1.0, {}, None, [])
+
+    monkeypatch.setattr(validator, "generate_instance", fake_generate)
+    monkeypatch.setattr(validator, "validate", fake_validate)
+
+    instance, report = validator.regenerate_until_valid(7, "easy", "fire", layout_profile="shared_stair")
+
+    assert instance == 8
+    assert report.valid
+    assert attempts == [(7, "easy", "fire", "shared_stair"), (8, "easy", "fire", "shared_stair")]
+
+
+def test_regeneration_skips_excluded_seeds(monkeypatch) -> None:
+    attempts = []
+
+    def generate(seed, tier, family):
+        attempts.append(seed)
+        return seed
+
+    monkeypatch.setattr(validator, "generate_instance", generate)
+    monkeypatch.setattr(validator, "validate", lambda seed: validator.ValidationReport(seed > 7, 1.0, {}, None, []))
+    instance, _ = validator.regenerate_until_valid(7, "easy", "fire", excluded_seeds={8, 9})
+
+    assert attempts == [7, 10]
+    assert instance == 10

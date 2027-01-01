@@ -16,24 +16,18 @@ def test_step_multi_agent_applies_actions_before_physics_tick(monkeypatch):
     episode_id, _ = env.reset_multi_agent("task_1_fire_easy", seed=42)
     ep = env.get_internal_state(episode_id)
     saved_before = ep.civilians_saved.total
-    marker = {"apply_seen": False, "saved_at_step": None, "accepted_count": 0}
+    room = env._room_lookup(ep.building)["F0_R0"]
+    observed = []
 
     original_step = env.step
 
     def step_spy(action):
         if isinstance(action, WaitAction):
-            marker["saved_at_step"] = ep.civilians_saved.total
-            assert marker["apply_seen"] is True
-            assert ep.civilians_saved.total == saved_before + marker["accepted_count"]
+            observed.append(room.accessible)
+            assert ep.civilians_saved.total == saved_before
         return original_step(action)
 
-    def apply_spy(_env, _ep, accepted):
-        marker["apply_seen"] = True
-        marker["accepted_count"] = len(accepted)
-        _ep.civilians_saved.mobile += len(accepted)
-
     monkeypatch.setattr(env, "step", step_spy)
-    monkeypatch.setattr(env._round_protocol, "_apply", apply_spy)
 
     result = env.step_multi_agent(
         ActionBundleMA(
@@ -54,7 +48,7 @@ def test_step_multi_agent_applies_actions_before_physics_tick(monkeypatch):
     )
 
     assert result.observations_by_role.orchestrator.round_id == 1
-    assert marker["saved_at_step"] == saved_before + marker["accepted_count"]
+    assert observed == [False]
 
 
 def test_team_progress_dense_emits_when_civilians_delta_nonzero():
@@ -74,7 +68,7 @@ def test_team_progress_dense_emits_when_civilians_delta_nonzero():
                     round_id=ep.step,
                     agent_id="floor_0_agent",
                     action_id="team_progress_dense",
-                    action_type=ActionTypeMA.open_exit,
+                    action_type=ActionTypeMA.route_within_floor,
                     arguments={"exit_id": exit_id},
                 )
             },
@@ -129,7 +123,7 @@ def test_terminal_components_only_on_done_round():
                     round_id=ep.step,
                     agent_id="floor_0_agent",
                     action_id="terminal_round_one",
-                    action_type=ActionTypeMA.open_exit,
+                    action_type=ActionTypeMA.route_within_floor,
                     arguments={"exit_id": exit_id},
                 )
             },
@@ -338,8 +332,9 @@ def test_evacuate_floor_priority_effect_bonus_emits_for_top_floor_egress_action(
             room.occupancy.mobile = 0
             room.occupancy.injured = 0
             room.occupancy.mobility_impaired = 0
-    top_floor.rooms[0].hazard.severity = 1.0
-    top_floor.rooms[0].occupancy.mobile = 25
+    source = top_floor.rooms[1]
+    source.hazard.severity = 1.0
+    source.occupancy.mobile = 25
 
     oracle_order, _ = env._priority_oracle_order(ep)
     assert oracle_order[0] == top_floor_id
@@ -363,7 +358,7 @@ def test_evacuate_floor_priority_effect_bonus_emits_for_top_floor_egress_action(
                     agent_id=top_agent_id,
                     action_id="top_floor_route_stairwell",
                     action_type=ActionTypeMA.route_within_floor,
-                    arguments={"stairwell_id": top_stairwell_id},
+                    arguments={"from_room_id": source.room_id, "stairwell_id": top_stairwell_id},
                 )
             },
         )
